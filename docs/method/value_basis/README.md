@@ -1,3 +1,11 @@
+---
+author: owner-directed (Divy) · agent-drafted
+created: 2026-07-06
+updated: 2026-11-13
+status: active
+scope: Reader entrypoints for physical-damage valuation and source value ledgers; existing index stamped on 2026-11-13.
+---
+
 # Value Basis And Physical-Damage Valuation
 
 This folder holds the shallow method surface for value-basis work: how subsystem/component dollar values are
@@ -9,6 +17,7 @@ These files are method support, not raw source drops and not runtime artifacts.
 
 | File | Role |
 |---|---|
+| [Where our TIV comes from](asset_values_and_damage_quick_guide.html) · [Markdown source](asset_values_and_damage_quick_guide.md) | Start here: illustrated draft explaining the source options, current cost breakdown, damage coverage and 12.2% support row. The HTML is generated from the Markdown source. |
 | [`supporting_evaluation_guide.md`](supporting_evaluation_guide.md) | Explains financial valuation vs physical-damage valuation, basis selection, allocation, and at-risk fraction. |
 | [`solar_wind_value_breakdown.xlsx`](solar_wind_value_breakdown.xlsx) | Sourced solar/wind value-breakdown workbook mapping public cost benchmarks into subsystem/component buckets. |
 

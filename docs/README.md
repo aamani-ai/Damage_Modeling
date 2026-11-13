@@ -9,7 +9,7 @@ for method, contracts, cells, evidence, and source drops.
 | [`cells/`](cells/README.md) | Shallow entrypoints for all 10 structurally governed hazard × asset cells: 5 canonical runtime cells, 2 fail-closed model-v0.1 research cells, and 3 cells with noncanonical numerical proposal histories. The tropical-cyclone wind × solar lead is now a [`model-v2.1/docs-r1` coverage-complete screening candidate](cells/tropical_cyclone_wind_solar/proposed/README_tropical_cyclone_wind_solar__model_v2_1__docs_r1.md); its v0.1/v1/v2.0 alternatives remain preserved. |
 | [`contracts/`](contracts/README.md) | Repo-level damage-code, artifact, capability, Hazard handoff, and Resiliency producer-boundary contracts; the asset spine and the Digital Twin crosswalks (which twin part each curve covers). |
 | [`faq.md`](faq.md) | The damage-curve FAQ: five sections, short answers for someone who has never seen the framework, each with an example and a *Read more* link; rendered by the dashboard. |
-| [`method/`](method/README.md) | Durable foundations, value-basis support, and global method standards. |
+| [`method/`](method/README.md) | Durable foundations, value-basis support, and global method standards. Start with the [asset values and damage quick guide](method/value_basis/asset_values_and_damage_quick_guide.md). |
 | [`evidence/`](evidence/README.md) | Cross-cell evidence-ingestion protocol/register. Detailed evidence remains cell-owned. |
 | [`source_drops/`](source_drops/README.md) | Landing zone/index for raw ZIPs, optional local extracted source mirrors, source context, and source-drop manifests. |
 | [`scope/SCOPE_AND_STORY.md`](scope/SCOPE_AND_STORY.md) | **Anchor** — end-to-end scope, the three-phase arc, the tier/contract boundary, and migration state. |

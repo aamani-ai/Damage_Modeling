@@ -20,6 +20,8 @@ contains reader-facing valuation support.
 
 ## Value Basis
 
+- Start with the [asset values and damage quick guide](value_basis/asset_values_and_damage_quick_guide.md)
+  for model TIV sources, the cost breakdown and the 12.2% replacement-support example.
 - [`value_basis/README.md`](value_basis/README.md)
 - [`value_basis/supporting_evaluation_guide.md`](value_basis/supporting_evaluation_guide.md)
 - [`value_basis/solar_wind_value_breakdown.xlsx`](value_basis/solar_wind_value_breakdown.xlsx)
