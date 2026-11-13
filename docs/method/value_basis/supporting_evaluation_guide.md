@@ -301,7 +301,12 @@ INSURED TIV                 = the value declared in the policy's schedule of val
 The schedule can sit **above or below** our physical base:
 
 - **TIV above base** — it bundles non-physical / add-on coverage: business interruption, extra expense, debris removal, escalation, owner-supplied equipment.
-- **TIV below base** — sublimits, exclusions, agreed/depreciated values, or blanket limits that don't reach full replacement.
+- **TIV below base** — a narrower scheduled property scope or an agreed/depreciated valuation basis can produce a lower declared value.
+
+**TIV is not the policy limit.** Limits, sublimits and deductibles are separate contract terms governing
+payment; buying a lower limit does not itself reduce TIV. The [Reinsurance Association's TIV definition](https://reinsurance.org/RAA/RAA/About-the-RAA/Glossary/Glossary%20of%20Reinsurance%20Terms.aspx)
+explicitly distinguishes the total values from the amount of insurance purchased. The phrase **physical TIV**
+in our model denotes the physical replacement-cost proxy, not the policy's full insured scope.
 
 So we keep **two denominators for two questions**:
 
