@@ -3,7 +3,7 @@ author: owner-directed (Divy) · agent-drafted
 created: 2026-11-13
 updated: 2026-11-13
 status: draft
-scope: Two-page first-reader guide to Solar/Wind valuation, insurance TIV, current replacement-value assumptions, subsystem values and damage coverage.
+scope: Three-page first-reader guide to Solar/Wind valuation, insurance TIV, subsystem values and the verified Hail replacement-support calculation.
 change_class: DOCS_ONLY
 ---
 
@@ -87,9 +87,9 @@ Possible sources are a **site-specific replacement estimate**, a checked **insur
 
 *Source dollars grouped into subsystems; Wind's electrical row remains combined. Rounding can affect displayed sums. [3]*
 
-## 5. What is in, what is out — and why?
+## 5. What is in, what is out - and why?
 
-**Included:** equipment, civil works and selected installation, transport and support—the work needed to replace damaged equipment.
+**Included:** equipment, civil works and selected installation, transport and support: the work needed to replace damaged equipment.
 
 **Excluded by our mapping:** Solar's $29.06M covers network upgrades, officework (including engineering/permits) and other project costs (including tax, contingency and developer margin). Wind's $34.50M covers engineering/development, project management, construction finance, contingency and warranty. These are left as project-creation or other costs rather than assigned repair costs. [3]
 
@@ -101,12 +101,52 @@ Possible sources are a **site-specific replacement estimate**, a checked **insur
 
 Solar's **12.2% support** is site management, equipment rental and inspection: **$12.82M ÷ $105.34M**. It is already inside TIV. Roads, grading and fencing sit in the separate civil row.
 
-> **Current Hail example:** all general support follows module damage. With full exposure and an illustrative 20% damage ratio:
+> **Hail physical-reference v1.4 example:** all general support follows module damage. With full exposure and an illustrative 20% damage ratio:
 >
 > **20% × ($34.95M modules + $12.82M support) = $9.55M repair loss.**
 >
-> Support has no separate curve: it follows the module response. This is an allocation assumption, not a 12.2% surcharge. Other hazards can differ. [4]
+> Support has no separate curve: it follows the module response. This is an allocation assumption, not a 12.2% surcharge. Other hazards can differ. See the worked calculation on page 3. [4]
 
 ## Sources and deeper reading
 
-**[1]** [Damage valuation fundamentals](supporting_evaluation_guide.md) · [model-gpr: business cash flow and asset values](../../../../model-gpr/docs/layer_1/services/analysis/implementation/app_cash_flow_and_debt.md). **[2]** [Reinsurance Association: TIV definition](https://reinsurance.org/RAA/RAA/About-the-RAA/Glossary/Glossary%20of%20Reinsurance%20Terms.aspx) · [Travelers: replacement cost and claim terms](https://www.travelers.com/claims/guides/understanding-your-property-estimate) · [IRMI: TIV scope](https://www.irmi.com/term/insurance-definitions/total-insurable-value). **[3]** [Source workbook](solar_wind_value_breakdown.xlsx) · [Hazard: settled reference design, §4–5](../../../../Hazard_modeling/docs/plans/_cross_cutting/canonical_asset_profile/06_settled_reference_design.md) · [platform: site valuation](../../../renewablesinfo_org/docs/modeling/contracts/asset_input.md#valuation-safety). **[4]** [Current Hail allocation](../../../../Hazard_modeling/drivers/conus_grid/src/conus_grid/hail/reference.py).
+**[1]** [Damage valuation fundamentals](supporting_evaluation_guide.md) · [model-gpr: business cash flow and asset values](../../../../model-gpr/docs/layer_1/services/analysis/implementation/app_cash_flow_and_debt.md). **[2]** [Reinsurance Association: TIV definition](https://reinsurance.org/RAA/RAA/About-the-RAA/Glossary/Glossary%20of%20Reinsurance%20Terms.aspx) · [Travelers: replacement cost and claim terms](https://www.travelers.com/claims/guides/understanding-your-property-estimate) · [IRMI: TIV scope](https://www.irmi.com/term/insurance-definitions/total-insurable-value). **[3]** [Source workbook](solar_wind_value_breakdown.xlsx) · [Hazard: settled reference design, §4-5](../../../../Hazard_modeling/docs/plans/_cross_cutting/canonical_asset_profile/06_settled_reference_design.md) · [platform: site valuation](../../../renewablesinfo_org/docs/modeling/contracts/asset_input.md#valuation-safety). **[4]** [Current Hail allocation](../../../../Hazard_modeling/drivers/conus_grid/src/conus_grid/hail/reference.py).
+
+<!-- page-break -->
+
+# Replacement support: what actually happens?
+
+**Yes, the Hail physical-reference calculation includes it.** The allowance is attached to module repair. It is not a separate physical component that needs its own damage curve.
+
+## 7. What does the 12.2% row contain?
+
+**Site management, equipment rental and inspection.** These support the replacement work. Roads, grading and fencing are in the civil row; mounting and electrical labor are in their respective rows.
+
+The allowance is **$12.82M of the plant's $105.34M physical TIV**, or about **12.2%**. It is already inside that total. The percentage is a share of whole-plant value, not a 12.2% markup on module repair.
+
+## 8. Follow a 20% damage example
+
+Assume full module exposure and a **20% module damage ratio**. The current rule applies that same ratio to both module value and the general-support allowance:
+
+![The Hail calculation applies 20 percent to both $34.95M of modules and $12.82M of replacement support: $6.99M plus $2.56M gives $9.55M of modeled repair loss.](hail_replacement_support_example.svg)
+
+*Source: production Hail value adapter and damage function, executed 13 November 2026. Hail Scientific Version 1.4 physical reference; 120 MWdc Solar. Amounts rounded to $0.01M; calculations use unrounded values. This is an illustrative calculation, not an observed claim.*
+
+The combined value is **45.35% of full TIV**. Only 20% of the support allowance is used in this example.
+
+## 9. What should the screen say?
+
+> **Included through module replacement costs**
+>
+> Site management, equipment rental and inspection are already included in the plant value. In this Hail calculation, their allowance follows the module damage ratio. They do not have a separate damage curve.
+
+“No curve yet” is misleading for this row because it sounds as though the cost has been left out. **The cost is included; the repair-support behavior is assumed.** This distinction does not remove genuine missing-curve gaps elsewhere in the table.
+
+## 10. What is verified, and what remains an assumption?
+
+**Verified calculation:** production code returned $9,554,007, and the saved national run uses the same costs. All 12 focused tests passed, including value flow into annual loss metrics.
+
+**Model limitation:** linking all general support to module damage is a screening assumption, not a claims-calibrated repair model. It does not separately estimate fixed setup costs or event-specific work.
+
+**Version matters:** these are v1.4 physical-reference values selected in Delivery 2. Release records say dashboard adoption was deferred. Older outputs use a different basis; the live version was not reverified on 13 November. Check the version before comparing.
+
+*Evidence: [value allocation and its stated limitation](../../../../Hazard_modeling/drivers/conus_grid/src/conus_grid/hail/reference.py) · [production damage response](../../../../Hazard_modeling/perils/hail/src/hail/solar/damage.py) · [reference calculation tests](../../../../Hazard_modeling/drivers/conus_grid/tests/test_hail_reference.py) · [v1.4 release and dashboard status](../../../../Hazard_modeling/docs/hazards/hail/implementation/solar/conus_grid/version_1_4/README.md). Internal repository links require access.*

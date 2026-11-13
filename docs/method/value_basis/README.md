@@ -17,7 +17,7 @@ These files are method support, not raw source drops and not runtime artifacts.
 
 | File | Role |
 |---|---|
-| [Solar and Wind: project value, TIV and damage](asset_values_and_damage_quick_guide.html) · [Markdown source](asset_values_and_damage_quick_guide.md) | Start here: illustrated two-page draft covering valuation terms, insurance, source choices, Solar/Wind subsystem tables and the 12.2% support row. The HTML is generated from the Markdown source. |
+| [Solar and Wind: project value, TIV and damage](asset_values_and_damage_quick_guide.html) · [Markdown source](asset_values_and_damage_quick_guide.md) | Start here: illustrated three-page draft covering valuation terms, insurance, source choices, Solar/Wind tables and a verified replacement-support calculation. The HTML and PDF export are generated from the Markdown source; PDF renders live under `outputs/pdf/`. |
 | [`supporting_evaluation_guide.md`](supporting_evaluation_guide.md) | Explains financial valuation vs physical-damage valuation, basis selection, allocation, and at-risk fraction. |
 | [`solar_wind_value_breakdown.xlsx`](solar_wind_value_breakdown.xlsx) | Sourced solar/wind value-breakdown workbook mapping public cost benchmarks into subsystem/component buckets. |
 
