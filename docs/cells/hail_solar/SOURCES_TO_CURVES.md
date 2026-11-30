@@ -31,7 +31,7 @@ Withheld means no number is given, because nobody knows; it is not the same as z
 
 **On the Damage dashboard:** [1 · thin glass-on-glass](https://damage-curves-wsd6lcl64q-uc.a.run.app/cells/hail_solar/curves/HAIL_SOLAR_FRAGILE_THIN_GG)
 
-Two laboratories fired ice balls at thin-glass panels and counted how many cracked. PVEL reported three results in 2023: at 35 mm, 18 % of panels cracked; at 40 mm, 57 %; at 50 mm, 89 %. Kiwa PVEL reported two results in 2026: at 40 mm, 43 % cracked, and at 45 mm, 61 %. Those five counts are the five dots. The Damage team drew one S-shaped line as close as possible to all five.
+The same laboratory, [Kiwa PVEL (formerly PVEL)](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/about/), reported results in different scorecard years. Its 2023 results were 18 % at 35 mm, 57 % at 40 mm, and 89 % at 50 mm; its 2026 results were 43 % at 40 mm and 61 % at 45 mm. Those five percentages supplied the earlier fragile-curve fit; the two years are different datasets from one laboratory.
 
 Half the panels crack at 41 mm, a little smaller than a golf ball: if hail that size hits a plant with these panels, about half of them are expected to crack. Smaller hail cracks fewer and bigger hail cracks more. Every dot is a laboratory count, so the curve is marked published (T2).
 
@@ -105,7 +105,7 @@ The damage-curve review judged every curve by one question: is it good enough fo
 
 Six of the eight numbers the cell cites were confirmed in their sources.
 
-The curves' shape and midpoint were fitted to public laboratory hail-impact test results (PVEL and Kiwa), so they rest on measurements rather than judgment.
+The curves' shape and midpoint were fitted to public Kiwa PVEL hail-impact results from different years, so they rest on measurements rather than judgment.
 
 Hazard compared the model with published solar loss ranges from five insurers and brokers, and says plainly that this is a ballpark check and only partly independent.
 
@@ -129,7 +129,7 @@ Two things on the Hazard side set the loss level more than the curve does. Hazar
 
 Insurer claims by hail size for utility solar plants would test both the rule that a broken module glass means a replaced module and the effect of the radar floor.
 
-In short: two laboratories (group B) supply every measured dot. One guide (group C) supplies the pass or fail test that the dossier turned into the 1 % and 0.5 % dots. A memo, that same guide and a tracker maker's announcement (group D) justify the stow rule, whose numbers were chosen by the Damage team. The other fifteen sources set the axis (group E), turn the curve into dollars (group F), describe the method (group H), give background (group I), or are not used (group J).
+In short: one laboratory, Kiwa PVEL, supplies the public measured percentages across multiple scorecard years (group B). One guide (group C) supplies the pass or fail test used as a fit interpretation for the current default and as the earlier 1 % and 0.5 % assumptions. A memo, that same guide and a tracker maker's announcement (group D) justify the stow rule, whose numbers were chosen by the Damage team. The remaining sources set the axis (group E), turn the curve into dollars (group F), describe the method (group H), give background (group I), or are not used (group J).
 
 ## All 21 sources, sorted by what each one does: with links and where each number sits
 
