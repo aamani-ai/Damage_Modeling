@@ -29,6 +29,8 @@ Withheld means no number is given, because nobody knows; it is not the same as z
   - Says: in the lab, these shares of the same panels broke: ③ 40 mm: 43 %  ④ 45 mm: 61 %
   - So: dots ③ and ④; the line is drawn through all five dots
 
+**Sampling caveat for curve 1:** Under [Kiwa PVEL's earlier step rule](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/contact/pqp-v11/), 2.0/2.0 glass//glass started at 40 mm; two more samples went to 45 mm only if none broke, or to 35 mm if one broke. Thus 45 mm groups lean strong. The [2023 scorecard](https://2023modulescorecard.pvel.com/hail-stress-sequence/) says manufacturers could choose the 35 and 40 mm retests. These size groups are not random samples of one module population.
+
 **On the Damage dashboard:** [1 · thin glass-on-glass](https://damage-curves-wsd6lcl64q-uc.a.run.app/cells/hail_solar/curves/HAIL_SOLAR_FRAGILE_THIN_GG)
 
 The same laboratory, [Kiwa PVEL (formerly PVEL)](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/about/), reported results in different scorecard years. Its 2023 results were 18 % at 35 mm, 57 % at 40 mm, and 89 % at 50 mm; its 2026 results were 43 % at 40 mm and 61 % at 45 mm. Those five percentages supplied the earlier fragile-curve fit; the two years are different datasets from one laboratory.
@@ -44,6 +46,8 @@ Half the panels crack at 41 mm, a little smaller than a golf ball: if hail that 
 - **[#16 · Kiwa PVEL 2024 scorecard](https://2024modulescorecard.pvel.com/hail-stress-sequence/):** 40% at 50 mm and about 12.5% at 45 mm are represented by 2/5 and 1/8.
 - **[Kiwa PVEL 2025 archived scorecard](https://web.archive.org/web/20250907234440/https://scorecard.pvel.com/hail-stress-sequence/):** designs count as one unit each: 2/8 at 45 mm, 7/19 at 50 mm, and 5/6 at 55 mm. Its 40 mm test is left out.
 - **[#4 · Kiwa PVEL 2026 scorecard](https://scorecard.pvel.com/hail-stress-sequence/):** module counts are 0/12 at 45 mm, 7/16 at 50 mm, and 2/4 at 55 mm.
+
+**Sampling caveat for curve 2:** The [earlier Kiwa PVEL rule](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/contact/pqp-v11/) says, “we will start with 50 mm hail, then increase to 55 mm on two additional samples” if none broke, or decrease to 45 mm after breakage. The 45 mm glass//backsheet group therefore leans weak and the 55 mm group leans strong. The 2026 counts (16 at 50 mm, 12 at 45 mm, 4 at 55 mm) fit this rule, not the [newer procedure](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/pqp/hss/) that starts five fully tempered samples at 45 mm. No size group is a random sample.
 
 **On the Damage dashboard:** [2 · ordinary 3.2 mm glass (default)](https://damage-curves-wsd6lcl64q-uc.a.run.app/cells/hail_solar/curves/HAIL_SOLAR_DEFAULT_3P2_GBS)
 
@@ -61,6 +65,8 @@ The docs r10 curve is a smooth logistic fitted by binomial maximum likelihood to
 - **[#4 · Kiwa PVEL 2026 scorecard](https://scorecard.pvel.com/hail-stress-sequence/)** (numbers on the curve come from it)
   - Says: ② 45 mm: 7 % of hardened panels broke in the lab
   - So: dot ②; the line is drawn through ① and ②
+
+**Sampling caveat for curve 3:** The [earlier Kiwa PVEL rule](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/contact/pqp-v11/) routes glass//backsheet tests down from 50 to 45 mm after breakage, making that 45 mm group lean weak; glass//glass reaches 45 mm only after no breakage at 40 mm, making that group lean strong. The pooled 7% thicker-glass result is a tested-design aggregate, not a random sample or a universal hardened-module rate.
 
 **On the Damage dashboard:** [3 · hail-hardened](https://damage-curves-wsd6lcl64q-uc.a.run.app/cells/hail_solar/curves/HAIL_SOLAR_HARDENED_THICKER)
 
@@ -138,6 +144,7 @@ Each source has the same number here as on the Damage dashboard, in the ‘Sourc
 | # | Source · link · where to look | What it contributes |
 |---|---|---|
 | **B · Puts a measured dot on a curve** | | |
+| — | **Kiwa PVEL test selection**<br>[earlier PQP rule](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/contact/pqp-v11/) · [2023 scorecard retests](https://2023modulescorecard.pvel.com/hail-stress-sequence/) · [newer HSS procedure](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/pqp/hss/) | Read all curve points above with the step-rule caveat: glass//backsheet 45 mm groups lean weak and 55 mm groups lean strong; glass//glass 45 mm groups lean strong. The 2023 35/40 mm retests were manufacturer-selected. The 2026 module counts fit the earlier two-additional-sample rule. |
 | 5 | **PVEL 2023 scorecard, Hail Stress Sequence**<br>[2023modulescorecard.pvel.com … hail-stress-sequence](https://2023modulescorecard.pvel.com/hail-stress-sequence/)<br>Where to look: Key Takeaways: under the heading “Glass//glass modules are more than twice as likely to break than glass//backsheet” (89 % and 39 % at 50 mm) and under “Glass breakage reduced at lower hail diameters, but wasn’t completely eliminated” (57 % at 40 mm, 18 % at 35 mm). Verified on the page 12 Nov. | Gives dots ①, ② and ⑤ on curve 1 (35 mm: 18 %, 40 mm: 57 %, 50 mm: 89 %) and dot ② on curve 2 (50 mm: 39 %). These are lab counts of broken panels. |
 | 4 | **Kiwa PVEL 2026 scorecard, Hail Stress Sequence**<br>[scorecard.pvel.com … hail-stress-sequence](https://scorecard.pvel.com/hail-stress-sequence/)<br>Where to look: On the 2026 Scorecard page: “HSS Key Takeaways”, “Standard modules” callout — “43% of modules with this glass thickness break from 40 mm hail impacts” and the large “61%” figure, “of 2.0 mm glass//2.0 mm glass modules break from 45 mm hail”; “Hail-hardened modules” callout, large “7%” figure, “of thicker glass modules break from 45 mm hail”. | Gives dots ③ and ④ on curve 1 (40 mm: 43 %, 45 mm: 61 %) and dot ② on curve 3 (45 mm: 7 %). These are lab counts of broken panels. |
 | 16 | **Kiwa PVEL 2024 scorecard**<br>[2024modulescorecard.pvel.com … hail-stress-sequence](https://2024modulescorecard.pvel.com/hail-stress-sequence/)<br>Where to look: Test Result Spotlight text gives 89% breakage for 2.0/2.0 glass//glass and 40% for 3.2 mm glass//backsheet at 50 mm; the [breakage chart](https://2024modulescorecard.pvel.com/wp-content/uploads/Glass-Breakage-Graph-1.jpg) shows about 12.5% for 3.2 mm glass//backsheet at 45 mm. The page also reports three 2.5/2.5 glass//glass designs with no breakage at 50 mm. | The docs r10 default refit uses the 2024 glass//backsheet rates as 2/5 at 50 mm and 1/8 at 45 mm, the smallest sample counts consistent with the published percentages. The 2.5/2.5 result supports the hardened construction distinction; it is not a fitted point. |
