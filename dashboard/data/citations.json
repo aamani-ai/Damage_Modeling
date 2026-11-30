@@ -8247,7 +8247,6 @@
      },
      "aliases": [
       "EV_PVEL_2026_HSS",
-      "E_PVEL_2025_HSS",
       "KIWA_PVEL_2026_HSS"
      ],
      "doi": null,
@@ -8671,6 +8670,32 @@
      "link_note": null
     },
     {
+     "id": "E_PVEL_2025_HSS",
+     "title": "Kiwa PVEL 2025 HSS (archived)",
+     "citation": "Kiwa PVEL 2025 HSS (archived)",
+     "url": "https://web.archive.org/web/20250907234440/https://scorecard.pvel.com/hail-stress-sequence/",
+     "locator": null,
+     "role": "lab aggregate / selector evidence",
+     "tier": null,
+     "permitted": null,
+     "prohibited": null,
+     "decision": null,
+     "accessed_on": null,
+     "provenance": "extracted-from-workbook",
+     "from": {
+      "file": "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx",
+      "sheet": "Hail_Evidence_Params"
+     },
+     "aliases": [
+      "E_PVEL_2025_HSS"
+     ],
+     "doi": null,
+     "link": "https://web.archive.org/web/20250907234440/https://scorecard.pvel.com/hail-stress-sequence/",
+     "link_kind": "url",
+     "no_link_sentence": null,
+     "link_note": null
+    },
+    {
      "id": "E_PVEL_WHITEPAPER",
      "title": "PVEL Hail Stress Sequence whitepaper",
      "citation": "PVEL Hail Stress Sequence whitepaper",
@@ -9022,7 +9047,7 @@
      "tier": null,
      "strength": "medium/high",
      "parameter_or_rule": "fragile curve; default curve",
-     "how_used": "Fits fragile curve and default 50 mm anchor; supports archetype separation.",
+     "how_used": "Fits fragile curve and default 50 mm anchor; supports archetype separation. PVEL 2023 35/40 mm retests were manufacturer-selected, not random size groups.",
      "numeric": "GG: 35mm 18%, 40mm 57%, 50mm 89%; GBS: 50mm 39%",
      "status": null,
      "update_trigger": null,
@@ -9059,14 +9084,14 @@
      "text": "3.2 mm glass//backsheet and hail-hardened designs have lower breakage rates than 2.0 mm glass//2.0 mm glass; hail-hardened sample sizes are limited.",
      "type": "lab aggregate / selector evidence",
      "source_ids": [
-      "EV_PVEL_2026_HSS"
+      "E_PVEL_2025_HSS"
      ],
-     "source_name": "Kiwa PVEL current HSS page",
+     "source_name": "Kiwa PVEL 2025 HSS (archived)",
      "locator": null,
      "tier": null,
      "strength": "medium/high",
      "parameter_or_rule": "hail-hardened curve status",
-     "how_used": "Supports hardened curve direction and caveat that sample sizes remain limited.",
+     "how_used": "Supports hardened curve direction and caveat that sample sizes remain limited. Earlier HSS step-rule size groups were selected by prior breakage, not random samples.",
      "numeric": "current public comparative result",
      "status": null,
      "update_trigger": null,
@@ -9500,7 +9525,7 @@
     },
     {
      "from": "E_PVEL_2025_HSS",
-     "to": "EV_PVEL_2026_HSS",
+     "to": "E_PVEL_2025_HSS",
      "kind": "claim→source"
     },
     {
@@ -9560,7 +9585,6 @@
     "E_HAZ_NOAA_STORMEVENTS": "EV_NOAA_STORM_EVENTS_HAIL_SIZE",
     "SRC_NOAA_STORM_EVENTS_FAQ": "EV_NOAA_STORM_EVENTS_HAIL_SIZE",
     "EV_PVEL_2026_HSS": "EV_PVEL_2026_HSS",
-    "E_PVEL_2025_HSS": "EV_PVEL_2026_HSS",
     "KIWA_PVEL_2026_HSS": "EV_PVEL_2026_HSS",
     "EV_PVEL_2023_HSS": "EV_PVEL_2023_HSS",
     "E_PVEL_2023_HSS": "EV_PVEL_2023_HSS",
@@ -9581,6 +9605,7 @@
     "SRC_SITE_OPERATIONS_INPUT": "SRC_SITE_OPERATIONS_INPUT",
     "SRC_SITE_SWATH_OVERLAY": "SRC_SITE_SWATH_OVERLAY",
     "E_PVEL_2024_HSS": "E_PVEL_2024_HSS",
+    "E_PVEL_2025_HSS": "E_PVEL_2025_HSS",
     "E_PVEL_WHITEPAPER": "E_PVEL_WHITEPAPER",
     "E_VDE_HAIL_STOW": "E_VDE_HAIL_STOW",
     "E_FTC_HAIL_STOW": "E_FTC_HAIL_STOW",
@@ -9612,11 +9637,11 @@
     "files": [
      {
       "path": "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx",
-      "sha256": "2361804760bdf801dad23e23291d920388501fa54ebd3968e073fe5cb5a0a560"
+      "sha256": "b591cb1655a15dda43ed37980885a0fb7291aad78001a1f92699e39270d56442"
      },
      {
       "path": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md",
-      "sha256": "e725ace045ad7a9d4e2b935053078149f0934af4dfb71e6caa03de44e17069ce"
+      "sha256": "c77668ff64ae958981aaa115744beb44166b2b0d5c1bf82dfb8c0d9af9b4a1d7"
      }
     ],
     "assumptions": [
@@ -9865,8 +9890,8 @@
     ]
    },
    "link_counts": {
-    "total": 21,
-    "linked": 20,
+    "total": 22,
+    "linked": 21,
     "locator_only": 1,
     "neither": 0,
     "markers": 0,
