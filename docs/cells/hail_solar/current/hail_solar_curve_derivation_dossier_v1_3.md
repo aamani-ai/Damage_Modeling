@@ -282,9 +282,11 @@ These are **not** manufacturer-specific warranty curves. They are generic archet
 
 ## 7. Default 3.2 mm glass//backsheet curve derivation
 
-The default curve is a two-anchor logistic fit.
+**Current runtime: model v1.1/docs r10 (24 Nov 2026).** The default 3.2 mm glass//backsheet curve is a smooth logistic with `D50 = 51.5653 mm` and `k = 0.303422/mm`, fitted by binomial maximum likelihood. The published artifact's derivation rationale uses IEC 61215 pass as 0/20 at 25 mm; Kiwa PVEL 2026 module counts of 0/12 at 45 mm, 7/16 at 50 mm, and 2/4 at 55 mm; PVEL 2023 and 2024 percentages at the smallest sample they allow (7/18 and 2/5 at 50 mm, 1/8 at 45 mm); and PVEL 2025 designs as one unit each (2/8 at 45 mm, 7/19 at 50 mm, 5/6 at 55 mm). The 2025 40 mm test was left out. There is no threshold at 1.75 inches. The IEC and percentage-derived counts are fit interpretations, not all observed sample counts.
 
-### 7.1 Anchors
+**Before r10 (historical model v1.0/docs r7):** The following two-anchor derivation documents the previously published default curve. Its parameters and 1% IEC interpretation do not describe the current default curve.
+
+### 7.1 Before-r10 anchors
 
 | Anchor | Diameter | Probability | Evidence role |
 |---|---:|---:|---|
@@ -296,7 +298,7 @@ Source notes:
 - DOE/FEMP summarizes IEC 61215 hail certification and optional larger ice-ball tests, including diameter, mass, and velocity. The baseline 25 mm test is treated as a near-zero replacement anchor, not as a field damage curve.
 - PVEL’s 2023 Hail Stress Sequence reports 39% glass breakage for 3.2 mm glass//backsheet modules during 50 mm hail testing.
 
-### 7.2 Formula
+### 7.2 Before-r10 formula
 
 For a logistic curve:
 
@@ -335,7 +337,7 @@ P_break_default(D)
   = 1 / (1 + exp(-0.165912 × (D - 52.696)))
 ```
 
-### 7.3 Interpretation
+### 7.3 Before-r10 interpretation
 
 This curve says:
 
@@ -934,7 +936,7 @@ Base curve:
 Selector:
     module_archetype
         fragile thin glass//glass        → D50 ≈ 41.1 mm
-        default 3.2mm glass//backsheet   → D50 ≈ 52.7 mm
+        default 3.2mm glass//backsheet   → D50 = 51.5653 mm (model v1.1/docs r10)
         hail-hardened/thicker glass      → D50 ≈ 64.1 mm
 
 Conditioner:

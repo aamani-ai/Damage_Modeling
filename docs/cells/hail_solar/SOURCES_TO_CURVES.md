@@ -4,7 +4,7 @@ Damage-curve review · hail × solar farm
 
 A hail curve for a solar plant answers one question: **if a hailstone of a given size hits a solar panel, what share of the panels will break?**
 
-There are three curves, one for each kind of panel glass, and one adjustment for plants whose panels can tilt away from a storm. Each dot is one published number, from the PVEL 2023 laboratory scorecard, the Kiwa PVEL 2026 scorecard or the certification test described in the DOE guide. Every dot sits at its real hail size and its real breakage share, and the Damage team drew the line through the dots.
+There are three curves, one for each kind of panel glass, and one adjustment for plants whose panels can tilt away from a storm. Kiwa PVEL's 2023–2026 scorecards and the IEC certification test inform them. The default curve was refit in docs r10 (24 Nov 2026); its fitted points and sample-count assumptions are described below. The fragile and hardened curves retain their earlier parameters.
 
 ### What the labels on this page mean
 
@@ -35,24 +35,21 @@ Two laboratories fired ice balls at thin-glass panels and counted how many crack
 
 Half the panels crack at 41 mm, a little smaller than a golf ball: if hail that size hits a plant with these panels, about half of them are expected to crack. Smaller hail cracks fewer and bigger hail cracks more. Every dot is a laboratory count, so the curve is marked published (T2).
 
-## Curve 2 · ordinary 3.2 mm glass-on-backsheet modules (the default)
+## Curve 2 · ordinary 3.2 mm glass-on-backsheet modules (the default, docs r10)
 
 **What each source says, and what that means for the line**
 
-- **#1/14 · DOE/FEMP hail guide** (numbers on the curve come from it)
-  - Says: every panel must pass the IEC test with 25 mm hail
-  - So: dot ① (25 mm: 1 %) is our judgment, based on that test
-- **[#5 · PVEL 2023 scorecard](https://2023modulescorecard.pvel.com/hail-stress-sequence/)** (numbers on the curve come from it)
-  - Says: ② 50 mm: 39 % of ordinary panels broke in the lab
-  - So: dot ②; the line is drawn through ① and ②
+- **#1/14 · DOE/FEMP hail guide:** IEC 61215 pass at 25 mm is represented as 0 broken in 20 tests for this fit; this is a fit interpretation, not a reported sample count.
+- **[#5 · PVEL 2023 scorecard](https://2023modulescorecard.pvel.com/hail-stress-sequence/):** 39% at 50 mm is represented by the smallest consistent count, 7/18.
+- **[#16 · Kiwa PVEL 2024 scorecard](https://2024modulescorecard.pvel.com/hail-stress-sequence/):** 40% at 50 mm and about 12.5% at 45 mm are represented by 2/5 and 1/8.
+- **[Kiwa PVEL 2025 archived scorecard](https://web.archive.org/web/20250907234440/https://scorecard.pvel.com/hail-stress-sequence/):** designs count as one unit each: 2/8 at 45 mm, 7/19 at 50 mm, and 5/6 at 55 mm. Its 40 mm test is left out.
+- **[#4 · Kiwa PVEL 2026 scorecard](https://scorecard.pvel.com/hail-stress-sequence/):** module counts are 0/12 at 45 mm, 7/16 at 50 mm, and 2/4 at 55 mm.
 
 **On the Damage dashboard:** [2 · ordinary 3.2 mm glass (default)](https://damage-curves-wsd6lcl64q-uc.a.run.app/cells/hail_solar/curves/HAIL_SOLAR_DEFAULT_3P2_GBS)
 
-This is the kind of panel most plants have, so it is the default curve. It has only two dots. The dot at 25 mm, about the size of a quarter coin, is not a count. Every panel sold must survive a 25 mm ice ball to be certified, and the DOE guide describes that test.
+The docs r10 curve is a smooth logistic fitted by binomial maximum likelihood to those interpreted counts. Its D50 is 51.5653 mm and its slope is 0.303422 per mm. It has no threshold at 1.75 inches. The percentages and the IEC pass were converted into the stated counts for fitting; they are not all direct published counts. The result estimates a module breakage share, not a guaranteed loss at a site.
 
-"Survives" is a word rather than a number, and a line cannot be drawn through a word, so the Damage team chose 1 % to stand for "almost none break". That 1 % is the Damage team's choice, not a figure from any laboratory. The dot at 50 mm, about the size of a hen's egg, is PVEL's 2023 count: 39 % of these panels cracked.
-
-The Damage team drew one S-shaped line through the two dots; half the panels crack at 53 mm. The 50 mm count is published. The 25 mm dot is a published test read as near zero. The line is the Damage team's.
+**Before r10 (historical model v1.0/docs r7):** The default curve used two interpreted anchors: 1% at 25 mm from the IEC pass and 39% at 50 mm from PVEL 2023. Its D50 was 52.696 mm and its slope was 0.165912 per mm. That description applies to the still-published older artifact, not the current default curve.
 
 ## Curve 3 · hail-hardened modules
 
@@ -99,6 +96,8 @@ The numbers were chosen by the Damage team ([section 13.3 of the dossier](https:
 [Section 13.4 of the dossier](https://github.com/aamani-ai/damage_modeling/blob/main/docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#134-why-this-is-a-placeholder) (the Damage team’s write-up of how the hail × solar curves were built) says they should be replaced when tracker-specific hail tests, an angle-specific impact model, or insurance claims sorted by stow angle become available. This is not a fourth curve. It is a rule applied on top of whichever of the three curves a plant uses, and only when the plant's data says it has trackers that can stow.
 
 ## What the review checked, and why it is usable for screening
+
+**Before r10 review note:** The counts and default-curve comparisons in this review summary describe the earlier model v1.0/docs r7 review. The current default fit and its source counts are in Curve 2 above.
 
 The damage-curve review judged every curve by one question: is it good enough for a rough national map? That means the size of the loss is about right, places come out in a sensible order, and the curve says what it leaves out. For each curve it checked that the numbers come from the documents cited, whether it is the right curve for a national map, and whether Hazard feeds it the right input.
 
