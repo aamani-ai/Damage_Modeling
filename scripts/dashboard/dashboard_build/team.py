@@ -194,7 +194,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 source = _catalogue_source(sub["entry_id"], wording)
             elif sub["cell_state"] == "not_named":
                 cell_dir = ROOT / "docs" / "cells" / sub["entry_id"]
-                wording = "not checked against the cell's workbook" if list(cell_dir.glob("current/*.xlsx")) else "not mentioned"
+                wording = "Workbook mapping pending" if list(cell_dir.glob("current/*.xlsx")) else "not mentioned"
                 source = None
             else:
                 wording = gap.get("own_words") or "unknown"

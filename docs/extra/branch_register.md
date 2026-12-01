@@ -52,9 +52,11 @@ On 2026-11-29, documentation-only hail × solar corrections were requested on th
 
 On 2026-12-01 the 30 November Damage review events, the `accepted_with_condition` event and the 19 November Hazard `review_started` events were pushed (`0e7761f` to `945c532`). Later that day JL asked that every `accepted_with_condition` event state its condition and why, and that four more convective wind value-share parts be logged `wrong`; that commit was pushed on JL's instruction. See `dashboard/BRANCH_CHANGES.md`.
 
+On 2026-12-01 the owner requested that the Team view UI refinements be pushed: separate damage and curve status columns, clearer source notes and review labels, smaller disclosure triangles, contained help popovers, and grouped timeline entries for decisions shared by multiple curves. This commit records those UI changes.
+
 | Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
 |---|---|---|---|---|---|---|
-| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December conditions commit (prior commit `945c532`) | 2026-11-24 · 2026-12-01 | 30 / 0 | no | 142 | Pushed for Damage team review on the owner's instruction; keep open. |
+| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December Team view UI refinements commit | 2026-11-24 · 2026-12-01 | 31 / 0 | no | 142 | Pushed for Damage team review on the owner's instruction; keep open. |
 | `origin/deploy/damage-curves` | `a4867ec` | 2026-10-22 · 2026-11-14 | 0 / 2 | yes | 0 | Deployment pointer; it has not received the hail × solar r10 release. |
 
 *"Behind" is left blank for Jung A's rows because `main` moved by six merge commits on 2026-10-20; the script

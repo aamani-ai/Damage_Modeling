@@ -52,7 +52,7 @@ export default async function DossierPage({ params }: { params: Promise<{ entry:
   const teamCurve = teamTile?.team?.rows.flatMap((row) => row.curves).find((item) => item.id === curveId);
   const teamStatus = teamCurve?.color === "green" ? (teamCurve.condition ? "◆ accepted with condition" : "agreed")
     : teamCurve?.color === "yellow" ? "in review"
-    : teamCurve?.color === "red" ? "flagged wrong"
+    : teamCurve?.color === "red" ? "flagged"
     : "no curve-level decision logged";
   const teamStatusClass = teamCurve?.color === "green" ? "bg-[var(--team-green)] text-[var(--team-green-text)]"
     : teamCurve?.color === "yellow" ? "bg-[var(--team-yellow)] text-[var(--team-yellow-text)]"

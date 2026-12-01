@@ -76,7 +76,7 @@ export function InfoHint({ children, align = "left", label = "More information" 
         i
       </button>
       {open ? (
-        <div id={id} role="dialog" className={`absolute z-50 mt-1.5 w-80 rounded-md border border-border bg-card p-2.5 text-[12px] font-normal normal-case leading-relaxed tracking-normal text-card-foreground shadow-lg ${align === "right" ? "right-0" : "left-0"}`}>
+        <div id={id} role="dialog" className={`absolute z-50 mt-1.5 w-80 whitespace-normal break-words rounded-md border border-border bg-card p-2.5 text-left text-[12px] font-normal normal-case leading-relaxed tracking-normal text-card-foreground shadow-lg ${align === "right" ? "right-0" : "left-0"}`}>
           {children}
         </div>
       ) : null}
