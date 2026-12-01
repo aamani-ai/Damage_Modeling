@@ -2613,6 +2613,7 @@
           "label": "PV modules",
           "share": 0.33175698019037186,
           "wording": "PV modules (glass and cells)",
+          "short": null,
           "source": "docs/cells/hail_solar/current/hail_solar__model_v1_1__docs_r10__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -2645,97 +2646,159 @@
             "review_basis": null,
             "source": "docs/cells/hail_solar/current/hail_solar__model_v1_1__docs_r10__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "mounting",
           "label": "Mounting: trackers and racking",
           "share": 0.17460064821189464,
           "wording": "Racking structure (secondary, open; no curve)",
+          "short": "Judged too small to matter; no source yet.",
           "source": "docs/cells/catalogue/hail_solar.json#L12",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The cell says hail can damage the racking in extreme cases and left the question open in its workbook, waiting for a sourcing pass that never happened. No search is recorded; the only reason given is that it is small, with no number behind it (racking and trackers are about 12.5% of the plant's value).",
+           "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L870",
+           "review": "SJ's 28 Oct list agrees hail on racking is not a priority. Logged as a Damage to-do: look for hail damage cases, or record a reasoned zero.",
+           "review_source": "Trails report, 1 Dec",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "foundations",
           "label": "Foundations",
           "share": 0.035457552445859936,
           "wording": "Inverters, substation, foundations, civil works and drainage (treated as no direct hail damage by coverage decision; no curve)",
+          "short": "Hail does no direct damage.",
           "source": "docs/cells/catalogue/hail_solar.json#L15",
           "damage_call": "no_direct_damage",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no direct damage · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "no_damage",
+           "cell_says": "The write-up decides that hail does not damage foundations, civil works or drainage directly: hail does not normally cause them to be replaced. This is the team's judgment; no search or field data is recorded for it.",
+           "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L874",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "inverters",
           "label": "Inverters and combiners",
           "share": 0.04458055138005733,
           "wording": "DR≈0 / optional secondary",
+          "short": "Hail does no direct damage.",
           "source": "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx · Hail_Solar_Coverage!C15",
           "damage_call": "no_direct_damage",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no direct damage · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "no_damage",
+           "cell_says": "The write-up decides that hail does not damage inverters directly: they are enclosed. This is the team's judgment; no search or field data is recorded for it.",
+           "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L871",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "collection",
           "label": "Collection cable",
           "share": 0.12391023656366706,
           "wording": "DR≈0 for direct hail",
+          "short": "Hail does no direct damage.",
           "source": "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx · Hail_Solar_Coverage!C18",
           "damage_call": "no_direct_damage",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no direct damage · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "no_damage",
+           "cell_says": "The workbook decides cables and trenches take no direct hail damage in a normal layout, unless cable runs unusually above ground. This is the team's judgment; no search is recorded.",
+           "source": "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx · Hail_Solar_Coverage!C18",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "substation",
           "label": "Transformers, switchgear and the GSU substation",
           "share": 0.12133194989726823,
           "wording": "Inverters, substation, foundations, civil works and drainage (treated as no direct hail damage by coverage decision; no curve)",
+          "short": "Hail does no direct damage.",
           "source": "docs/cells/catalogue/hail_solar.json#L15",
           "damage_call": "no_direct_damage",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no direct damage · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "no_damage",
+           "cell_says": "The write-up decides that hail does not damage the substation directly: its electrical parts are not exposed the way module glass is. This is the team's judgment; no search or field data is recorded for it.",
+           "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L872",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "scada",
           "label": "SCADA and communications",
           "share": 0.0014923745883854477,
           "wording": "SCADA and met instruments (optional secondary; no curve)",
+          "short": "Optional part; judged too small to matter.",
           "source": "docs/cells/catalogue/hail_solar.json#L14",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The write-up says exposed instruments can be damaged but are a small share of value. The coverage rule checks value before evidence, so a part judged small never gets a search; none is recorded.",
+           "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L873",
+           "review": "SJ's 28 Oct list also marks it not relevant for hail. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "grounding",
           "label": "Grounding and lightning protection",
           "share": 0.009552336582909908,
           "wording": "not mentioned",
+          "short": null,
           "source": null,
           "damage_call": "unknown",
           "color": "white",
@@ -2743,27 +2806,44 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "not_looked",
+           "cell_says": "The hail cell never mentions grounding or lightning protection.",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil",
           "label": "Civil works: roads, fencing, buildings",
           "share": 0.03557062789006132,
           "wording": "Inverters, substation, foundations, civil works and drainage (treated as no direct hail damage by coverage decision; no curve)",
+          "short": "Hail does no direct damage.",
           "source": "docs/cells/catalogue/hail_solar.json#L15",
           "damage_call": "no_direct_damage",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no direct damage · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "no_damage",
+           "cell_says": "The write-up decides that hail does not damage roads, fencing or buildings directly: hail does not normally cause them to be replaced. This is the team's judgment; no search or field data is recorded for it.",
+           "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L874",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "support",
           "label": "Replacement support and fieldwork",
           "share": 0.1217467422495242,
           "wording": "Module hardware plus all general replacement fieldwork",
+          "short": null,
           "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L842",
           "damage_call": "cost_follows",
           "color": "not_counted",
@@ -2771,7 +2851,10 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -2805,6 +2888,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 5,
+        "to_do": 2,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -2888,6 +2973,7 @@
           "label": "PV modules",
           "share": 0.33175698019037186,
           "wording": "PV modules",
+          "short": null,
           "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -2904,27 +2990,42 @@
             "review_basis": null,
             "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "mounting",
           "label": "Mounting: trackers and racking",
           "share": 0.17460064821189464,
           "wording": "Mounting and racking structure (debris and velocity load is a candidate mechanism; no curve)",
+          "short": "Debris and fast water not modeled yet.",
           "source": "docs/cells/catalogue/flood_solar.json#L12",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "An early version left the racking out because flood damages it through debris and fast water, not water depth, and put that work off until after the electrical parts. The current version dropped it from its list of open items; nobody looked for evidence.",
+           "source": "docs/cells/flood_solar/basics/MODEL_REFERENCE.md#L67",
+           "review": "SJ's 28 Oct list ranks flood damage to racking as the first solar curve to build. One flooded plant in an IEA PVPS 2022 report had arrays broken by fast water and debris. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "foundations",
           "label": "Foundations",
           "share": 0.035457552445859936,
           "wording": "Foundations",
+          "short": null,
           "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -2941,13 +3042,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "inverters",
           "label": "Inverters and combiners",
           "share": 0.04458055138005733,
           "wording": "Combiner boxes and DC protection",
+          "short": null,
           "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -2972,13 +3077,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "collection",
           "label": "Collection cable",
           "share": 0.12391023656366706,
           "wording": "AC and DC collection cable",
+          "short": null,
           "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -2995,13 +3104,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation",
           "label": "Transformers, switchgear and the GSU substation",
           "share": 0.12133194989726823,
           "wording": "Switchgear",
+          "short": null,
           "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3026,13 +3139,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "scada",
           "label": "SCADA and communications",
           "share": 0.0014923745883854477,
           "wording": "SCADA and monitoring cabinets",
+          "short": null,
           "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3049,13 +3166,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "grounding",
           "label": "Grounding and lightning protection",
           "share": 0.009552336582909908,
           "wording": "Site drainage and flood defences (treated as protection state, not a damaged part)",
+          "short": "Protects the site; not a damaged part.",
           "source": "docs/cells/catalogue/flood_solar.json#L14",
           "damage_call": "not_damage_unit",
           "color": "white",
@@ -3063,27 +3184,47 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "not_looked",
+           "cell_says": "The cell never mentions grounding or lightning protection. The nearest line treats site drainage and flood defences as protection, not as parts that get damaged.",
+           "source": "docs/cells/flood_solar/basics/MODEL_REFERENCE.md#L65",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil",
           "label": "Civil works: roads, fencing, buildings",
           "share": 0.03557062789006132,
           "wording": "Civil works: roads, access and fencing (reviewed in the write-up; no curve)",
+          "short": "No reason given.",
           "source": "docs/cells/catalogue/flood_solar.json#L13",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "An early version left roads, access and fencing out as \"not always a replacement loss\". The current version mentions them in one line and gives no reason; nobody looked for evidence.",
+           "source": "docs/cells/flood_solar/basics/MODEL_REFERENCE.md#L66",
+           "review": "A US court record (First Solar v. Zurich) describes flood damage to arrays, roads, fences and grading at a Georgia project, with one mixed dollar figure. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "support",
           "label": "Replacement support and fieldwork",
           "share": 0.1217467422495242,
           "wording": "Replacement fieldwork is not allocated to a flood curve in the workbook's Value_Link sheet",
+          "short": null,
           "source": "docs/cells/flood_solar/current/damage_curve_records_v1_0_flood_solar.xlsx · Value_Link!K5",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -3091,7 +3232,10 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -3124,6 +3268,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 2,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -3207,6 +3353,7 @@
           "label": "PV modules",
           "share": 0.33175698019037186,
           "wording": "PV module field",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3239,13 +3386,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "mounting",
           "label": "Mounting: trackers and racking",
           "share": 0.17460064821189464,
           "wording": "Mounting structure",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3270,13 +3421,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "foundations",
           "label": "Foundations",
           "share": 0.035457552445859936,
           "wording": "Foundations",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3293,13 +3448,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "inverters",
           "label": "Inverters and combiners",
           "share": 0.04458055138005733,
           "wording": "Power conversion and collection",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3316,13 +3475,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "collection",
           "label": "Collection cable",
           "share": 0.12391023656366706,
           "wording": "Power conversion and collection",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3339,13 +3502,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation",
           "label": "Transformers, switchgear and the GSU substation",
           "share": 0.12133194989726823,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3362,13 +3529,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "scada",
           "label": "SCADA and communications",
           "share": 0.0014923745883854477,
           "wording": "SCADA and communications",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3385,27 +3556,44 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "grounding",
           "label": "Grounding and lightning protection",
           "share": 0.009552336582909908,
-          "wording": "Value crosswalk names grounding, but gives it no dedicated wind curve; lightning is a separate pathway.",
-          "source": "docs/cells/tropical_cyclone_wind_solar/current/damage_curve_records_tropical_cyclone_wind_solar__model_v2_1__docs_r2.xlsx · Value_Crosswalk!C9:O9",
-          "damage_call": "unknown",
-          "color": "white",
+          "wording": "Power conversion and collection",
+          "short": null,
+          "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+          "damage_call": "has_curve",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage accepted · Hazard review open",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [
+           {
+            "id": "TCWS21_POWER_COLLECTION_SCREENING_T4_ORDERED_STATES",
+            "color": "yellow",
+            "condition": false,
+            "waiting": "Damage accepted · Hazard review open",
+            "review_basis": null,
+            "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
+           }
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "civil",
           "label": "Civil works: roads, fencing, buildings",
           "share": 0.03557062789006132,
           "wording": "Civil infrastructure",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3422,13 +3610,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "support",
           "label": "Replacement support and fieldwork",
           "share": 0.1217467422495242,
           "wording": "This subsystem takes another part's damage ratio and has no curve of its own.",
+          "short": "Takes another part's damage.",
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar_curve_derivation_dossier__model_v2_1__docs_r2.md",
           "damage_call": "cost_follows",
           "color": "not_counted",
@@ -3436,7 +3628,10 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -3469,6 +3664,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -3552,6 +3749,7 @@
           "label": "PV modules",
           "share": 0.33175698019037186,
           "wording": "PV module attachment",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -3568,13 +3766,17 @@
             "review_basis": null,
             "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "mounting",
           "label": "Mounting: trackers and racking",
           "share": 0.17460064821189464,
           "wording": "Racking structure",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -3599,13 +3801,17 @@
             "review_basis": null,
             "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "foundations",
           "label": "Foundations",
           "share": 0.035457552445859936,
           "wording": "Foundations (uplift)",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -3622,13 +3828,17 @@
             "review_basis": null,
             "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "inverters",
           "label": "Inverters and combiners",
           "share": 0.04458055138005733,
           "wording": "Earlier r1 workbook lists this row; its treatment has not been reconciled with the current r3 artifact.",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!B8:F8",
           "damage_call": "unknown",
           "color": "white",
@@ -3636,13 +3846,22 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "named",
+           "cell_says": "The earlier workbook reviewed inverters and gave them no curve: wind damages them only if debris hits them or the enclosure is exposed. No search is recorded, and the current version has not confirmed this.",
+           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A8:F8",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "collection",
           "label": "Collection cable",
           "share": 0.12391023656366706,
           "wording": "Earlier r1 workbook lists this row; its treatment has not been reconciled with the current r3 artifact.",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!B7:F7",
           "damage_call": "unknown",
           "color": "white",
@@ -3650,13 +3869,22 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "named",
+           "cell_says": "The earlier workbook says cables are damaged only after the structure collapses, so they get no wind curve of their own. No search is recorded, and the current version has not confirmed this.",
+           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A7:F7",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "substation",
           "label": "Transformers, switchgear and the GSU substation",
           "share": 0.12133194989726823,
           "wording": "Earlier r1 workbook lists this row; its treatment has not been reconciled with the current r3 artifact.",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!B9:F9",
           "damage_call": "unknown",
           "color": "white",
@@ -3664,13 +3892,22 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "named",
+           "cell_says": "The earlier workbook says the substation is not a first-order wind risk on a solar plant, to be revisited for tornado debris. No search is recorded, and the current version has not confirmed this.",
+           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A9:F9",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "scada",
           "label": "SCADA and communications",
           "share": 0.0014923745883854477,
           "wording": "Exposed SCADA and met station",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -3687,13 +3924,17 @@
             "review_basis": null,
             "source": "docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "grounding",
           "label": "Grounding and lightning protection",
           "share": 0.009552336582909908,
           "wording": "No row-specific treatment in dashboard catalogue",
+          "short": null,
           "source": "docs/cells/catalogue/strong_wind_solar.json",
           "damage_call": "unknown",
           "color": "white",
@@ -3701,13 +3942,21 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "not_looked",
+           "cell_says": "The cell never mentions grounding or lightning protection.",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil",
           "label": "Civil works: roads, fencing, buildings",
           "share": 0.03557062789006132,
           "wording": "Earlier r1 workbook lists this row; its treatment has not been reconciled with the current r3 artifact.",
+          "short": null,
           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!B12:F12",
           "damage_call": "unknown",
           "color": "white",
@@ -3715,13 +3964,22 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "no_damage",
+           "cell_says": "The earlier workbook says straight-line wind does not directly damage roads, fencing or drainage unless debris hits them. This is the team's judgment with no search recorded, and the current version has not confirmed it.",
+           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A12:F12",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "support",
           "label": "Replacement support and fieldwork",
           "share": 0.1217467422495242,
           "wording": "Not allocated: the cell's workbook has no support or fieldwork row, so this cost is in no curve.",
+          "short": "No support row in the cell's workbook.",
           "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · Value_Link",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -3729,7 +3987,10 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -3762,6 +4023,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": "PV modules"
        }
@@ -3845,6 +4108,7 @@
           "label": "PV modules",
           "share": 0.33175698019037186,
           "wording": "PV modules",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3861,13 +4125,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "mounting",
           "label": "Mounting: trackers and racking",
           "share": 0.17460064821189464,
           "wording": "Tracker and racking",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3884,13 +4152,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "foundations",
           "label": "Foundations",
           "share": 0.035457552445859936,
           "wording": "Piles and inverter pads",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3907,13 +4179,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "inverters",
           "label": "Inverters and combiners",
           "share": 0.04458055138005733,
           "wording": "Combiner boxes",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3938,13 +4214,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "collection",
           "label": "Collection cable",
           "share": 0.12391023656366706,
           "wording": "Exposed AC and DC cable",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3961,13 +4241,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation",
           "label": "Transformers, switchgear and the GSU substation",
           "share": 0.12133194989726823,
           "wording": "Transformers and switchgear",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -3984,13 +4268,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "scada",
           "label": "SCADA and communications",
           "share": 0.0014923745883854477,
           "wording": "SCADA and communications",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -4007,13 +4295,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "grounding",
           "label": "Grounding and lightning protection",
           "share": 0.009552336582909908,
           "wording": "Grounding and lightning protection",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -4030,13 +4322,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "civil",
           "label": "Civil works: roads, fencing, buildings",
           "share": 0.03557062789006132,
           "wording": "Civil: fencing, roads, buildings, site prep",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -4053,13 +4349,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "support",
           "label": "Replacement support and fieldwork",
           "share": 0.1217467422495242,
           "wording": "Replacement support and fieldwork: no own curve; allocated once at the aggregate direct-and-civil damage ratio (T4 rule)",
+          "short": "Cost is added once, after the other damage.",
           "source": "docs/cells/catalogue/wildfire_solar.json#L12",
           "damage_call": "cost_follows",
           "color": "not_counted",
@@ -4067,7 +4367,10 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -4100,6 +4403,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -4291,110 +4596,175 @@
           "key": "rotor",
           "label": "Rotor and blades",
           "share": 0.20764017252002465,
-          "wording": "The cell has no curve for this part. The cell judged it unlikely to be reached in most layouts, which is not the same as no damage.",
+          "wording": "It usually sits above the water, but not in every layout.",
+          "short": "Usually above the water, but not always.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L49",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "GEOMETRY_SCREENED_NOT_UNIVERSAL_ZERO"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The cell left the turbine out because it usually sits above the water, while saying that is not true in every layout. Its only search covered electrical parts, so the turbine, about two thirds of the farm's physical value, was never searched.",
+           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L182",
+           "review": "SJ's 28 Oct list names the tower as relevant but not yet found. The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "tower",
           "label": "Tower",
           "share": 0.17005545286506468,
-          "wording": "The cell has no curve for this part. The cell judged it unlikely to be reached in most layouts, which is not the same as no damage.",
+          "wording": "It usually sits above the water, but not in every layout.",
+          "short": "Usually above the water, but not always.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L49",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "GEOMETRY_SCREENED_NOT_UNIVERSAL_ZERO"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The cell left the turbine out because it usually sits above the water, while saying that is not true in every layout. Its only search covered electrical parts, so the turbine, about two thirds of the farm's physical value, was never searched.",
+           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L182",
+           "review": "SJ's 28 Oct list names the tower as relevant but not yet found. The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "nacelle",
           "label": "Nacelle: gearbox, generator, yaw",
           "share": 0.20948860135551448,
-          "wording": "The cell has no curve for this part. The cell judged it unlikely to be reached in most layouts, which is not the same as no damage.",
+          "wording": "It usually sits above the water, but not in every layout.",
+          "short": "Usually above the water, but not always.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L49",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "GEOMETRY_SCREENED_NOT_UNIVERSAL_ZERO"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The cell left the turbine out because it usually sits above the water, while saying that is not true in every layout. Its only search covered electrical parts, so the turbine, about two thirds of the farm's physical value, was never searched.",
+           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L182",
+           "review": "SJ's 28 Oct list names the tower as relevant but not yet found. The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "foundation",
           "label": "Turbine foundation",
           "share": 0.07393715341959335,
-          "wording": "The cell has no curve for this part. Damage by scour and erosion needs its own treatment, which has not been built.",
+          "wording": "Damage by scour and erosion needs its own treatment, which has not been built.",
+          "short": "Scour needs its own model, not built yet.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L49",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "SEPARATE_FLOOD_SCOUR_EROSION_PATHWAY_REQUIRED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Deferred by the written plan: flood damage by direct water first, scour separately (decision FWSE-D5). The work order puts foundations last, after a separate scour and erosion study.",
+           "source": "docs/plans/flood_wind_shared_electrical/implementation_sequence.md#L29",
+           "review": "SJ's 28 Oct list names the foundation as relevant but not yet found. EPRI 2023 and an EIB 2024 guide list foundation scour as a flood risk, without numbers.",
+           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "turbine_electrical",
           "label": "Turbine-base and pad electrical",
           "share": 0.08441158348736907,
-          "wording": "The cell has no curve for this part. The wind farm's equipment would first need splitting into its own parts. How the pad transformer is built and what it is worth need defining first.",
+          "wording": "The wind farm's equipment would first need splitting into its own parts. How the pad transformer is built and what it is worth need defining first.",
+          "short": "Parts not split out yet; pad transformer build and value not defined.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L49",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "WIND_SPECIFIC_EQUIPMENT_DECOMPOSITION_REQUIRED",
            "PAD_TRANSFORMER_CONSTRUCTION_AND_VALUE_REQUIRED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no public source that goes from water depth to a repair cost for the electrical kit at the tower base. The pad transformer's build and value would also need defining first.",
+           "source": "docs/cells/flood_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_flood_wind__model_v0_1__docs_r1.md",
+           "review": "EPRI 2023 and an EIB 2024 guide name tower-base equipment and pad transformers as flood-sensitive, without numbers.",
+           "review_source": "30 Nov curve review (flood × wind farm)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "collection",
           "label": "Collection network",
           "share": 0.04436229205175601,
-          "wording": "The cell has no curve for this part. Where the cable network runs, how exposed it is and what it is worth need defining first.",
+          "wording": "Where the cable network runs, how exposed it is and what it is worth need defining first.",
+          "short": "Cable route and value not defined.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L49",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "LINE_NETWORK_EXPOSURE_AND_VALUE_REQUIRED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no public source that goes from water depth to a repair cost for the cables. Where they run and what they are worth would also need defining first.",
+           "source": "docs/cells/flood_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_flood_wind__model_v0_1__docs_r1.md",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "gsu",
           "label": "GSU substation",
           "share": null,
           "wording": "GSU / substation (whole facility)",
+          "short": null,
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -4411,44 +4781,66 @@
             "review_basis": null,
             "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "control",
           "label": "Control building, SCADA, met and O&M",
           "share": null,
           "wording": "GSU parts as separate units: switchgear, main transformer, transformer auxiliaries and controls, protection and SCADA, station service and DC, cable terminations (withheld, not zero)",
+          "short": "No reason given.",
           "source": "docs/cells/catalogue/flood_wind.json#L12",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search covered controls and found no source that goes from water depth to a repair cost. The cell's line for this part gives no other reason.",
+           "source": "docs/cells/flood_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_flood_wind__model_v0_1__docs_r1.md",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil",
           "label": "Civil: roads, pads, buildings, fences",
           "share": 0.02895871842267406,
-          "wording": "The cell has no curve for this part. Its value mixes roads, pads, buildings and fences, which would need separating first.",
+          "wording": "Its value mixes roads, pads, buildings and fences, which would need separating first.",
+          "short": "Roads, pads, buildings and fences not split apart yet.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L49",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "MIXED_CIVIL_BUCKET_REQUIRES_SPLIT"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Deferred by the written plan for two reasons: its value mixes roads, pads, buildings and fences and must be split first, and civil works come after the separate scour and erosion study.",
+           "source": "docs/plans/flood_wind_shared_electrical/implementation_sequence.md#L29",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "support",
           "label": "Fieldwork and transport support",
           "share": 0.18114602587800369,
           "wording": "Its cost (crews, cranes, transport) is added once, after the other parts' damage is known. It does not break on its own; its cost follows the damage to other parts.",
+          "short": "Cost is added once, after the other damage; does not break on its own.",
           "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L193",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -4459,7 +4851,10 @@
            "NO_INDEPENDENT_FRAGILITY"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -4492,6 +4887,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 5,
+        "to_do": 3,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -4575,23 +4972,35 @@
           "label": "Rotor and blades",
           "share": 0.20764017252002465,
           "wording": "The published source treats it as one block, which has not been split into the standard parts. The source covers only the tower, so other ways it can fail are left out.",
+          "short": "Source treats the turbine as one block; source covers the tower only.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L50",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "SOURCE_NATIVE_ATOM_NOT_HARMONIZED_TO_STANDARD_EQUIPMENT_ASSEMBLY",
            "OMITTED_NON_TOWER_FAILURE_MODES"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found field counts of broken blades but no curve from wind speed to repair cost. The cell says a blade curve would have to be built from the turbine design loads and tested against Punta Lima (near total loss) and Santa Isabel (almost none).",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L46",
+           "review": "Recommends building a blade curve from Usagi 2013 (11 of 75 blades), Punta Lima and Japanese government turbine reports with measured winds.",
+           "review_source": "30 Nov curve review (hurricane × wind farm)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "tower",
           "label": "Tower",
           "share": 0.17005545286506468,
           "wording": "Turbine tower",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -4632,130 +5041,199 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "nacelle",
           "label": "Nacelle: gearbox, generator, yaw",
           "share": 0.20948860135551448,
           "wording": "The published source treats it as one block, which has not been split into the standard parts. The source covers only the tower, so other ways it can fail are left out.",
+          "short": "Source treats the turbine as one block; source covers the tower only.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L50",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "SOURCE_NATIVE_ATOM_NOT_HARMONIZED_TO_STANDARD_EQUIPMENT_ASSEMBLY",
            "OMITTED_NON_TOWER_FAILURE_MODES"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found load and failure studies for the nacelle but no curve to repair cost.",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L47",
+           "review": "Notes that the Punta Lima losses came mostly from blades and nacelles, which have no curve.",
+           "review_source": "30 Nov curve review (hurricane × wind farm)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "foundation",
           "label": "Turbine foundation",
           "share": 0.07393715341959335,
           "wording": "The cell has no curve for this part.",
+          "short": "No reason given.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L62",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found foundation failure cases, often mixed with storm surge and scour, but no curve that transfers to a wind-only storm.",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L48",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "turbine_electrical",
           "label": "Turbine-base and pad electrical",
           "share": 0.08441158348736907,
-          "wording": "The cell has no curve for this part. The electrical value would first need splitting by part.",
+          "wording": "The electrical value would first need splitting by part.",
+          "short": "Electrical value not split by part.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L62",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "ELECTRICAL_VALUE_SPLIT_REQUIRED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no hurricane curve for the substation, cables or civil works at the detail and value the cell needs. Its value would also need splitting by part.",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L49",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "collection",
           "label": "Collection network",
           "share": 0.04436229205175601,
-          "wording": "The cell has no curve for this part. Where the cable network runs and how exposed it is need defining first.",
+          "wording": "Where the cable network runs and how exposed it is need defining first.",
+          "short": "Cable route and exposure not defined.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L62",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "LINE_NETWORK_EXPOSURE_REQUIRED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no hurricane curve for the substation, cables or civil works at the detail and value the cell needs. Where the cables run and how exposed they are would also need defining.",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L49",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "gsu",
           "label": "GSU substation",
           "share": null,
-          "wording": "The cell has no curve for this part. How exposed the whole facility is needs defining first.",
+          "wording": "How exposed the whole facility is needs defining first.",
+          "short": "Facility exposure not defined.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L62",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "FACILITY_LEVEL_EXPOSURE_REQUIRED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no hurricane curve for the substation, cables or civil works at the detail and value the cell needs. How exposed the whole facility is would also need defining.",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L49",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "control",
           "label": "Control building, SCADA, met and O&M",
           "share": null,
           "wording": "The cell has no curve for this part.",
+          "short": "No reason given.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L62",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no hurricane curve for the substation, cables or civil works at the detail and value the cell needs.",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L49",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil",
           "label": "Civil: roads, pads, buildings, fences",
           "share": 0.02895871842267406,
-          "wording": "The cell has no curve for this part. Its value mixes roads, pads, buildings and fences, which would need separating first.",
+          "wording": "Its value mixes roads, pads, buildings and fences, which would need separating first.",
+          "short": "Roads, pads, buildings and fences not split apart yet.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L62",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "MIXED_CIVIL_BUCKET_REQUIRES_SPLIT"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no hurricane curve for the substation, cables or civil works at the detail and value the cell needs. Its value would also need splitting into roads, pads, buildings and fences.",
+           "source": "docs/cells/tropical_cyclone_wind_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_tropical_cyclone_wind_wind__model_v0_1__docs_r1.md#L49",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "support",
           "label": "Fieldwork and transport support",
           "share": 0.18114602587800369,
           "wording": "Its cost (crews, cranes, transport) is added once, after the other parts' damage is known. It does not break on its own; its cost follows the damage to other parts.",
+          "short": "Cost is added once, after the other damage; does not break on its own.",
           "source": "docs/cells/tropical_cyclone_wind_wind/current/tropical_cyclone_wind_wind__model_v1_2__docs_r2__curve_artifact.json#L132",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -4766,7 +5244,10 @@
            "NO_INDEPENDENT_FRAGILITY"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -4799,6 +5280,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 8,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": "Tower"
        }
@@ -4882,6 +5365,7 @@
           "label": "Rotor and blades",
           "share": 0.20764017252002465,
           "wording": "Blade",
+          "short": null,
           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -4898,13 +5382,17 @@
             "review_basis": null,
             "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "tower",
           "label": "Tower",
           "share": 0.17005545286506468,
           "wording": "Tower",
+          "short": null,
           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -4921,13 +5409,17 @@
             "review_basis": null,
             "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "nacelle",
           "label": "Nacelle: gearbox, generator, yaw",
           "share": 0.20948860135551448,
           "wording": "Nacelle",
+          "short": null,
           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -4944,13 +5436,17 @@
             "review_basis": null,
             "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "foundation",
           "label": "Turbine foundation",
           "share": 0.07393715341959335,
           "wording": "Foundation",
+          "short": null,
           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -4967,13 +5463,17 @@
             "review_basis": null,
             "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "turbine_electrical",
           "label": "Turbine-base and pad electrical",
           "share": 0.08441158348736907,
           "wording": "Power electronics",
+          "short": null,
           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -4990,69 +5490,117 @@
             "review_basis": null,
             "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind__model_v1_0__docs_r4__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "collection",
           "label": "Collection network",
           "share": 0.04436229205175601,
           "wording": "SCADA and controls, electrical collection, substation and civil infrastructure (reviewed secondary units, no curve)",
+          "short": "Reviewed; judged too small to need a curve.",
           "source": "docs/cells/catalogue/wind_tornado_wind.json#L12",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
+           "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "gsu",
           "label": "GSU substation",
           "share": null,
           "wording": "SCADA and controls, electrical collection, substation and civil infrastructure (reviewed secondary units, no curve)",
+          "short": "Reviewed; judged too small to need a curve.",
           "source": "docs/cells/catalogue/wind_tornado_wind.json#L12",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
+           "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "control",
           "label": "Control building, SCADA, met and O&M",
           "share": null,
           "wording": "SCADA and controls, electrical collection, substation and civil infrastructure (reviewed secondary units, no curve)",
+          "short": "Reviewed; judged too small to need a curve.",
           "source": "docs/cells/catalogue/wind_tornado_wind.json#L12",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
+           "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil",
           "label": "Civil: roads, pads, buildings, fences",
           "share": 0.02895871842267406,
           "wording": "SCADA and controls, electrical collection, substation and civil infrastructure (reviewed secondary units, no curve)",
+          "short": "Reviewed; judged too small to need a curve.",
           "source": "docs/cells/catalogue/wind_tornado_wind.json#L12",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: to do · not researched",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": true,
+          "done": {
+           "status": "named",
+           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
+           "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
+           "review_source": "Trails report, 1 Dec",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "support",
           "label": "Fieldwork and transport support",
           "share": 0.18114602587800369,
           "wording": "Not allocated: the cell's workbook has no support or fieldwork row, so this cost is in no curve.",
+          "short": "No support row in the cell's workbook.",
           "source": "docs/cells/wind_tornado_wind/current/damage_curve_records_v1_0_wind_tornado_wind.xlsx · Value_Link",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -5060,7 +5608,10 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -5093,6 +5644,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 4,
         "agreed_value": 0.0,
         "problem": "Nacelle: gearbox, generator, yaw"
        }
@@ -5175,75 +5728,118 @@
           "key": "rotor",
           "label": "Rotor and blades",
           "share": 0.20764017252002465,
-          "wording": "The cell has no curve for this part. What a whole turbine costs to repair after this hazard has not been worked out.",
+          "wording": "What a whole turbine costs to repair after this hazard has not been worked out.",
+          "short": "Whole-turbine repair cost not worked out.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L51",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "FULL_TURBINE_ECONOMIC_RESPONSE_NOT_CALIBRATED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found material tests (blade material can ignite) and one operator report, but no chain from a fire to a repair cost for the turbine.",
+           "source": "docs/cells/wildfire_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_wildfire_wind__model_v0_1__docs_r1.md#L70",
+           "review": "Found three fires that crossed wind farms with no turbine damage reported: Washington 2023 (132 turbines), South Australia 2017 and Galicia 2006.",
+           "review_source": "30 Nov curve review (wildfire × wind farm)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "tower",
           "label": "Tower",
           "share": 0.17005545286506468,
-          "wording": "The cell has no curve for this part. What a whole turbine costs to repair after this hazard has not been worked out.",
+          "wording": "What a whole turbine costs to repair after this hazard has not been worked out.",
+          "short": "Whole-turbine repair cost not worked out.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L51",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "FULL_TURBINE_ECONOMIC_RESPONSE_NOT_CALIBRATED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found material tests (blade material can ignite) and one operator report, but no chain from a fire to a repair cost for the turbine.",
+           "source": "docs/cells/wildfire_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_wildfire_wind__model_v0_1__docs_r1.md#L70",
+           "review": "Found three fires that crossed wind farms with no turbine damage reported: Washington 2023 (132 turbines), South Australia 2017 and Galicia 2006.",
+           "review_source": "30 Nov curve review (wildfire × wind farm)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "nacelle",
           "label": "Nacelle: gearbox, generator, yaw",
           "share": 0.20948860135551448,
-          "wording": "The cell has no curve for this part. What a whole turbine costs to repair after this hazard has not been worked out.",
+          "wording": "What a whole turbine costs to repair after this hazard has not been worked out.",
+          "short": "Whole-turbine repair cost not worked out.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L51",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "FULL_TURBINE_ECONOMIC_RESPONSE_NOT_CALIBRATED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found material tests (blade material can ignite) and one operator report, but no chain from a fire to a repair cost for the turbine.",
+           "source": "docs/cells/wildfire_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_wildfire_wind__model_v0_1__docs_r1.md#L70",
+           "review": "Found three fires that crossed wind farms with no turbine damage reported: Washington 2023 (132 turbines), South Australia 2017 and Galicia 2006.",
+           "review_source": "30 Nov curve review (wildfire × wind farm)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "foundation",
           "label": "Turbine foundation",
           "share": 0.07393715341959335,
-          "wording": "The cell has no curve for this part. How heat directly damages it has not been worked out.",
+          "wording": "How heat directly damages it has not been worked out.",
+          "short": "Heat damage not worked out.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L51",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "DIRECT_THERMAL_RESPONSE_NOT_CALIBRATED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no evidence either way for fire damage to foundations or civil works.",
+           "source": "docs/cells/wildfire_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_wildfire_wind__model_v0_1__docs_r1.md#L74",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "turbine_electrical",
           "label": "Turbine-base and pad electrical",
           "share": 0.08441158348736907,
           "wording": "Pad electrical",
+          "short": null,
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -5260,30 +5856,45 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "collection",
           "label": "Collection network",
           "share": 0.04436229205175601,
-          "wording": "The cell has no curve for this part. How the lines are built and how exposed they are need defining first.",
+          "wording": "How the lines are built and how exposed they are need defining first.",
+          "short": "Line build and exposure not defined.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L51",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "LINE_EXPOSURE_AND_CONSTRUCTION_STATE_REQUIRED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found equipment guidance but no chain from a fire to a repair cost for the cables.",
+           "source": "docs/cells/wildfire_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_wildfire_wind__model_v0_1__docs_r1.md#L71",
+           "review": "One British Columbia fire (2023) may have damaged overhead collection lines; the operator's two statements disagree.",
+           "review_source": "30 Nov curve review (wildfire × wind farm)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "gsu",
           "label": "GSU substation",
           "share": null,
           "wording": "GSU protection, control and DC",
+          "short": null,
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -5300,47 +5911,69 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "control",
           "label": "Control building, SCADA, met and O&M",
           "share": null,
-          "wording": "The cell has no curve for this part. Its value mixes buildings and instruments, which would need separating first.",
+          "wording": "Its value mixes buildings and instruments, which would need separating first.",
+          "short": "Buildings and instruments not split apart yet.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L51",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "MIXED_BUILDING_AND_INSTRUMENT_INVENTORY_REQUIRES_SPLIT"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no fire-to-repair-cost chain for the control building, SCADA, met mast or O&M building.",
+           "source": "docs/cells/wildfire_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_wildfire_wind__model_v0_1__docs_r1.md#L73",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil",
           "label": "Civil: roads, pads, buildings, fences",
           "share": 0.02895871842267406,
-          "wording": "The cell has no curve for this part. Its value mixes roads, pads, buildings and fences, which would need separating first.",
+          "wording": "Its value mixes roads, pads, buildings and fences, which would need separating first.",
+          "short": "Roads, pads, buildings and fences not split apart yet.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L51",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "MIXED_CIVIL_BUCKET_REQUIRES_SPLIT"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "The cell's search found no evidence either way for fire damage to foundations or civil works.",
+           "source": "docs/cells/wildfire_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_wildfire_wind__model_v0_1__docs_r1.md#L74",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "support",
           "label": "Fieldwork and transport support",
           "share": 0.18114602587800369,
           "wording": "It does not break on its own; its cost follows the damage to other parts. Its cost (crews, cranes, transport) is added once, after the other parts' damage is known.",
+          "short": "Does not break on its own; cost is added once, after the other damage.",
           "source": "docs/cells/wildfire_wind/current/wildfire_wind__model_v1_0__docs_r1__curve_artifact.json#L147",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -5351,7 +5984,10 @@
            "SUPPORT_COST_ALLOCATE_ONCE_AFTER_DISPOSITION"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -5384,6 +6020,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
+        "decided": 7,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -5576,6 +6214,7 @@
           "label": "Battery enclosures",
           "share": 0.7650273224043715,
           "wording": "Battery enclosure (active hardware)",
+          "short": null,
           "source": "docs/cells/flood_bess/current/curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -5592,13 +6231,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_bess/current/curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "pcs",
           "label": "PCS",
           "share": 0.0947176684881603,
           "wording": "Separate PCS",
+          "short": null,
           "source": "docs/cells/flood_bess/current/curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -5623,41 +6266,63 @@
             "review_basis": null,
             "source": "docs/cells/flood_bess/current/curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "electrical_balance",
           "label": "MV, collection and controls",
           "share": 0.12021857923497267,
           "wording": "MV, collection and controls",
+          "short": null,
           "source": "docs/cells/flood_bess/current/derivation.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Damage put the battery containers and power conversion units first (decision BD-D02). A later search found possible responses for these parts but stopped because the medium-voltage and controls value is one mixed number, not split by part. Next step: get a consistent equipment list and quotes, starting with the medium-voltage gear and controls.",
+           "source": "docs/extra/discussion/bess_damage/05_remaining_property_and_flood_domain.md#L59",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil_works",
           "label": "Civil works",
           "share": 0.014571948998178506,
           "wording": "Civil works",
+          "short": null,
           "source": "docs/cells/catalogue/flood_bess.json#L15",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Damage put the battery containers and power conversion units first (decision BD-D02). A later search stopped on civil works because water depth alone does not show erosion, scour or foundation damage.",
+           "source": "docs/extra/discussion/bess_damage/05_remaining_property_and_flood_domain.md#L60",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "fieldwork",
           "label": "Fieldwork",
           "share": 0.00546448087431694,
           "wording": "Unallocated fieldwork",
+          "short": null,
           "source": "docs/cells/catalogue/flood_bess.json#L16",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -5665,7 +6330,10 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -5698,6 +6366,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 2,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -5781,6 +6451,7 @@
           "label": "Battery enclosures",
           "share": 0.7650273224043715,
           "wording": "Integrated battery enclosure",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_bess/current/curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -5805,13 +6476,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_bess/current/curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "pcs",
           "label": "PCS",
           "share": 0.0947176684881603,
           "wording": "Separate PCS",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_bess/current/curve_artifact.json",
           "damage_call": "has_curve",
           "color": "red",
@@ -5828,45 +6503,69 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_bess/current/curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "electrical_balance",
           "label": "MV, collection and controls",
           "share": 0.12021857923497267,
           "wording": "No checked damage response or value share exists for it yet.",
+          "short": "No checked damage or value share yet.",
           "source": "docs/cells/tropical_cyclone_wind_bess/current/curve_artifact.json#L45",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_QUALIFIED_WIND_RESPONSE_OR_ALLOCATION"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Damage put the battery containers and power conversion units first (decision BD-D02). The hurricane intake checked the solar curves as stand-ins and stopped because the mixed medium-voltage value cannot yet be split into parts.",
+           "source": "docs/extra/discussion/bess_damage/06_hurricane_wind_intake.md#L57",
+           "review": "Insurers report storm losses to battery-site transformers (ESS News, March 2026), which points at this withheld part.",
+           "review_source": "30 Nov curve review (hurricane × battery storage)",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil_works",
           "label": "Civil works",
           "share": 0.014571948998178506,
           "wording": "No checked damage response or value share exists for it yet.",
+          "short": "No checked damage or value share yet.",
           "source": "docs/cells/tropical_cyclone_wind_bess/current/curve_artifact.json#L45",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_QUALIFIED_WIND_RESPONSE_OR_ALLOCATION"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Damage put the battery containers and power conversion units first (decision BD-D02). The hurricane intake found no basis for either a zero or a shared wind curve for civil works, and stopped.",
+           "source": "docs/extra/discussion/bess_damage/06_hurricane_wind_intake.md#L58",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "fieldwork",
           "label": "Fieldwork",
           "share": 0.00546448087431694,
           "wording": "No checked damage response or value share exists for it yet.",
+          "short": "No checked damage or value share yet.",
           "source": "docs/cells/tropical_cyclone_wind_bess/current/curve_artifact.json#L45",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -5876,7 +6575,10 @@
            "NO_QUALIFIED_WIND_RESPONSE_OR_ALLOCATION"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -5909,6 +6611,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 2,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": "Battery enclosures"
        }
@@ -6057,6 +6761,7 @@
           "label": "Battery enclosures",
           "share": 0.7650273224043715,
           "wording": "Integrated battery enclosure",
+          "short": null,
           "source": "docs/cells/wildfire_bess/current/curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6113,13 +6818,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_bess/current/curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "pcs",
           "label": "PCS",
           "share": 0.0947176684881603,
           "wording": "Separate PCS",
+          "short": null,
           "source": "docs/cells/wildfire_bess/current/curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6136,47 +6845,69 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_bess/current/curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "electrical_balance",
           "label": "MV, collection and controls",
           "share": 0.12021857923497267,
-          "wording": "The cell has no curve for this part. Neither its share of the asset's value nor how this hazard damages it has been worked out yet.",
+          "wording": "Neither its share of the asset's value nor how this hazard damages it has been worked out yet.",
+          "short": "Value share and damage not worked out.",
           "source": "docs/cells/wildfire_bess/current/curve_artifact.json#L46",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "VALUE_ALLOCATION_OR_RESPONSE_UNQUALIFIED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Damage put the battery containers and power conversion units first (decision BD-D02). The wildfire intake found usable solar fire tables but no value to apply them to: the mixed values must be split first, and the cell will not invent these curves.",
+           "source": "docs/extra/discussion/bess_damage/09_wildfire_damage_intake.md#L33",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "civil_works",
           "label": "Civil works",
           "share": 0.014571948998178506,
-          "wording": "The cell has no curve for this part. Neither its share of the asset's value nor how this hazard damages it has been worked out yet.",
+          "wording": "Neither its share of the asset's value nor how this hazard damages it has been worked out yet.",
+          "short": "Value share and damage not worked out.",
           "source": "docs/cells/wildfire_bess/current/curve_artifact.json#L46",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [
            "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT",
            "VALUE_ALLOCATION_OR_RESPONSE_UNQUALIFIED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Damage put the battery containers and power conversion units first (decision BD-D02). The wildfire intake found usable solar fire tables but no value to apply them to: the mixed values must be split first, and the cell will not invent these curves.",
+           "source": "docs/extra/discussion/bess_damage/09_wildfire_damage_intake.md#L33",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "fieldwork",
           "label": "Fieldwork",
           "share": 0.00546448087431694,
-          "wording": "The cell has no curve for this part. Neither its share of the asset's value nor how this hazard damages it has been worked out yet.",
+          "wording": "Neither its share of the asset's value nor how this hazard damages it has been worked out yet.",
+          "short": "Value share and damage not worked out.",
           "source": "docs/cells/wildfire_bess/current/curve_artifact.json#L46",
           "damage_call": "cost_unallocated",
           "color": "not_counted",
@@ -6187,7 +6918,10 @@
            "VALUE_ALLOCATION_OR_RESPONSE_UNQUALIFIED"
           ],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -6220,6 +6954,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 2,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -6359,6 +7095,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "unknown",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "partly_covered",
           "color": "white",
@@ -6366,13 +7103,22 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Only the roof cover and the walls and windows have hail curves. Outdoor equipment (AC units, rooftop units) was looked into: one source on hail dents in AC fins was found, and the cell concludes evidence of real damage was not found (no size or cost evidence). No hail damage is priced for the rest of the structure.",
+           "source": "docs/cells/hail_real_estate/proposed/CLAIM_PARAMETER_REGISTER_hail_real_estate__model_v0_1__docs_r1.csv#L17",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "house:roof_cover",
           "label": "Roof cover",
           "share": 0.0375,
           "wording": "House roof (asphalt shingles)",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6389,13 +7135,17 @@
             "review_basis": null,
             "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:walls_windows",
           "label": "Walls and windows",
           "share": 0.060689,
           "wording": "House walls and windows",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6412,21 +7162,33 @@
             "review_basis": null,
             "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-HRE-04.",
+           "source": "docs/cells/hail_real_estate/proposed/DECISION_LOG_hail_real_estate__model_v0_1__docs_r1.md#L20",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -6460,6 +7222,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -6543,6 +7307,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6559,13 +7324,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6582,13 +7351,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6605,21 +7378,33 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version on purpose (D-FRE-12, then the owner's decision of 15 Oct, DD-RE4, building only). FEMA Hazus already publishes contents flood curves; the cell will add them when the owner asks.",
+           "source": "docs/cells/flood_real_estate/proposed/DECISION_LOG_flood_real_estate__model_v0_1__docs_r1.md#L26",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -6653,6 +7438,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -6736,6 +7523,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6784,13 +7572,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6839,13 +7631,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -6894,21 +7690,33 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version on purpose (D-TCRE-08, then the owner's decision of 15 Oct, DD-RE4, building only). The FEMA Hazus data the cell already uses has contents loss functions; the cell will add them when the owner asks.",
+           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/DECISION_LOG_tropical_cyclone_wind_real_estate__model_v0_1__docs_r1.md#L24",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -6942,6 +7750,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -7025,6 +7835,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7049,13 +7860,17 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7080,13 +7895,17 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7111,21 +7930,33 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-CWRE-12.",
+           "source": "docs/cells/convective_wind_real_estate/proposed/DECISION_LOG_convective_wind_real_estate__model_v0_1__docs_r1.md#L28",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -7159,6 +7990,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -7242,6 +8075,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7258,13 +8092,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7281,13 +8119,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "House",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7304,21 +8146,33 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "house:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-WFRE-11.",
+           "source": "docs/cells/wildfire_real_estate/proposed/DECISION_LOG_wildfire_real_estate__model_v0_1__docs_r1.md#L27",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -7352,6 +8206,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -7480,6 +8336,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "unknown",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "partly_covered",
           "color": "white",
@@ -7487,13 +8344,22 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Only the roof cover and the walls and windows have hail curves. Outdoor equipment (AC units, rooftop units) was looked into: one source on hail dents in AC fins was found, and the cell concludes evidence of real damage was not found (no size or cost evidence). No hail damage is priced for the rest of the structure.",
+           "source": "docs/cells/hail_real_estate/proposed/CLAIM_PARAMETER_REGISTER_hail_real_estate__model_v0_1__docs_r1.csv#L17",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "office:roof_cover",
           "label": "Roof cover",
           "share": 0.027,
           "wording": "Office roof (TPO membrane and insulation)",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7510,13 +8376,17 @@
             "review_basis": null,
             "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:walls_windows",
           "label": "Walls and windows",
           "share": 0.053387,
           "wording": "Office windows",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7533,21 +8403,33 @@
             "review_basis": null,
             "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-HRE-04.",
+           "source": "docs/cells/hail_real_estate/proposed/DECISION_LOG_hail_real_estate__model_v0_1__docs_r1.md#L20",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -7581,6 +8463,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -7664,6 +8548,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7680,13 +8565,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7703,13 +8592,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7726,21 +8619,33 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version on purpose (D-FRE-12, then the owner's decision of 15 Oct, DD-RE4, building only). FEMA Hazus already publishes contents flood curves; the cell will add them when the owner asks.",
+           "source": "docs/cells/flood_real_estate/proposed/DECISION_LOG_flood_real_estate__model_v0_1__docs_r1.md#L26",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -7774,6 +8679,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -7857,6 +8764,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7905,13 +8813,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -7960,13 +8872,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8015,21 +8931,33 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version on purpose (D-TCRE-08, then the owner's decision of 15 Oct, DD-RE4, building only). The FEMA Hazus data the cell already uses has contents loss functions; the cell will add them when the owner asks.",
+           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/DECISION_LOG_tropical_cyclone_wind_real_estate__model_v0_1__docs_r1.md#L24",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -8063,6 +8991,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -8146,6 +9076,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8170,13 +9101,17 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8201,13 +9136,17 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8232,21 +9171,33 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-CWRE-12.",
+           "source": "docs/cells/convective_wind_real_estate/proposed/DECISION_LOG_convective_wind_real_estate__model_v0_1__docs_r1.md#L28",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -8280,6 +9231,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -8363,6 +9316,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8379,13 +9333,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8402,13 +9360,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Office",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8425,21 +9387,33 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "office:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-WFRE-11.",
+           "source": "docs/cells/wildfire_real_estate/proposed/DECISION_LOG_wildfire_real_estate__model_v0_1__docs_r1.md#L27",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -8473,6 +9447,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -8601,6 +9577,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "unknown",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "partly_covered",
           "color": "white",
@@ -8608,13 +9585,22 @@
           "waiting": null,
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": false,
+          "to_do": false,
+          "done": {
+           "status": "searched",
+           "cell_says": "Only the roof cover and the walls and windows have hail curves. Outdoor equipment (AC units, rooftop units) was looked into: one source on hail dents in AC fins was found, and the cell concludes evidence of real damage was not found (no size or cost evidence). No hail damage is priced for the rest of the structure.",
+           "source": "docs/cells/hail_real_estate/proposed/CLAIM_PARAMETER_REGISTER_hail_real_estate__model_v0_1__docs_r1.csv#L17",
+           "checked": "2026-12-01"
+          }
          },
          {
           "key": "warehouse:roof_cover",
           "label": "Roof cover",
           "share": 0.12,
           "wording": "Warehouse roof (standing-seam steel)",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8631,13 +9617,17 @@
             "review_basis": null,
             "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:walls_windows",
           "label": "Walls and windows",
           "share": 0.005673,
           "wording": "Warehouse windows",
+          "short": null,
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8654,21 +9644,33 @@
             "review_basis": null,
             "source": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/hail_real_estate/proposed/hail_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-HRE-04.",
+           "source": "docs/cells/hail_real_estate/proposed/DECISION_LOG_hail_real_estate__model_v0_1__docs_r1.md#L20",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -8702,6 +9704,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -8785,6 +9789,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8801,13 +9806,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8824,13 +9833,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -8847,21 +9860,33 @@
             "review_basis": null,
             "source": "docs/cells/flood_real_estate/proposed/flood_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/flood_real_estate/proposed/flood_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version on purpose (D-FRE-12, then the owner's decision of 15 Oct, DD-RE4, building only). FEMA Hazus already publishes contents flood curves; the cell will add them when the owner asks.",
+           "source": "docs/cells/flood_real_estate/proposed/DECISION_LOG_flood_real_estate__model_v0_1__docs_r1.md#L26",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -8895,6 +9920,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -8978,6 +10005,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9026,13 +10054,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9081,13 +10113,17 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9136,21 +10172,33 @@
             "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version on purpose (D-TCRE-08, then the owner's decision of 15 Oct, DD-RE4, building only). The FEMA Hazus data the cell already uses has contents loss functions; the cell will add them when the owner asks.",
+           "source": "docs/cells/tropical_cyclone_wind_real_estate/proposed/DECISION_LOG_tropical_cyclone_wind_real_estate__model_v0_1__docs_r1.md#L24",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -9184,6 +10232,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -9267,6 +10317,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9291,13 +10342,17 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9322,13 +10377,17 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9353,21 +10412,33 @@
             "review_basis": null,
             "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-CWRE-12.",
+           "source": "docs/cells/convective_wind_real_estate/proposed/DECISION_LOG_convective_wind_real_estate__model_v0_1__docs_r1.md#L28",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -9401,6 +10472,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -9484,6 +10557,7 @@
           "label": "Whole building (structure)",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9500,13 +10574,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:roof_cover",
           "label": "Roof cover",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9523,13 +10601,17 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:walls_windows",
           "label": "Walls and windows",
           "share": null,
           "wording": "Warehouse",
+          "short": null,
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9546,21 +10628,33 @@
             "review_basis": null,
             "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "warehouse:contents",
           "label": "Contents",
           "share": null,
           "wording": "The cell declares contents as their own failure unit and withholds them (not zero): contents deferred separate failure unit, no runtime curve for pathway unit.",
+          "short": "Contents to be modeled separately.",
           "source": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md",
           "damage_call": "possible_no_curve",
-          "color": "white",
+          "color": "yellow",
           "condition": false,
-          "waiting": null,
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
-          "curves": []
+          "curves": [],
+          "decided": true,
+          "to_do": false,
+          "done": {
+           "status": "deferred",
+           "cell_says": "Left out of the first version by the owner's decision of 15 Oct (DD-RE4), which kept real estate to the building only. The cell sets contents apart in D-WFRE-11.",
+           "source": "docs/cells/wildfire_real_estate/proposed/DECISION_LOG_wildfire_real_estate__model_v0_1__docs_r1.md#L27",
+           "checked": "2026-12-01"
+          }
          }
         ],
         "cell_review": {
@@ -9594,6 +10688,8 @@
         "agreed": 0,
         "total": 4,
         "conditional": 0,
+        "decided": 1,
+        "to_do": 0,
         "agreed_value": null,
         "problem": null
        }
@@ -9797,6 +10893,7 @@
           "label": "345 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.35273388144155027,
           "wording": "Whole station (fenced assembly)",
+          "short": null,
           "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9813,13 +10910,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_lv_yard",
           "label": "138 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.10270641648651485,
           "wording": "Whole station (fenced assembly)",
+          "short": null,
           "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9836,13 +10937,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_transformation",
           "label": "Autotransformers, oil containment and firewall",
           "share": 0.1925262037016385,
           "wording": "Whole station (fenced assembly)",
+          "short": null,
           "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9859,13 +10964,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_controls_auxiliaries",
           "label": "Relays, control house, station battery, SCADA, station service, control cable",
           "share": 0.23777503298992608,
           "wording": "Whole station (fenced assembly)",
+          "short": null,
           "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9882,13 +10991,17 @@
             "review_basis": null,
             "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_civil_support",
           "label": "Site work, access road, drainage and lightning shielding",
           "share": 0.11425846538037024,
           "wording": "Whole station (fenced assembly)",
+          "short": null,
           "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json",
           "damage_call": "has_curve",
           "color": "yellow",
@@ -9905,7 +11018,10 @@
             "review_basis": null,
             "source": "docs/cells/flood_substation/current/flood_substation__model_v1_0__docs_r1__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -9938,6 +11054,8 @@
         "agreed": 0,
         "total": 5,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 0,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -10015,122 +11133,142 @@
         "basis": "of the reference station's budget"
        },
        "team": {
-        "color": "yellow",
+        "color": "red",
         "rows": [
          {
           "key": "substation_hv_yard",
           "label": "345 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.35273388144155027,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_lv_yard",
           "label": "138 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.10270641648651485,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_transformation",
           "label": "Autotransformers, oil containment and firewall",
           "share": 0.1925262037016385,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_controls_auxiliaries",
           "label": "Relays, control house, station battery, SCADA, station service, control cable",
           "share": 0.23777503298992608,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_civil_support",
           "label": "Site work, access road, drainage and lightning shielding",
           "share": 0.11425846538037024,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -10153,8 +11291,10 @@
         "agreed": 0,
         "total": 5,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 0,
         "agreed_value": 0.0,
-        "problem": null
+        "problem": "345 kV yard: breakers, disconnects, bus, instrument transformers, deadends"
        }
       },
       "convective_wind": {
@@ -10230,122 +11370,142 @@
         "basis": "of the reference station's budget"
        },
        "team": {
-        "color": "yellow",
+        "color": "red",
         "rows": [
          {
           "key": "substation_hv_yard",
           "label": "345 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.35273388144155027,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_lv_yard",
           "label": "138 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.10270641648651485,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_transformation",
           "label": "Autotransformers, oil containment and firewall",
           "share": 0.1925262037016385,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_controls_auxiliaries",
           "label": "Relays, control house, station battery, SCADA, station service, control cable",
           "share": 0.23777503298992608,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_civil_support",
           "label": "Site work, access road, drainage and lightning shielding",
           "share": 0.11425846538037024,
           "wording": "GSU and substation",
+          "short": null,
           "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -10368,8 +11528,10 @@
         "agreed": 0,
         "total": 5,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 0,
         "agreed_value": 0.0,
-        "problem": null
+        "problem": "345 kV yard: breakers, disconnects, bus, instrument transformers, deadends"
        }
       },
       "wildfire": {
@@ -10445,122 +11607,142 @@
         "basis": "of the reference station's budget"
        },
        "team": {
-        "color": "yellow",
+        "color": "red",
         "rows": [
          {
           "key": "substation_hv_yard",
           "label": "345 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.35273388144155027,
           "wording": "Transformers and switchgear",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "WSV1_MV_EQUIPMENT_THERMAL",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_lv_yard",
           "label": "138 kV yard: breakers, disconnects, bus, instrument transformers, deadends",
           "share": 0.10270641648651485,
           "wording": "Transformers and switchgear",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "WSV1_MV_EQUIPMENT_THERMAL",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_transformation",
           "label": "Autotransformers, oil containment and firewall",
           "share": 0.1925262037016385,
           "wording": "Transformers and switchgear",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "WSV1_MV_EQUIPMENT_THERMAL",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_controls_auxiliaries",
           "label": "Relays, control house, station battery, SCADA, station service, control cable",
           "share": 0.23777503298992608,
           "wording": "Transformers and switchgear",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "WSV1_MV_EQUIPMENT_THERMAL",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          },
          {
           "key": "substation_civil_support",
           "label": "Site work, access road, drainage and lightning shielding",
           "share": 0.11425846538037024,
           "wording": "Transformers and switchgear",
+          "short": null,
           "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json",
           "damage_call": "has_curve",
-          "color": "yellow",
+          "color": "red",
           "condition": false,
-          "waiting": "Damage cell review only",
+          "waiting": null,
           "reason_codes": [],
-          "review_basis": "cell",
+          "review_basis": null,
           "curves": [
            {
             "id": "WSV1_MV_EQUIPMENT_THERMAL",
-            "color": "yellow",
+            "color": "red",
             "condition": false,
-            "waiting": "Damage cell review only",
-            "review_basis": "cell",
+            "waiting": null,
+            "review_basis": null,
             "source": "docs/cells/wildfire_solar/current/wildfire_solar__model_v1_0__docs_r3__curve_artifact.json"
            }
-          ]
+          ],
+          "decided": false,
+          "to_do": false,
+          "done": null
          }
         ],
         "cell_review": {
@@ -10584,8 +11766,10 @@
         "agreed": 0,
         "total": 5,
         "conditional": 0,
+        "decided": 0,
+        "to_do": 0,
         "agreed_value": 0.0,
-        "problem": null
+        "problem": "345 kV yard: breakers, disconnects, bus, instrument transformers, deadends"
        }
       },
       "heat": {

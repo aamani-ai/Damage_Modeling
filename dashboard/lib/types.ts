@@ -53,12 +53,12 @@ export interface Tile {
 export type TeamColor = "white" | "yellow" | "green" | "red" | "not_counted";
 export interface TeamCell {
   color: Exclude<TeamColor, "not_counted">;
-  agreed: number; total: number; conditional?: number; agreed_value: number | null; problem: string | null;
+  agreed: number; total: number; conditional?: number; decided?: number; to_do?: number; agreed_value: number | null; problem: string | null;
   cell_review?: { cell: string; team: "Damage"; reviewer: string; date: string; source: string; section: string; note?: string;
     assessment?: { date: string; source: string; model_pin?: string; grade: string; verdict: string; finding: string; damage_side: string; hazard_side: string; scope?: string; previous?: Record<string, unknown> } } | null;
-  rows: { key: string; label: string; share: number | null; wording: string; source: string | null;
+  rows: { key: string; label: string; share: number | null; wording: string; short?: string | null; done?: NoCurveNoteData | null; source: string | null;
           damage_call: "has_curve" | "possible_no_curve" | "no_direct_damage" | "not_damage_unit" | "unknown" | "partly_covered" | "cost_follows" | "cost_unallocated";
-          color: TeamColor; condition?: boolean; waiting?: string | null; reason_codes?: string[]; review_basis?: "cell" | null; curves: { id: string; color: TeamColor; condition?: boolean; waiting?: string | null; review_basis?: "cell" | null; source: string | null }[] }[];
+          color: TeamColor; condition?: boolean; waiting?: string | null; reason_codes?: string[]; decided?: boolean; to_do?: boolean; review_basis?: "cell" | null; curves: { id: string; color: TeamColor; condition?: boolean; waiting?: string | null; review_basis?: "cell" | null; source: string | null }[] }[];
 }
 
 export interface BuildCheck { id: string; name: string; ok: boolean; severity: "hard" | "data"; summary: string }
@@ -405,3 +405,6 @@ export interface FaqQuestion { id: string; q: string; updated: string | null; ow
 export interface Faq { sections: { title: string; questions: FaqQuestion[] }[]; n_questions: number; source: string; errors: string[] }
 
 export type ValueSplit = { priced: number; partly: number; no_damage: number; not_priced: number; basis: string; reason?: undefined } | { reason: string };
+
+// what was done about a curve for a part that has none
+export type NoCurveNoteData = { status: "not_looked" | "named" | "searched" | "found" | "deferred" | "no_damage" | "elsewhere"; cell_says: string; source?: string; review?: string; review_source?: string; checked?: string };

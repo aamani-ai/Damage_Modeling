@@ -187,7 +187,9 @@ def labour_note(aslug: str, subs: list[dict[str, Any]], hz: list[dict[str, Any]]
 
 # a unit whose component names several rows: it is listed under each of them
 SPANS: dict[str, list[str]] = {
-    "power conversion and collection": ["inverters", "collection"],
+    # hurricane × solar: its value crosswalk files grounding and lightning protection under this unit too
+    # (Value_Crosswalk row 9, SOLAR_VALUE_009_GROUNDING → PV_POWER_CONVERSION_AND_COLLECTION; JL, 1 Dec)
+    "power conversion and collection": ["inverters", "collection", "grounding"],
     "REPEATED_TURBINE": ["rotor", "tower", "nacelle"],
     "WT_TURBINE_FIRE_ASSEMBLY": ["rotor", "tower", "nacelle"],
     "WT_TURBINE_EQUIPMENT_ASSEMBLY": ["rotor", "tower", "nacelle"],
