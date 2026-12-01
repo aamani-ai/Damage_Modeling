@@ -1,6 +1,8 @@
 """The hand-edited team event log and its curve/call roll-up for the library."""
 from __future__ import annotations
 
+import re
+
 from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -13,6 +15,12 @@ HAIL_BOOK = "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_
 HAIL_DOSSIER = "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md"
 TC_SOLAR_BOOK = "docs/cells/tropical_cyclone_wind_solar/current/damage_curve_records_tropical_cyclone_wind_solar__model_v2_1__docs_r2.xlsx"
 STRONG_SOLAR_BOOK = "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx"
+WT_WIND_BOOK = "docs/cells/wind_tornado_wind/current/damage_curve_records_v1_0_wind_tornado_wind.xlsx"
+# Support and fieldwork that no curve in the cell carries: shown "cost unallocated · not counted" (JL, 1 Dec).
+UNALLOCATED_SUPPORT = {
+    ("strong_wind_solar", "support"): STRONG_SOLAR_BOOK,
+    ("wind_tornado_wind", "support"): WT_WIND_BOOK,
+}
 WORKBOOK_NOTES = {
     ("tropical_cyclone_wind_solar", "grounding"): (
         "Value crosswalk names grounding, but gives it no dedicated wind curve; lightning is a separate pathway.",
@@ -21,6 +29,8 @@ WORKBOOK_NOTES = {
         "Earlier r1 workbook lists this row; its treatment has not been reconciled with the current r3 artifact.",
         STRONG_SOLAR_BOOK + f" · StrongWind_Coverage!B{line}:F{line}")
        for key, line in {"collection": 7, "inverters": 8, "substation": 9, "civil": 12}.items()},
+    **{key: ("Not allocated: the cell's workbook has no support or fieldwork row, so this cost is in no curve.", book + " · Value_Link")
+       for key, book in UNALLOCATED_SUPPORT.items()},
 }
 EVENTS = ("accepted", "accepted_with_condition", "wrong", "review_started", "question", "problem", "fix_posted")
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
@@ -86,7 +96,30 @@ def _verified_workbook_notes() -> dict[tuple[str, str], tuple[str, str]]:
     for line, token in ((7, "ELECTRICAL_COLLECTION"), (8, "INVERTER_SYSTEM"), (9, "SUBSTATION"), (12, "CIVIL_INFRA")):
         if token not in strong[line].get("B", "") or not ("no v1 curve" in strong[line].get("E", "") or "DR≈0" in strong[line].get("E", "")):
             raise BuildError(f"Convective wind × solar workbook coverage row {line} changed; check Team view note")
+    for (cell, _), book in UNALLOCATED_SUPPORT.items():
+        for sheet in ("Value_Link",):
+            text = " ".join(v for row in _sheet_rows(ROOT / book, sheet).values() for v in row.values()).upper()
+            if "SUPPORT_COST" in text or "FIELDWORK" in text or "REPLACEMENT SUPPORT" in text:
+                raise BuildError(f"{cell} workbook now allocates support or fieldwork; check the Team view 'cost unallocated' call")
     return WORKBOOK_NOTES
+
+
+REASON_CODE = re.compile(r"\b[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+\b")
+
+
+def _code_source(cell: str, code: str, artifacts: list[str]) -> str | None:
+    """Link to the first line that records this reason code: the cell's own curve file first, then any file of the
+    cell (current before proposed)."""
+    candidates = [a for a in artifacts if a] + sorted(
+        str(p.relative_to(ROOT)) for sub in ("current", "proposed")
+        for p in (ROOT / "docs" / "cells" / cell / sub).glob("*") if p.suffix in (".json", ".md"))
+    for path in dict.fromkeys(candidates):
+        file = ROOT / path
+        if file.is_file():
+            for line, content in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+                if code in content:
+                    return f"{path}#L{line}"
+    return None
 
 
 def _catalogue_source(cell: str, wording: str) -> str | None:
@@ -127,6 +160,26 @@ def _conditional(events: list[dict], color: str) -> bool:
     return color == "green" and "accepted_with_condition" in _latest(events).values()
 
 
+ACCEPTS = ("accepted", "accepted_with_condition")
+
+
+def _waiting(events: list[dict], held: dict | bool | None) -> str:
+    """Which side a yellow target is waiting on, from each team's latest entry. `held` is the status override that
+    reopened the target, if any."""
+    if held:
+        version = isinstance(held, dict) and (held.get("review_type") or "").lower() == "version update"
+        return "reopened · new curve version" if version else "reopened for review"
+    latest = _latest(events)
+    accepted = {team_name for team_name, state in latest.items() if state in ACCEPTS}
+    if accepted == {"Damage"}:
+        return "Damage accepted · Hazard review open"
+    if accepted == {"Hazard"}:
+        return "Hazard accepted · Damage review open"
+    if not latest:
+        return "Damage cell review only"
+    return "one team entered" if len(latest) == 1 else "both teams reviewing"
+
+
 def _building_review(cell_review: dict | None, building: str, entry_id: str) -> dict | None:
     """A real-estate tile shows its own building type's assessment when the cell records one per building."""
     assessment = (cell_review or {}).get("assessment") or {}
@@ -143,9 +196,8 @@ def _summary(rows: list[dict], cell_review: dict | None = None) -> dict:
     counted = [r for r in rows if r["color"] != "not_counted"]
     denominator = sum(r["share"] or 0 for r in counted)
     green = sum(r["share"] or 0 for r in counted if r["color"] == "green")
+    # No promotion from the cell review: a row nobody has entered anything on stays white (JL, 1 Dec).
     color = rollup([r["color"] for r in counted])
-    if color == "white" and cell_review:
-        color = "yellow"
     return {"color": color, "rows": rows, "cell_review": cell_review,
             "agreed": sum(r["color"] == "green" for r in counted), "total": len(counted),
             "conditional": sum(r["color"] == "green" and r["condition"] for r in counted),
@@ -170,6 +222,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                              f"{event['cell']} {event['id']}")
         events[(event["cell"], event["kind"], event["id"])].append(event)
     overrides = {}
+    override_items = {}
     for item in log.get("status_overrides", []):
         if item["kind"] != "curve" or item["status"] != "in_review":
             raise BuildError("Invalid Team view status override")
@@ -177,6 +230,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
         if key in overrides:
             raise BuildError(f"Duplicate Team view status override: {key}")
         overrides[key] = "yellow"
+        override_items[key] = item
     used_overrides = set()
     hail = _hail_calls()
     by_cell = defaultdict(list)
@@ -199,6 +253,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 curve_color = "red" if reviewed_color == "red" else overrides.get(key, "yellow" if review_basis else reviewed_color)
                 curves.append({"id": cid, "color": curve_color,
                                "condition": _conditional(events[key], curve_color),
+                               "waiting": _waiting(events[key], override_items.get(key)) if curve_color == "yellow" else None,
                                "review_basis": review_basis,
                                "source": next((c["artifact"] for c in sub.get("construction", []) if c["curve_id"] == cid), None)})
             gap = sub.get("gap") or {}
@@ -225,26 +280,20 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
             else:
                 wording = gap.get("own_words") or "unknown"
                 source = _catalogue_source(sub["entry_id"], wording) or (gap.get("source") or {}).get("path")
-            condition = False
-            if sub.get("cost_follows"):
-                color = "not_counted"
-                review_basis = None
-            elif curves:
-                color = rollup([c["color"] for c in curves])
-                review_basis = "cell" if all(c["review_basis"] == "cell" for c in curves) else None
-                condition = color == "green" and any(c["condition"] for c in curves)
-            else:
-                call_events = events[(tile["entry_id"], "call", sub["key"])]
-                recorded_color = _color(call_events, False)
-                review_basis = "cell" if recorded_color == "white" and cell_review else None
-                color = "yellow" if review_basis else recorded_color
-                condition = _conditional(call_events, color)
+            reason_codes = list(dict.fromkeys(REASON_CODE.findall(wording))) if not curves else []
+            if reason_codes:
+                # the cell's own codes, said in plain words (plain_reasons), linked to the line that records them
+                wording = gap.get("reason") or wording
+                artifacts = list(dict.fromkeys(c.get("artifact") for s2 in by_cell[tile["entry_id"]]
+                                               for c in s2.get("construction", []) if c.get("artifact")))
+                source = _code_source(sub["entry_id"], reason_codes[0], artifacts) or source
             if curves:
                 damage_call = "has_curve"
             elif sub.get("cost_follows"):
                 damage_call = "cost_follows"
             elif ((sub["key"] == "support" and (sub["entry_id"] == "flood_solar" or sub["cell_state"] == "withheld"))
-                  or (sub["key"] == "fieldwork" and sub["cell_state"] in ("no_curve", "withheld"))):
+                  or (sub["key"] == "fieldwork" and sub["cell_state"] in ("no_curve", "withheld"))
+                  or (sub["entry_id"], sub["key"]) in UNALLOCATED_SUPPORT):
                 damage_call = "cost_unallocated"
             elif gap.get("no_direct_damage") or (sub["entry_id"] == "hail_solar" and sub["key"] == "collection"):
                 damage_call = "no_direct_damage"
@@ -256,9 +305,27 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 damage_call = "unknown"
             else:
                 damage_call = "possible_no_curve"
+            condition = False
+            waiting = None
+            if damage_call in ("cost_follows", "cost_unallocated"):
+                color = "not_counted"
+                review_basis = None
+            elif curves:
+                color = rollup([c["color"] for c in curves])
+                review_basis = "cell" if all(c["review_basis"] == "cell" for c in curves) else None
+                condition = color == "green" and any(c["condition"] for c in curves)
+                labels = {c["waiting"] for c in curves if c["color"] == "yellow"}
+                waiting = labels.pop() if color == "yellow" and len(labels) == 1 else None
+            else:
+                # A part with no curve takes its colour from its own call entries only, never from the cell review.
+                call_events = events[(tile["entry_id"], "call", sub["key"])]
+                color = _color(call_events, False)
+                review_basis = None
+                condition = _conditional(call_events, color)
+                waiting = _waiting(call_events, False) if color == "yellow" else None
             rows.append({"key": sub["key"], "label": sub["label"], "share": sub["share"], "wording": wording,
                          "source": source, "damage_call": damage_call, "color": color, "condition": condition,
-                         "review_basis": review_basis, "curves": curves})
+                         "waiting": waiting, "reason_codes": reason_codes, "review_basis": review_basis, "curves": curves})
         tile["team"] = _summary(rows, cell_review)
     by_id = {t["entry_id"]: t.get("team") for t in tiles}
     for cat in library:

@@ -41,3 +41,17 @@ def test_every_logged_conditional_acceptance_states_its_condition_and_why():
     bad = [(e["cell"], e["id"]) for e in log["events"] if e["event"] == "accepted_with_condition"
            and not all(isinstance(e.get(k), str) and e[k].strip() for k in ("condition", "discussion"))]
     assert bad == []
+
+
+def test_yellow_says_which_side_it_waits_on():
+    assert team._waiting([ev("Damage", "accepted"), ev("Hazard", "review_started")], False) == "Damage accepted · Hazard review open"
+    assert team._waiting([ev("Hazard", "accepted_with_condition")], False) == "Hazard accepted · Damage review open"
+    assert team._waiting([ev("Damage", "accepted"), ev("Hazard", "accepted")], {"review_type": "Version update"}) == "reopened · new curve version"
+    assert team._waiting([], False) == "Damage cell review only"
+    assert team._waiting([ev("Hazard", "review_started")], False) == "one team entered"
+
+
+def test_a_part_without_curve_or_entry_is_not_in_review():
+    assert team._color([], False) == "white"
+    summary = team._summary([{"key": "civil", "share": 0.1, "color": "white", "condition": False}])
+    assert summary["color"] == "white"
