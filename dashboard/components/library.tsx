@@ -37,7 +37,7 @@ const DAMAGE_EXPLANATION: Record<TeamCell["rows"][number]["damage_call"], string
   unknown: "The dashboard has not established the cell's damage treatment for this row.",
   partly_covered: "Physical damage is possible; another curve models part of this row's value.",
   cost_follows: "This supporting cost is added in step with damage modeled elsewhere; it is not a separate damage unit.",
-  cost_unallocated: "The cell has not allocated this replacement cost to a damage curve.",
+  cost_unallocated: "This is a supporting cost, not a part that breaks on its own. The cell has not yet allocated it to modeled damage.",
 };
 const CURVE_STATUS: Record<TeamCell["rows"][number]["damage_call"], string> = {
   has_curve: "A curve models possible damage for this row",
@@ -47,7 +47,7 @@ const CURVE_STATUS: Record<TeamCell["rows"][number]["damage_call"], string> = {
   unknown: "No curve; damage has not been determined",
   partly_covered: "No curve of its own; some value is modeled by another curve",
   cost_follows: "No curve of its own; this cost follows other modeled damage",
-  cost_unallocated: "No curve; replacement cost is not allocated",
+  cost_unallocated: "X — no separate curve; support cost not allocated",
 };
 type TeamRow = TeamCell["rows"][number];
 type ReviewDetails = { reviewer?: string; review_type?: string; condition?: string; discussion?: string; note?: string; next_action?: string; source?: string; model_pin?: string };
@@ -134,7 +134,7 @@ function teamCurveStatus(row: TeamRow): string {
   return CURVE_STATUS[row.damage_call];
 }
 function teamEvidenceLabel(row: TeamRow): string {
-  if (row.damage_call === "cost_unallocated") return "Workbook does not allocate fieldwork";
+  if (row.damage_call === "cost_unallocated" && row.wording.startsWith("Replacement fieldwork")) return "Workbook does not allocate fieldwork";
   if (row.wording === "not checked against the cell's workbook") return "Workbook mapping pending";
   if (BUILDING_WORDS.has(row.wording)) {
     return row.key.endsWith(":building") ? `${row.wording} whole-building curve` : `${row.wording} curve covers ${row.label.toLowerCase()}`;

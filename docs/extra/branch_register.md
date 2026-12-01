@@ -54,9 +54,11 @@ On 2026-12-01 the 30 November Damage review events, the `accepted_with_condition
 
 On 2026-12-01 the owner requested that the Team view UI refinements be pushed: separate damage and curve status columns, clearer source notes and review labels, smaller disclosure triangles, contained help popovers, and grouped timeline entries for decisions shared by multiple curves. This commit records those UI changes.
 
+The same push also corrects withheld wind-farm fieldwork and transport rows: they are unallocated support costs, not independently damageable components. The Team view now says “Cost unallocated” in place of “O”.
+
 | Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
 |---|---|---|---|---|---|---|
-| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December Team view UI refinements and value-share notes merge | 2026-11-24 · 2026-12-01 | 33 / 0 | no | 142 | Pushed for Damage team review on the owner's instruction; keep open. |
+| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December Team view support-cost label correction | 2026-11-24 · 2026-12-01 | 34 / 0 | no | 143 | Pushed for Damage team review on the owner's instruction; keep open. |
 | `origin/deploy/damage-curves` | `a4867ec` | 2026-10-22 · 2026-11-14 | 0 / 2 | yes | 0 | Deployment pointer; it has not received the hail × solar r10 release. |
 
 *"Behind" is left blank for Jung A's rows because `main` moved by six merge commits on 2026-10-20; the script

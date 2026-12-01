@@ -217,7 +217,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 damage_call = "has_curve"
             elif sub.get("cost_follows"):
                 damage_call = "cost_follows"
-            elif sub["entry_id"] == "flood_solar" and sub["key"] == "support":
+            elif sub["key"] == "support" and (sub["entry_id"] == "flood_solar" or sub["cell_state"] == "withheld"):
                 damage_call = "cost_unallocated"
             elif gap.get("no_direct_damage") or (sub["entry_id"] == "hail_solar" and sub["key"] == "collection"):
                 damage_call = "no_direct_damage"
