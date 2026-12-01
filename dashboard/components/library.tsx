@@ -53,7 +53,7 @@ type TeamRow = TeamCell["rows"][number];
 type ReviewDetails = { reviewer?: string; review_type?: string; condition?: string; discussion?: string; note?: string; next_action?: string; source?: string; model_pin?: string };
 type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string };
 type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string; status: "in_review"; date: string };
-type LogEntry = { id: string; date: string; actor: string; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; sourceUrl?: string; modelPin?: string };
+type LogEntry = { id: string; date: string; actor: string; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
 type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
 const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix" };
@@ -63,11 +63,11 @@ function reviewEntries(cell: string, row: TeamRow, curveId?: string): LogEntry[]
   const events = REVIEW_LOG.events.filter((event) => event.cell === cell && event.kind === kind && ids.includes(event.id))
     .map((event) => ({ id: event.id, date: event.date, actor: event.reviewer ? `${event.reviewer} · ${event.team}` : event.team,
       action: REVIEW_ACTION[event.event] ?? event.event, reviewType: event.review_type, condition: event.condition, discussion: event.discussion ?? event.note, modelPin: event.model_pin,
-      nextAction: event.next_action, sourceUrl: event.source?.startsWith("https://") ? event.source : undefined }));
+      nextAction: event.next_action, source: event.source, sourceUrl: event.source?.startsWith("https://") ? event.source : undefined }));
   const overrides = REVIEW_LOG.status_overrides.filter((item) => item.cell === cell && item.kind === kind && ids.includes(item.id))
     .map((item) => ({ id: item.id, date: item.date, actor: item.reviewer ?? "Owner", action: "reopened for review",
       reviewType: item.review_type, discussion: item.discussion ?? item.note ?? (item.source?.startsWith("https://") ? undefined : item.source), modelPin: item.model_pin,
-      nextAction: item.next_action, sourceUrl: item.source?.startsWith("https://") ? item.source : undefined }));
+      nextAction: item.next_action, source: item.source, sourceUrl: item.source?.startsWith("https://") ? item.source : undefined }));
   return [...events, ...overrides].sort((a, b) => b.date.localeCompare(a.date));
 }
 function groupReviewEntries(entries: LogEntry[], showCurveId: boolean): (LogEntry & { ids: string[] })[] {
@@ -94,7 +94,7 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount }: { id: string
     {grouped.length ? <ol reversed className="ml-4 border-l border-border">
       {grouped.map((entry, index) => {
         const tone = entry.action === "accepted" || entry.action === "accepted with condition" ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
-          : entry.action === "marked wrong" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
+          : entry.action === "marked wrong" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
           : "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
         return <li key={`${entry.id}-${entry.date}-${entry.actor}-${index}`} className="relative pb-3 pl-6 last:pb-0">
           <span aria-hidden="true" className={`absolute -left-[17px] top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 text-[13px] font-bold ${tone}`}>{grouped.length - index}</span>
@@ -118,8 +118,11 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount }: { id: string
     {entries.some((entry) => !entry.discussion) ? <p className="text-[11px] text-muted-foreground">Some earlier decisions have no discussion note.</p> : null}
   </div>;
 }
+function reviewStatusWord(color: TeamColor, condition: boolean): string {
+  return color === "green" && condition ? CONDITION_WORD : TEAM_WORD[color];
+}
 function ReviewBadge({ color, condition = false, label, expanded, onClick, controls }: { color: TeamColor; condition?: boolean; label: string; expanded: boolean; onClick: (button: HTMLButtonElement) => void; controls: string }) {
-  const word = color === "green" && condition ? CONDITION_WORD : TEAM_WORD[color];
+  const word = reviewStatusWord(color, condition);
   if (color === "not_counted") return <span title="Supporting cost follows other modeled damage; excluded from Team review counts" className="inline-block whitespace-nowrap rounded border border-gray-200 bg-gray-200 px-1.5 py-0.5 text-gray-700">{TEAM_WORD[color]}</span>;
   if (color === "white") return <span className={`inline-block whitespace-nowrap rounded border px-1.5 py-0.5 ${TEAM_TILE.white}`}>{TEAM_WORD.white}</span>;
   return <button type="button" onClick={(event) => onClick(event.currentTarget)} aria-haspopup="dialog" aria-expanded={expanded} aria-controls={controls} aria-label={`${word} · show review log for ${label}`}
@@ -168,14 +171,38 @@ type DamageAssessment = NonNullable<NonNullable<TeamCell["cell_review"]>["assess
 function damageVerdictWord(assessment: DamageAssessment): string {
   if (assessment.grade.startsWith("red")) return /^cannot tell/i.test(assessment.verdict) ? "can’t tell" : "not fine";
   if (assessment.grade.startsWith("amber")) return "conditional use";
+  if (/once .*reviewed/i.test(assessment.verdict)) return "screening after review";
   if (assessment.grade.startsWith("green")) return "fine for screening";
   return "no curve";
 }
 function damageVerdictTone(assessment: DamageAssessment): string {
   if (assessment.grade.startsWith("red")) return "border-[var(--team-red)] bg-[var(--team-red)] text-[var(--team-red-text)]";
   if (assessment.grade.startsWith("amber")) return "border-[var(--team-yellow)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
+  if (/once .*reviewed/i.test(assessment.verdict)) return "border-[var(--team-yellow)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
   if (assessment.grade.startsWith("green")) return "border-[var(--team-green)] bg-[var(--team-green)] text-[var(--team-green-text)]";
   return "border-border bg-muted text-foreground";
+}
+function CellAssessmentTimeline({ assessment, entries, scopeLabel, target, currentPin, reviewer }: { assessment: DamageAssessment; entries: LogEntry[]; scopeLabel: string; target: string; currentPin?: string | null; reviewer?: string }) {
+  const previous = assessment.previous as DamageAssessment | undefined;
+  // A cell-wide record already logged on this target (same date and source) is shown once, in the log above.
+  const records = [assessment, ...(previous ? [previous] : [])]
+    .filter((record) => !entries.some((entry) => entry.date === record.date && entry.source === record.source));
+  if (!records.length) return null;
+  return <section className="border-t border-border pt-2 text-[12px]" aria-label="Cell-wide Damage review history">
+    <p className="mb-2 text-[11px] text-muted-foreground">Cell-wide Damage review · {scopeLabel}. These assessments cover the cell&apos;s curves together, not this {target} alone; they do not agree the {target}.</p>
+    <ol reversed className="ml-4 border-l border-border">
+      {records.map((record, index) => <li key={`${record.date}-${record.model_pin ?? index}`} className="relative pb-3 pl-6 last:pb-0">
+        <span aria-hidden="true" className={`absolute -left-[17px] top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 text-[13px] font-bold ${damageVerdictTone(record)}`}>{records.length - index}</span>
+        <div className="min-w-0 pt-0.5 leading-snug">
+          <span className={`inline-block rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${damageVerdictTone(record)}`}>{reviewer ?? "Damage"} · cell-wide Damage assessment</span>
+          <time dateTime={record.date} className="mt-1 block text-[11px] font-semibold text-foreground">{dayMonth(record.date)} {record.date.slice(0, 4)}</time>
+          {record.model_pin ? <div className="mt-0.5 break-all text-[10.5px] text-muted-foreground">{record.model_pin}{currentPin && record.model_pin !== currentPin ? " · earlier model" : ""}</div> : null}
+          <p className="mt-1"><span className="font-medium">Verdict:</span> {record.verdict}</p>
+          {record.finding ? <p className="mt-1 text-muted-foreground">{record.finding}</p> : null}
+        </div>
+      </li>)}
+    </ol>
+  </section>;
 }
 function teamTileDetail(team: TeamCell, currentPin?: string | null): string {
   const counts = teamCounts(team);
@@ -299,14 +326,10 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
     <Drawer open={openLog !== null} title="Review record" onClose={closeLog} width={560}>
       {openLog ? <div className="space-y-3">
         <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <div><span className="text-[11px] text-muted-foreground">Team decision for this {openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "cell"}</span><div className="mt-1"><span className={`inline-block rounded border px-1.5 py-0.5 text-[12px] ${openLog.color === "not_counted" ? "bg-muted" : TEAM_TILE[openLog.color]}`}>{openLog.color === "green" && openLog.condition ? `${CONDITION_MARK} ${CONDITION_WORD}` : TEAM_WORD[openLog.color]}</span></div></div>
+          <div><span className="text-[11px] text-muted-foreground">Team decision for this {openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "cell"}</span><div className="mt-1"><span className={`inline-block rounded border px-1.5 py-0.5 text-[12px] ${openLog.color === "not_counted" ? "bg-muted" : TEAM_TILE[openLog.color]}`}>{openLog.color === "green" && openLog.condition ? `${CONDITION_MARK} ` : ""}{reviewStatusWord(openLog.color, !!openLog.condition)}</span></div></div>
         </div>
         <ReviewLog id={`review-log-${entryId}`} label={openLog.label} entries={openLog.entries} showCurveId={openLog.showCurveId} curveCount={openLog.curveCount} />
-        {assessment ? <div className="rounded-md border border-border bg-muted/30 p-2">
-          <p className="text-[11px] text-muted-foreground">{assessment.model_pin && assessment.model_pin !== currentPin ? "Earlier Damage" : "Damage"} overall view of {scopeLabel}: all its curves together, not this {openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "target"} alone</p>
-          <div className="mt-1"><span className={`inline-block rounded border px-1.5 py-0.5 text-[12px] ${damageVerdictTone(assessment)}`}>{damageVerdictWord(assessment)}</span></div>
-          <p className="mt-1 text-[11px] leading-snug text-muted-foreground">{assessment.model_pin ? `${assessment.model_pin} · ` : ""}{assessment.finding}</p>
-        </div> : null}
+        {assessment ? <CellAssessmentTimeline assessment={assessment} entries={openLog.entries} scopeLabel={scopeLabel} target={openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "target"} currentPin={currentPin} reviewer={team.cell_review?.reviewer} /> : null}
       </div> : null}
     </Drawer>
     <div className="mb-2 flex items-center justify-between"><strong>{title}</strong><Link href={href} className="text-accent underline">Open Damage cell</Link></div>

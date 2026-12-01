@@ -29,6 +29,12 @@ def test_latest_event_wins_and_wrong_still_wins():
     assert team._color([ev("Damage", "accepted_with_condition"), ev("Hazard", "wrong")], True) == "red"
 
 
+def test_a_reported_problem_is_flagged_red():
+    assert team._color([ev("Damage", "problem")], True) == "red"
+    assert team._color([ev("Damage", "problem"), ev("Hazard", "review_started")], True) == "red"
+    assert team._color([ev("Damage", "problem", "2026-11-19"), ev("Damage", "accepted", "2026-12-02"), ev("Hazard", "accepted")], True) == "green"
+
+
 def test_every_logged_conditional_acceptance_states_its_condition_and_why():
     import json
     log = json.loads(team.REVIEW.read_text())

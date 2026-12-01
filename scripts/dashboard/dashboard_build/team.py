@@ -108,13 +108,14 @@ def _latest(events: list[dict]) -> dict[str, str]:
 
 
 def _color(events: list[dict], has_curve: bool) -> str:
-    """Both teams `accepted` → green. Both teams accepting, with at least one `accepted_with_condition`,
+    """Either team's latest `wrong` or `problem` → red, "flagged" (JL, 1 Dec: a reported problem is flagged too).
+    Both teams `accepted` → green. Both teams accepting, with at least one `accepted_with_condition`,
     → green with a condition marker (JL, 1 Dec)."""
     if not events:
         return "white"
     latest = _latest(events)
     states = set(latest.values())
-    if "wrong" in states:
+    if states & {"wrong", "problem"}:
         return "red"
     if len(latest) == 2 and states <= {"accepted", "accepted_with_condition"}:
         return "green" if has_curve or all(e.get("call") == "no_direct_damage" for e in events) else "yellow"
