@@ -11,6 +11,7 @@ from .common import OUT, ROOT, BuildError, load_json
 REVIEW = OUT / "team_review.json"
 HAIL_BOOK = "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx"
 HAIL_DOSSIER = "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md"
+EVENTS = ("accepted", "accepted_with_condition", "wrong", "review_started", "question", "problem", "fix_posted")
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
 
@@ -76,18 +77,42 @@ def _catalogue_source(cell: str, wording: str) -> str | None:
     return None
 
 
-def _color(events: list[dict], has_curve: bool) -> str:
-    if not events:
-        return "white"
+def _latest(events: list[dict]) -> dict[str, str]:
     latest = {}
     for event in sorted(events, key=lambda x: x["date"]):
         latest[event["team"]] = event["event"]
+    return latest
+
+
+def _color(events: list[dict], has_curve: bool) -> str:
+    """Both teams `accepted` → green. Both teams accepting, with at least one `accepted_with_condition`,
+    → green with a condition marker (JL, 1 Dec)."""
+    if not events:
+        return "white"
+    latest = _latest(events)
     states = set(latest.values())
     if "wrong" in states:
         return "red"
-    if states == {"accepted"} and len(latest) == 2:
+    if len(latest) == 2 and states <= {"accepted", "accepted_with_condition"}:
         return "green" if has_curve or all(e.get("call") == "no_direct_damage" for e in events) else "yellow"
     return "yellow"
+
+
+def _conditional(events: list[dict], color: str) -> bool:
+    """Green with at least one team's acceptance carrying a condition: shown with the condition marker."""
+    return color == "green" and "accepted_with_condition" in _latest(events).values()
+
+
+def _building_review(cell_review: dict | None, building: str, entry_id: str) -> dict | None:
+    """A real-estate tile shows its own building type's assessment when the cell records one per building."""
+    assessment = (cell_review or {}).get("assessment") or {}
+    by_building = assessment.get("by_building")
+    if not by_building:
+        return cell_review
+    if building not in by_building:
+        raise BuildError(f"Team cell review for {entry_id} has no assessment for building {building}")
+    scoped = {k: v for k, v in assessment.items() if k != "by_building"} | by_building[building] | {"scope": building}
+    return {**cell_review, "assessment": scoped}
 
 
 def _summary(rows: list[dict], cell_review: dict | None = None) -> dict:
@@ -99,6 +124,7 @@ def _summary(rows: list[dict], cell_review: dict | None = None) -> dict:
         color = "yellow"
     return {"color": color, "rows": rows, "cell_review": cell_review,
             "agreed": sum(r["color"] == "green" for r in counted), "total": len(counted),
+            "conditional": sum(r["color"] == "green" and r["condition"] for r in counted),
             "agreed_value": green / denominator if denominator else None,
             "problem": next((r["label"] for r in counted if r["color"] == "red"), None)}
 
@@ -110,7 +136,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
         raise BuildError("Duplicate cell-level Team review")
     events = defaultdict(list)
     for event in log["events"]:
-        if event["team"] not in ("Damage", "Hazard") or event["kind"] not in ("curve", "call") or event["event"] not in ("accepted", "wrong", "review_started", "question", "problem", "fix_posted"):
+        if event["team"] not in ("Damage", "Hazard") or event["kind"] not in ("curve", "call") or event["event"] not in EVENTS:
             raise BuildError("Invalid Team view event")
         events[(event["cell"], event["kind"], event["id"])].append(event)
     overrides = {}
@@ -140,7 +166,9 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                     used_overrides.add(key)
                 reviewed_color = _color(events[key], True)
                 review_basis = "cell" if reviewed_color == "white" and cell_review and key not in overrides else None
-                curves.append({"id": cid, "color": "red" if reviewed_color == "red" else overrides.get(key, "yellow" if review_basis else reviewed_color),
+                curve_color = "red" if reviewed_color == "red" else overrides.get(key, "yellow" if review_basis else reviewed_color)
+                curves.append({"id": cid, "color": curve_color,
+                               "condition": _conditional(events[key], curve_color),
                                "review_basis": review_basis,
                                "source": next((c["artifact"] for c in sub.get("construction", []) if c["curve_id"] == cid), None)})
             gap = sub.get("gap") or {}
@@ -166,16 +194,20 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
             else:
                 wording = gap.get("own_words") or "unknown"
                 source = _catalogue_source(sub["entry_id"], wording) or (gap.get("source") or {}).get("path")
+            condition = False
             if sub.get("cost_follows"):
                 color = "not_counted"
                 review_basis = None
             elif curves:
                 color = rollup([c["color"] for c in curves])
                 review_basis = "cell" if all(c["review_basis"] == "cell" for c in curves) else None
+                condition = color == "green" and any(c["condition"] for c in curves)
             else:
-                recorded_color = _color(events[(tile["entry_id"], "call", sub["key"])], False)
+                call_events = events[(tile["entry_id"], "call", sub["key"])]
+                recorded_color = _color(call_events, False)
                 review_basis = "cell" if recorded_color == "white" and cell_review else None
                 color = "yellow" if review_basis else recorded_color
+                condition = _conditional(call_events, color)
             if curves:
                 damage_call = "has_curve"
             elif sub.get("cost_follows"):
@@ -193,7 +225,8 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
             else:
                 damage_call = "possible_no_curve"
             rows.append({"key": sub["key"], "label": sub["label"], "share": sub["share"], "wording": wording,
-                         "source": source, "damage_call": damage_call, "color": color, "review_basis": review_basis, "curves": curves})
+                         "source": source, "damage_call": damage_call, "color": color, "condition": condition,
+                         "review_basis": review_basis, "curves": curves})
         tile["team"] = _summary(rows, cell_review)
     by_id = {t["entry_id"]: t.get("team") for t in tiles}
     for cat in library:
@@ -206,7 +239,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                         scoped = [r for r in team["rows"] if r["key"].split(":", 1)[0] == building]
                         if not scoped:
                             raise BuildError(f"No Team rows for {t['entry_id']} building {building}")
-                        team = _summary(scoped, team.get("cell_review"))
+                        team = _summary(scoped, _building_review(team.get("cell_review"), building, t["entry_id"]))
                     t["team"] = team
     for tile in tiles:
         tile.pop("team", None)
