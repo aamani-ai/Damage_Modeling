@@ -50,7 +50,7 @@ export default async function DossierPage({ params }: { params: Promise<{ entry:
     .flatMap((assetType) => Object.values(assetType.tiles))
     .find((tile) => tile.entry_id === entry && tile.team?.rows.some((row) => row.curves.some((item) => item.id === curveId)));
   const teamCurve = teamTile?.team?.rows.flatMap((row) => row.curves).find((item) => item.id === curveId);
-  const teamStatus = teamCurve?.color === "green" ? "agreed"
+  const teamStatus = teamCurve?.color === "green" ? (teamCurve.condition ? "◆ accepted with condition" : "agreed")
     : teamCurve?.color === "yellow" ? "in review"
     : teamCurve?.color === "red" ? "flagged wrong"
     : "no curve-level decision logged";
@@ -138,7 +138,7 @@ export default async function DossierPage({ params }: { params: Promise<{ entry:
           <CardTitle>Review records</CardTitle>
           <div className="px-3 pb-3 text-[12.5px] leading-snug">
             <Kv label="Team curve decision" value={<span className={`inline-block rounded px-1.5 py-0.5 text-[11.5px] ${teamStatusClass}`}>{teamStatus}</span>} />
-            {teamTile?.team?.cell_review?.assessment ? <Kv label="Damage assessment of the cell" value={<span>{teamTile.team.cell_review.assessment.verdict} {teamTile.team.cell_review.assessment.finding} <span className="text-muted-foreground">This is a cell-wide screening assessment; curve agreement is tracked separately.</span></span>} /> : null}
+            {teamTile?.team?.cell_review?.assessment ? <Kv label={`Damage view of the whole ${teamTile.team.cell_review.assessment.scope ? "building type" : "cell"} (not this curve)`} value={<span>{teamTile.team.cell_review.assessment.verdict} {teamTile.team.cell_review.assessment.finding} <span className="text-muted-foreground">This curve’s own decision is the Team curve decision above.</span></span>} /> : null}
             <p>{k.rail_plain.review.words}.</p>
             <Kv label="catalogue entry" value={<span>{k.review.entry_read_kind === "agent" ? "read by an agent" : "read"} {k.review.entry_read_on}</span>} />
             <Kv label="curve release" value={k.review.release_review ? <span>{k.review.release_review}</span> : <span className="text-muted-foreground">no review field in this artifact</span>} />
