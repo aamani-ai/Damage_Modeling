@@ -80,3 +80,22 @@ def test_a_part_explained_in_the_cells_own_words_gets_a_few_words_too():
     assert short_words("Inverters, substation, foundations, civil works and drainage (treated as no direct hail damage by coverage decision; no curve)") == "Hail does no direct damage."
     assert short_words("Civil works: roads, access and fencing (reviewed in the write-up; no curve)") == "No reason given."
     assert short_words("PV modules") is None
+
+
+def test_every_no_curve_note_has_a_known_status_and_says_something():
+    import json
+    log = json.loads((Path(__file__).resolve().parents[1] / "dashboard/data/team_review.json").read_text())
+    notes = log.get("no_curve_notes", [])
+    assert notes
+    assert all(n["status"] in team.NOTE_STATUS and n["cell_says"].strip() for n in notes)
+    assert len({(n["cell"], n["part"]) for n in notes}) == len(notes)
+    # a review line always names where it comes from
+    assert all(n.get("review_source") for n in notes if n.get("review"))
+
+
+def test_a_part_nobody_researched_is_a_damage_to_do_not_a_decision():
+    todo = {"team": "Damage", "event": "to_do", "date": "2026-12-01", "call": "withheld"}
+    assert team._color([todo], False) == "yellow"
+    assert team._waiting([todo], None) == "Damage: to do · not researched"
+    # a later Hazard acceptance does not turn an unresearched part green
+    assert team._color([todo, {"team": "Hazard", "event": "accepted", "date": "2026-12-02", "call": "withheld"}], False) == "yellow"

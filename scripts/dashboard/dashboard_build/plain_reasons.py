@@ -82,7 +82,7 @@ def short(codes: list[str]) -> str | None:
 
 # a no-curve part the cell explains in its own words (not codes), in a few words for the Team table
 SHORT_WORDS = [
-    (r"treated as no direct hail damage", "Hail does no direct damage."),
+    (r"treated as no direct hail damage|^DR≈0", "Hail does no direct damage."),
     (r"optional secondary", "Optional part; judged too small to matter."),
     (r"\(secondary, open", "Judged too small to matter; no source yet."),
     (r"reviewed secondary units", "Reviewed; judged too small to need a curve."),

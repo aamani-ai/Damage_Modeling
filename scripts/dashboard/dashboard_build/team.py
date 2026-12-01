@@ -23,9 +23,6 @@ UNALLOCATED_SUPPORT = {
     ("wind_tornado_wind", "support"): WT_WIND_BOOK,
 }
 WORKBOOK_NOTES = {
-    ("tropical_cyclone_wind_solar", "grounding"): (
-        "Value crosswalk names grounding, but gives it no dedicated wind curve; lightning is a separate pathway.",
-        TC_SOLAR_BOOK + " · Value_Crosswalk!C9:O9"),
     **{("strong_wind_solar", key): (
         "Earlier r1 workbook lists this row; its treatment has not been reconciled with the current r3 artifact.",
         STRONG_SOLAR_BOOK + f" · StrongWind_Coverage!B{line}:F{line}")
@@ -33,7 +30,9 @@ WORKBOOK_NOTES = {
     **{key: ("Not allocated: the cell's workbook has no support or fieldwork row, so this cost is in no curve.", book + " · Value_Link")
        for key, book in UNALLOCATED_SUPPORT.items()},
 }
-EVENTS = ("accepted", "accepted_with_condition", "wrong", "review_started", "question", "problem", "fix_posted")
+# to_do: Damage owes work on a part with no curve that nobody has researched (JL, 1 Dec); never green, never "decided"
+EVENTS = ("accepted", "accepted_with_condition", "wrong", "review_started", "question", "problem", "fix_posted", "to_do")
+TO_DO_WORDS = "to do · not researched"
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
 
@@ -91,8 +90,9 @@ def _hail_calls() -> dict[str, tuple[str, str]]:
 def _verified_workbook_notes() -> dict[tuple[str, str], tuple[str, str]]:
     """Guard the row references used when the catalogue has no direct match."""
     tc = _sheet_rows(ROOT / TC_SOLAR_BOOK, "Value_Crosswalk")
-    if tc[9].get("C") != "SOLAR_VALUE_009_GROUNDING" or "lightning is a separate pathway" not in tc[9].get("M", ""):
-        raise BuildError("Hurricane wind × solar grounding crosswalk changed; check Team view note")
+    # grounding is priced inside the power conversion and collection unit (parts.SPANS); guard that filing
+    if tc[9].get("C") != "SOLAR_VALUE_009_GROUNDING" or tc[9].get("H") != "PV_POWER_CONVERSION_AND_COLLECTION":
+        raise BuildError("Hurricane wind × solar grounding crosswalk changed; check the grounding row in parts.SPANS")
     strong = _sheet_rows(ROOT / STRONG_SOLAR_BOOK, "StrongWind_Coverage")
     for line, token in ((7, "ELECTRICAL_COLLECTION"), (8, "INVERTER_SYSTEM"), (9, "SUBSTATION"), (12, "CIVIL_INFRA")):
         if token not in strong[line].get("B", "") or not ("no v1 curve" in strong[line].get("E", "") or "DR≈0" in strong[line].get("E", "")):
@@ -147,6 +147,8 @@ def _latest_events(events: list[dict]) -> dict[str, dict]:
 
 # What a team can decide about a part with no curve (JL, 1 Dec): it takes no direct damage from this hazard, or the
 # cell leaves it without a curve for a stated reason ("withheld", which is not zero).
+# what was done for a part with no curve, in the order the note's label reads
+NOTE_STATUS = ("not_looked", "named", "searched", "found", "deferred", "no_damage", "elsewhere")
 CALLS = ("no_direct_damage", "withheld")
 CALL_WORDS = {"no_direct_damage": "no direct damage", "withheld": "no curve, withheld"}
 
@@ -188,6 +190,8 @@ def _waiting(events: list[dict], held: dict | bool | None) -> str:
         version = isinstance(held, dict) and (held.get("review_type") or "").lower() == "version update"
         return "reopened · new curve version" if version else "reopened for review"
     latest = _latest(events)
+    if latest.get("Damage") == "to_do":
+        return f"Damage: {TO_DO_WORDS}"
     accepted = {team_name for team_name, state in latest.items() if state in ACCEPTS}
     if len(accepted) == 1:
         side = next(iter(accepted))
@@ -223,6 +227,7 @@ def _summary(rows: list[dict], cell_review: dict | None = None) -> dict:
             "agreed": sum(r["color"] == "green" for r in counted), "total": len(counted),
             "conditional": sum(r["color"] == "green" and r["condition"] for r in counted),
             "decided": sum(bool(r.get("decided")) for r in counted),
+            "to_do": sum(bool(r.get("to_do")) for r in counted),
             "agreed_value": green / denominator if denominator else None,
             "problem": next((r["label"] for r in counted if r["color"] == "red"), None)}
 
@@ -242,7 +247,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 isinstance(event.get(k), str) and event[k].strip() for k in ("condition", "discussion")):
             raise BuildError(f"Team view event accepted_with_condition needs a condition and a discussion (why): "
                              f"{event['cell']} {event['id']}")
-        if event["kind"] == "call" and event.get("call") not in CALLS:
+        if event["kind"] == "call" and event.get("call") not in CALLS and event["event"] != "to_do":
             raise BuildError(f"Team view call entry needs call: one of {CALLS}: {event['cell']} {event['id']}")
         events[(event["cell"], event["kind"], event["id"])].append(event)
     used_calls = set()
@@ -257,6 +262,14 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
         overrides[key] = "yellow"
         override_items[key] = item
     used_overrides = set()
+    # what was done for each part with no curve (hand-written from the cell's write-up and the 30 Nov reviews)
+    notes = {}
+    for item in log.get("no_curve_notes", []):
+        key = (item["cell"], item["part"])
+        if item.get("status") not in NOTE_STATUS or not str(item.get("cell_says") or "").strip() or key in notes:
+            raise BuildError(f"Invalid or duplicate no-curve note: {key}")
+        notes[key] = {k: item[k] for k in ("status", "cell_says", "source", "review", "review_source", "checked") if item.get(k)}
+    used_notes = set()
     hail = _hail_calls()
     by_cell = defaultdict(list)
     for asset in assets.values():
@@ -355,7 +368,12 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                          "source": source, "damage_call": damage_call, "color": color, "condition": condition,
                          "waiting": waiting, "reason_codes": reason_codes, "review_basis": review_basis, "curves": curves,
                          # a no-curve decision one team has entered and the other has not (counted apart from curves in review)
-                         "decided": bool(not curves and color == "yellow" and waiting and ": " in waiting)})
+                         "decided": bool(not curves and color == "yellow" and waiting and ": " in waiting
+                                         and TO_DO_WORDS not in waiting),
+                         "to_do": bool(not curves and color == "yellow" and waiting and TO_DO_WORDS in waiting),
+                         "done": None if curves else notes.get((tile["entry_id"], sub["key"]))})
+            if not curves and (tile["entry_id"], sub["key"]) in notes:
+                used_notes.add((tile["entry_id"], sub["key"]))
         tile["team"] = _summary(rows, cell_review)
     by_id = {t["entry_id"]: t.get("team") for t in tiles}
     for cat in library:
@@ -374,5 +392,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
         tile.pop("team", None)
     if stray := {k for k in events if k[1] == "call"} - used_calls:
         raise BuildError(f"Team view call entries name no counted part without a curve: {sorted(stray)[:5]}")
+    if stray_notes := notes.keys() - used_notes:
+        raise BuildError(f"No-curve notes for parts that have a curve or do not exist: {sorted(stray_notes)}")
     if unknown := overrides.keys() - used_overrides:
         raise BuildError(f"Team view status override names no curve: {sorted(unknown)}")
