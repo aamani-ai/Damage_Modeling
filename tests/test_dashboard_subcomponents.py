@@ -228,5 +228,8 @@ def test_gap_reasons_are_plain_words_with_the_cells_own_words_kept():
             if gap.get("own_words"):
                 assert gap["own_words"] != reason
     legend = json.loads((DATA / "manifest.json").read_text())["legend"]
-    assert [l["key"] for l in legend["lenses"]] in (["status", "evidence", "occurrence", "value", "review"], ["status", "evidence", "value", "review"])
+    # the Team view adds its own lens after the others
+    keys = [l["key"] for l in legend["lenses"]]
+    keys = keys[:-1] if keys and keys[-1] == "team" else keys
+    assert keys in (["status", "evidence", "occurrence", "value", "review"], ["status", "evidence", "value", "review"])
     assert legend["marks"]

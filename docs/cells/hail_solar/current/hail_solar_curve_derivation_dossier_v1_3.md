@@ -282,9 +282,13 @@ These are **not** manufacturer-specific warranty curves. They are generic archet
 
 ## 7. Default 3.2 mm glass//backsheet curve derivation
 
-The default curve is a two-anchor logistic fit.
+**Current runtime: model v1.1/docs r10 (24 Nov 2026).** The default 3.2 mm glass//backsheet curve is a smooth logistic with `D50 = 51.5653 mm` and `k = 0.303422/mm`, fitted by binomial maximum likelihood. The published artifact's derivation rationale uses IEC 61215 pass as 0/20 at 25 mm; Kiwa PVEL 2026 module counts of 0/12 at 45 mm, 7/16 at 50 mm, and 2/4 at 55 mm; PVEL 2023 and 2024 percentages at the smallest sample they allow (7/18 and 2/5 at 50 mm, 1/8 at 45 mm); and PVEL 2025 designs as one unit each (2/8 at 45 mm, 7/19 at 50 mm, 5/6 at 55 mm). The 2025 40 mm test was left out. There is no threshold at 1.75 inches. The IEC and percentage-derived counts are fit interpretations, not all observed sample counts.
 
-### 7.1 Anchors
+**PVEL selection caveat for the default curve:** The [earlier Kiwa PVEL HSS rule](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/contact/pqp-v11/) started glass//backsheet at 50 mm, sent two additional samples to 55 mm after no breakage or 45 mm after breakage. Thus 45 mm groups lean weak and 55 mm groups lean strong. The 2026 sample sizes (16 at 50 mm, 12 at 45 mm, 4 at 55 mm) fit that rule, not the [newer five-sample 45 mm start](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/pqp/hss/). Size groups are not random samples.
+
+**Before r10 (historical model v1.0/docs r7):** The following two-anchor derivation documents the previously published default curve. Its parameters and 1% IEC interpretation do not describe the current default curve.
+
+### 7.1 Before-r10 anchors
 
 | Anchor | Diameter | Probability | Evidence role |
 |---|---:|---:|---|
@@ -296,7 +300,7 @@ Source notes:
 - DOE/FEMP summarizes IEC 61215 hail certification and optional larger ice-ball tests, including diameter, mass, and velocity. The baseline 25 mm test is treated as a near-zero replacement anchor, not as a field damage curve.
 - PVEL’s 2023 Hail Stress Sequence reports 39% glass breakage for 3.2 mm glass//backsheet modules during 50 mm hail testing.
 
-### 7.2 Formula
+### 7.2 Before-r10 formula
 
 For a logistic curve:
 
@@ -335,7 +339,7 @@ P_break_default(D)
   = 1 / (1 + exp(-0.165912 × (D - 52.696)))
 ```
 
-### 7.3 Interpretation
+### 7.3 Before-r10 interpretation
 
 This curve says:
 
@@ -369,6 +373,8 @@ claims replacement policy
 ## 8. Fragile thin glass//glass curve derivation
 
 The fragile curve uses public PVEL/Kiwa aggregate anchors for 2.0 mm glass//glass modules.
+
+**PVEL selection caveat for the fragile curve:** The [earlier Kiwa PVEL rule](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/contact/pqp-v11/) started glass//glass at 40 mm; two more samples went to 45 mm after no breakage or 35 mm after breakage. The 45 mm group therefore leans strong. The [2023 scorecard](https://2023modulescorecard.pvel.com/hail-stress-sequence/) says manufacturers could choose 35 and 40 mm retests. These groups are not random samples.
 
 Public anchors used:
 
@@ -423,6 +429,8 @@ This is still public aggregate lab evidence, not a module-specific BOM guarantee
 ## 9. Hail-hardened / thicker-glass curve derivation
 
 The hardened curve is intentionally more conservative about confidence. It uses fewer public numeric anchors.
+
+**PVEL selection caveat for the hardened curve:** Under the [earlier Kiwa PVEL rule](https://www.kiwa.com/us/en-us/about-kiwa/entities/pvel/contact/pqp-v11/), glass//backsheet modules reached 45 mm after breakage at 50 mm, while glass//glass modules reached 45 mm after no breakage at 40 mm. The pooled thicker-glass 45 mm aggregate therefore mixes selected design groups and is not a random hardened-module sample.
 
 Anchors:
 
@@ -934,7 +942,7 @@ Base curve:
 Selector:
     module_archetype
         fragile thin glass//glass        → D50 ≈ 41.1 mm
-        default 3.2mm glass//backsheet   → D50 ≈ 52.7 mm
+        default 3.2mm glass//backsheet   → D50 = 51.5653 mm (model v1.1/docs r10)
         hail-hardened/thicker glass      → D50 ≈ 64.1 mm
 
 Conditioner:

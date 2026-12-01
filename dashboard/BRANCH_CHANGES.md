@@ -1,3 +1,55 @@
+# Dashboard changes on `dashboard-team-view`, compared with `main`
+
+This branch adds a fifth library lens for recorded Damage and Hazard agreement. It does not change the Status / Evidence, Field reports, Value covered, or Read by views. The sole hand-edited sign-off source is `dashboard/data/team_review.json`. It retains the six team-by-curve acceptances for the three hail × solar PV module curves, sourced to the 19 November 2026 Damage Curve Review transcript at 00:07:57 and 00:32:12. An owner-directed current-status override puts `HAIL_SOLAR_DEFAULT_3P2_GBS` back in review. Every other curve and call starts without an event.
+
+## Run this branch locally
+
+```bash
+git switch dashboard-team-view
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cd dashboard
+npm ci
+npm run data -- --source worktree
+npm run typecheck
+npm run lint
+npm run build -- --webpack
+npm run start
+```
+
+Open <http://localhost:3211/>. The built data are committed, so the Python setup and data rebuild are optional for viewing. The branch preview build may fail the existing `hazard_match` data check because Hazard's real estate releases differ from Damage's `main`; the Team view reports no new failed data check. The default Turbopack build hit a process-binding error in this environment. The webpack production build passed.
+
+## What changed
+
+- Team colors roll up from curve or call events to subsystems, then to cells: red if any child is red, green if all are green, white if all are white, otherwise yellow. A breakable part without a curve cannot become green. Replacement support and fieldwork appears as not counted.
+- Tiles without a curve retain the existing gray appearance. Hail × solar is the only yellow tile. Its panel shows PV modules in review: the default curve is in review, while the two alternative curves remain agreed. The other listed rows are white except for replacement support. Because the PV module subsystem is not fully agreed, the tile now shows `0 of 9 agreed · 0% of value`.
+- The Team panel reads the hail workbook sheet `Hail_Solar_Coverage` for collection cable and the combiner box treatment. It shows each subsystem's source. The existing coverage view and its colors are unchanged.
+- In the Team lens, the tile body opens the cell page and a separate triangle opens the subsystem panel. Sourced statements link to the exact GitHub file, with a line anchor where available. The visible link text is concise; the full cell wording remains in its tooltip and accessible name. Rows without a source remain plain text.
+- Real estate Team panels now follow their matrix row: Residential shows house subsystems, Commercial shows office subsystems, and Industrial shows warehouse subsystems. Each tile's Team rollup uses only those visible rows.
+- Team view is the first and default library lens. Its panel leads each subsystem with a damage/curve call, then links the cell's own wording; gaps say possible or unknown unless the cell explicitly assumes no direct damage. Green says `agreed`. The Team color meanings appear in `What the words mean` while Team view is active. Building tiles say `No value budget` when a curve-value percentage cannot be computed.
+- Team subsystem rows keep the damage/curve call and source link on one visible line. Long wording becomes a short rationale or note link; generic building words identify the whole-building curve and the part it covers. Hovering reveals the full cell statement.
+- The yellow tile's percentage is explicitly `value agreed`: it counts only the value of subsystems whose entire curve or call set is agreed. The default hail × solar curve is in review, so PV modules contribute no agreed value even though their two alternative curves remain agreed. Regular cell pages now start with `Every subsystem, curve or gap` folded, matching the existing no-curve cell behavior.
+- Screenshots are in `dashboard/screenshots/team-view/`: `matrix.jpg`, `hail-solar-subsystems.jpg`, `pv-module-curves.jpg`, `real-estate-residential.jpg`, `wording-and-colors.jpg`, `compact-subsystems.jpg`, `real-estate-evidence-labels.jpg`, `solar-in-review.jpg`, `agreed-value-label.jpg`, and `cell-subsystems-folded.jpg`.
+
+## Review events and conditions (1 December 2026)
+
+- `team_review.json` holds 102 Damage events dated 30 November 2026 from JL's evidence review (input: `curve_reviews/TEAM_VIEW_UPDATE_2026-11-30.md`) and 98 Hazard `review_started` events dated 19 November. Damage counts: 28 `accepted`, 59 `accepted_with_condition`, 3 `problem` (hurricane × battery storage) and 12 `wrong`.
+- `accepted_with_condition` counts as agreement: once both teams accept, the curve is green with a ◆ marker. JL decided on 1 December that every such event must say what the condition is and why: each carries a `condition` and a `discussion`, the build stops if either is missing, and the review record shows them as "Condition" and "Why".
+- `wrong` marks basis errors only: the hurricane × wind farm tower curve's wind type, and every convective wind value share that does not match the shared value list. On 1 December four more parts moved from `accepted_with_condition` to `wrong` for this reason: convective wind × solar modules, tracker and racking, and convective wind × wind farm power electronics. The curve shapes are not what is flagged; each discussion says so.
+- `HAIL_SOLAR_HARDENED_THICKER`: Damage's latest event is `accepted_with_condition` (optional only, never the default; the hardened anchor is a pooled result that includes standard modules). With Hazard's 19 November acceptance it shows green with the ◆ marker.
+- The eight convective wind value-share notes now say where each wrong share is still used: Hazard's current delivery (Hazard decision DD-G31, 30 September) already uses the value list's dollars, but its Version 1 grid, still shown on the Hazard dashboard, and its Deep solar route use the curve files' default shares. The earlier note that the nacelle's 0.345 came from an older NREL edition was removed; that origin is unconfirmed.
+- Team view: red for hurricane × wind farm, convective wind × wind farm and convective wind × solar; every other reviewed cell yellow.
+- Library data were updated by re-running only the Team step (`team.build`) on the committed data, so nothing else in `dashboard/data/` changed.
+
+## Open points
+
+- Hail × solar grounding is not mentioned in the cell's current dossier, workbook coverage sheet, or curve artifact. The Team panel says damage is unknown and no curve is present.
+- The existing hail × solar coverage data say the DC harness, combiner boxes, collection cable, and collection feeders are not named. The workbook says `DR≈0 / optional secondary` for the inverter row containing `COMBINER_BOX`, and `DR≈0 for direct hail` for `CABLE_DC / CABLE_AC`. The coverage view was left unchanged as requested.
+- Eight subsystem rows had the generic `Workbook mapping pending` label. Hurricane wind × solar grounding is named in its current value crosswalk and now links to that row. Four convective wind × solar rows link to the earlier r1 workbook, with the r3 artifact mapping explicitly left unverified. The remaining convective wind × solar grounding/support and convective wind × wind support rows have no row-specific treatment in the dashboard catalogue; this does not prove their workbooks are silent. These notes do not change Team review colors.
+- A fuller sign-off system would need review scope tied to exact curve versions, durable evidence links, a workflow for proposed fixes and re-review, and validation of event provenance. This branch keeps the requested single hand-edited event file.
+
+---
+
 # Dashboard changes on `dashboard-traceability-completeness`, compared with `main`
 
 This branch reworks the damage-curve dashboard so a reader can follow every number to its source and see what is

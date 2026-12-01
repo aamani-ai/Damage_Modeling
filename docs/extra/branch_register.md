@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-10-20
-updated: 2026-10-23
+updated: 2026-12-01
 status: active
 scope: The branch register — every branch of aamani-ai/Damage_Modeling with who created it, when, when it was last touched, how it stands against main and what should happen to it — plus the branch policy proposed for the owner's confirmation. Refreshed with scripts/reference_helpers/branch_register.py in the same commit as any branch action.
 -->
@@ -36,11 +36,38 @@ deploy branch is the one exception: a push to it deploys the dashboard, so it st
 | `origin/validation/damage-core` | jll-l · 2026-09-15 | jll-l · 2026-09-15 | 38 | 1 / — | no | 1 | `docs/extra/learning_logs/damage_core/VALIDATION_REPORT.md` — docs only | **Merge as a doc, then delete.** No model change; review evidence that only lives on a branch is invisible |
 | `origin/review/cell-curation-audit` | jll-l · 2026-08-27 | jll-l · 2026-08-27 | 57 | 1 / — | no | 2 | Standard-10 review scorecards and summary (2026-08-27) under `docs/extra/learning_logs/` — docs only | **Merge as docs, then delete.** Same reason |
 
+### Current local work (2026-12-01)
+
+The register above is the 2026-10-23 historical snapshot. The branch inventory was refreshed from
+`origin` on 2026-11-27. `dashboard-team-view` was created from `main` at `a4867ec` and pushed on
+2026-11-24. On 2026-11-27, the owner requested a local commit of the review dashboard work and a merge
+of the newer `main` (`646836a`). Later that day, the owner corrected the dashboard target to hail × solar
+model v1.1, docs r10, requested that the repeated cell review link be removed, and asked for the 13
+cell-folder sources-to-curves pages in the 27 November prompt. Those changes are in local commits
+`b682441` and `384912b`. The owner chose to leave the three reused substation binding pages out for now.
+The owner requested that the finished branch be pushed to `origin` on 2026-11-27.
+
+On 2026-11-29, documentation-only hail × solar corrections were requested on the existing `dashboard-team-view` branch after the model v1.1/docs r10 release: audit year labels and archive link, the 2024 source role, the current default-fit description, Kiwa PVEL lab identity, and the HSS step-rule caveat. Each fix is a separate local commit; no push, merge, rebase, or deployment is authorized for this work yet.
+
+
+On 2026-12-01 the 30 November Damage review events, the `accepted_with_condition` event and the 19 November Hazard `review_started` events were pushed (`0e7761f` to `945c532`). Later that day JL asked that every `accepted_with_condition` event state its condition and why, and that four more convective wind value-share parts be logged `wrong`; that commit was pushed on JL's instruction, followed by clearer value-share notes. See `dashboard/BRANCH_CHANGES.md`.
+
+On 2026-12-01 the owner requested that the Team view UI refinements be pushed: separate damage and curve status columns, clearer source notes and review labels, smaller disclosure triangles, contained help popovers, and grouped timeline entries for decisions shared by multiple curves. This commit records those UI changes.
+
+The same push also corrects withheld wind-farm fieldwork and transport rows: they are unallocated support costs, not independently damageable components. The Team view now says “Cost unallocated” in place of “O”.
+
+On 2026-12-01 the owner requested another push of the Team view refinements: distinguish included from unallocated support costs across cells, show the curve symbol as a letter O, define every damage/cost label, and replace the misleading workbook-mapping placeholder with verified workbook or catalogue notes. The local dashboard build and lint passed before this push.
+
+| Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
+|---|---|---|---|---|---|---|
+| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December Team view status and source-note refinements | 2026-11-24 · 2026-12-01 | 35 / 0 | no | 143 | Pushed for Damage team review on the owner's instruction; keep open. |
+| `origin/deploy/damage-curves` | `a4867ec` | 2026-10-22 · 2026-11-14 | 0 / 2 | yes | 0 | Deployment pointer; it has not received the hail × solar r10 release. |
+
 *"Behind" is left blank for Jung A's rows because `main` moved by six merge commits on 2026-10-20; the script
 prints the current number.* Tags: none. Pull requests on `origin`: #1 (`codex/publish-v2-5-implementation`,
 merged 2026-06-25); #2, #3, #4, #5 and #6 merged 2026-10-20 (below); #7 closed when its branch was renamed to `dashboard`, its commits carried by #8; #8 and #9 merged 2026-10-22, and #10 on 2026-10-23 (below); #11 open (2026-10-23), from `dashboard`. Remotes: `origin` only
 (`aamani-ai/Damage_Modeling`); the personal fork `Divi-patel/Damage_Modeling` is a dormant mirror at
-`a71ac72`, not a remote. No local-only branches or extra worktrees remain (cleaned 2026-10-20 and 2026-10-21).
+`a71ac72`, not a remote. No extra worktrees remain from the October cleanup.
 
 ### Recently closed
 

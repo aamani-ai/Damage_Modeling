@@ -47,6 +47,18 @@ export interface Tile {
   aria_label: string; href: string;
   /** G16: the one word a tile carries (the weaker half's), and both halves in words for its tooltip */
   word: string | null; halves: string | null;
+  team?: TeamCell;
+}
+
+export type TeamColor = "white" | "yellow" | "green" | "red" | "not_counted";
+export interface TeamCell {
+  color: Exclude<TeamColor, "not_counted">;
+  agreed: number; total: number; conditional?: number; agreed_value: number | null; problem: string | null;
+  cell_review?: { cell: string; team: "Damage"; reviewer: string; date: string; source: string; section: string; note?: string;
+    assessment?: { date: string; source: string; model_pin?: string; grade: string; verdict: string; finding: string; damage_side: string; hazard_side: string; scope?: string; previous?: Record<string, unknown> } } | null;
+  rows: { key: string; label: string; share: number | null; wording: string; source: string | null;
+          damage_call: "has_curve" | "possible_no_curve" | "no_direct_damage" | "not_damage_unit" | "unknown" | "partly_covered" | "cost_follows" | "cost_unallocated";
+          color: TeamColor; condition?: boolean; waiting?: string | null; reason_codes?: string[]; review_basis?: "cell" | null; curves: { id: string; color: TeamColor; condition?: boolean; waiting?: string | null; review_basis?: "cell" | null; source: string | null }[] }[];
 }
 
 export interface BuildCheck { id: string; name: string; ok: boolean; severity: "hard" | "data"; summary: string }

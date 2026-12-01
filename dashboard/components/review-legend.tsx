@@ -6,16 +6,35 @@
 // its word appears on the page (the drawn tile marks always stay where asked for). Every word comes from the build.
 import { useEffect, useRef, useState } from "react";
 import type { Legend, LegendItem } from "@/lib/types";
+import { useUrlParam } from "@/lib/url-state";
 import { FileLink, ToggleArrow, TOGGLE_CLASS } from "./ui";
 
-export type LegendGroup = "status" | "evidence" | "lenses" | "marks" | "value" | "subsystem" | "production" | "hazard_use" | "units";
+export type LegendGroup = "status" | "evidence" | "lenses" | "team" | "marks" | "value" | "subsystem" | "production" | "hazard_use" | "units";
 
 const SWATCH: Record<string, string> = {
   live: "border-border bg-[var(--tile-live)]",
   proposal: "border-border bg-[var(--tile-proposal)]",
   reused: "border-dashed border-[var(--tile-reused-border)] bg-[var(--tile-live)]",
   gap: "border-border bg-[var(--tile-gap)]",
+  team_white: "border-[#B8C1BC] bg-white",
+  team_yellow: "border-[var(--team-yellow)] bg-[var(--team-yellow)]",
+  team_green: "border-[var(--team-green)] bg-[var(--team-green)]",
+  team_green_condition: "border-[var(--team-green)] bg-[var(--team-green)]",
+  team_red: "border-[var(--team-red)] bg-[var(--team-red)]",
+  team_gray: "border-gray-200 bg-gray-200",
 };
+const TEAM_COLORS: LegendItem[] = [
+  { key: "team_white", word: "White · not in review yet", meaning: "No team review is recorded for this curve or subsystem decision. A part with no curve stays white until a team logs a call on it; the cell's Damage review does not count, because it graded the curves." },
+  { key: "team_yellow", word: "Yellow · in review", meaning: "A review is open. The badge says which side it waits on: \u201cDamage accepted · Hazard review open\u201d, \u201cHazard accepted · Damage review open\u201d, \u201creopened \u00b7 new curve version\u201d (both teams had accepted an earlier version; the curve has since changed), \u201cone team entered\u201d, or \u201cDamage cell review only\u201d for a curve the cell review graded but no team has logged. A cell-wide review does not mean each curve is agreed." },
+  { key: "team_green", word: "Green · agreed", meaning: "Damage and Hazard have both accepted the curve or no-direct-damage decision." },
+  { key: "team_green_condition", word: "Green with ◆ · accepted with condition", meaning: "Damage and Hazard have both accepted it for screening only under a named condition (the condition is in the review log). It counts as agreed, including when only one team's acceptance carries the condition." },
+  { key: "team_red", word: "Red · flagged", meaning: "At least one team currently marks it wrong or reports a problem (cannot tell whether it is usable); a posted fix does not clear the flag until that team accepts it." },
+  { key: "team_gray", word: "Gray · not counted", meaning: "A supporting cost listed but excluded from the Team rollup: \u201cnot counted\u201d when its cost follows another part's modeled damage, \u201ccost unallocated · not counted\u201d when no curve in the cell carries it, so it is in no loss for that hazard." },
+  { key: "damage_assessment", word: "Damage assessment", meaning: "Damage's screening conclusion for the whole tile, all its curves together: fine, conditional, not fine, or can't tell. Real-estate tiles show the conclusion for their own building type. It is not a decision on any single curve and does not itself mean the teams agreed." },
+  { key: "open_subsystems", word: "Open subsystems", meaning: "Counted subsystems that are not fully agreed, including those in review, not started, or flagged. A subsystem is agreed only when every curve or subsystem decision in it is agreed." },
+  { key: "model_coverage", word: "Model coverage", meaning: "A separate value split: priced, partly priced, assumed no direct damage, and not priced. Assumed no direct damage is a cell decision, not proof that damage cannot happen." },
+  { key: "no_budget", word: "No value budget", meaning: "The asset has no subsystem value shares, so a curve coverage percentage cannot be calculated. This does not mean there is no curve." },
+];
 
 function Group({ title, items, swatches = false }: { title: string; items: LegendItem[]; swatches?: boolean }) {
   return (
@@ -39,7 +58,8 @@ const variants = (word: string) => word.toLowerCase().split(" / ").map((w) => w.
 
 const COLS = ["", "", "md:grid-cols-2", "md:grid-cols-3", "md:grid-cols-2 xl:grid-cols-4"];
 
-export function ReviewLegend({ legend, sourceHref, open = false, groups }: { legend: Legend; sourceHref: string; open?: boolean; groups: LegendGroup[] }) {
+export function ReviewLegend({ legend, sourceHref, open = false, groups, libraryLens = false }: { legend: Legend; sourceHref: string; open?: boolean; groups: LegendGroup[]; libraryLens?: boolean }) {
+  const [lensParam] = useUrlParam("lens");
   const ref = useRef<HTMLDetailsElement>(null);
   const [pageText, setPageText] = useState<string | null>(null);
   const [isOpen, setIsOpen] = useState(open);
@@ -59,6 +79,7 @@ export function ReviewLegend({ legend, sourceHref, open = false, groups }: { leg
     status: { title: "A curve's status", items: groups.includes("subsystem") ? legend.status.filter((i) => i.key !== "partial") : legend.status },
     evidence: { title: "Where its numbers come from", items: legend.evidence },
     lenses: { title: "How a curve is described", items: legend.lenses },
+    team: { title: "Team colors and value", items: TEAM_COLORS },
     marks: { title: "How a tile is drawn", items: legend.marks },
     subsystem: { title: "A subsystem", items: [...legend.coverage, ...legend.completeness] },
     production: { title: "Released for Hazard", items: legend.production },
@@ -66,7 +87,8 @@ export function ReviewLegend({ legend, sourceHref, open = false, groups }: { leg
     units: { title: "The units", items: legend.units },
     value: { title: "Value covered", items: legend.value ?? [] },
   };
-  const shown = groups.map((g) => (g === "marks" || g === "value" ? all[g] : { ...all[g], items: keep(all[g].items) })).filter((g) => g.items.length);
+  const activeGroups = groups.filter((g) => g !== "team" || (libraryLens && (lensParam == null || lensParam === "team")));
+  const shown = activeGroups.map((g) => (g === "marks" || g === "value" || g === "team" ? all[g] : { ...all[g], items: keep(all[g].items) })).filter((g) => g.items.length);
   return (
     <details ref={ref} data-legend open={open} onToggle={(e) => setIsOpen(e.currentTarget.open)} className="rounded-lg border border-border bg-card">
       <summary className={`${TOGGLE_CLASS} flex list-none px-3 py-2 [&::-webkit-details-marker]:hidden`}>
@@ -74,7 +96,7 @@ export function ReviewLegend({ legend, sourceHref, open = false, groups }: { leg
       </summary>
       {/* one equal column per group shown, up to four */}
       <div className={`grid gap-3 border-t border-border px-3 py-2.5 text-[12px] ${COLS[Math.min(shown.length, 4)]}`}>
-        {shown.map((g) => <Group key={g.title} title={g.title} items={g.items} swatches={g.items === all.status.items || g.title === all.status.title} />)}
+        {shown.map((g) => <Group key={g.title} title={g.title} items={g.items} swatches={g.title === all.status.title || g.title === all.team.title} />)}
         <p className="text-[11.5px] text-muted-foreground col-span-full">
           The catalogue&apos;s own definitions, in its terms: <FileLink href={sourceHref}>{legend.source}</FileLink>
           {groups.includes("units") ? <>{" · "}units as the method defines them: <FileLink href={sourceHref.replace(legend.source, legend.units_source)}>{legend.units_source.split("/").slice(-1)[0]}</FileLink></> : null}
