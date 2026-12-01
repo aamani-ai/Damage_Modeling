@@ -11,6 +11,17 @@ from .common import OUT, ROOT, BuildError, load_json
 REVIEW = OUT / "team_review.json"
 HAIL_BOOK = "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx"
 HAIL_DOSSIER = "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md"
+TC_SOLAR_BOOK = "docs/cells/tropical_cyclone_wind_solar/current/damage_curve_records_tropical_cyclone_wind_solar__model_v2_1__docs_r2.xlsx"
+STRONG_SOLAR_BOOK = "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx"
+WORKBOOK_NOTES = {
+    ("tropical_cyclone_wind_solar", "grounding"): (
+        "Value crosswalk names grounding, but gives it no dedicated wind curve; lightning is a separate pathway.",
+        TC_SOLAR_BOOK + " · Value_Crosswalk!C9:O9"),
+    **{("strong_wind_solar", key): (
+        "Earlier r1 workbook lists this row; its treatment has not been reconciled with the current r3 artifact.",
+        STRONG_SOLAR_BOOK + f" · StrongWind_Coverage!B{line}:F{line}")
+       for key, line in {"collection": 7, "inverters": 8, "substation": 9, "civil": 12}.items()},
+}
 EVENTS = ("accepted", "accepted_with_condition", "wrong", "review_started", "question", "problem", "fix_posted")
 NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
@@ -64,6 +75,18 @@ def _hail_calls() -> dict[str, tuple[str, str]]:
             raise BuildError(f"Hail workbook coverage row {number} changed; check Team view mapping")
     return {"inverters": (rows[15]["C"], HAIL_BOOK + " · Hail_Solar_Coverage!C15"),
             "collection": (rows[18]["C"], HAIL_BOOK + " · Hail_Solar_Coverage!C18")}
+
+
+def _verified_workbook_notes() -> dict[tuple[str, str], tuple[str, str]]:
+    """Guard the row references used when the catalogue has no direct match."""
+    tc = _sheet_rows(ROOT / TC_SOLAR_BOOK, "Value_Crosswalk")
+    if tc[9].get("C") != "SOLAR_VALUE_009_GROUNDING" or "lightning is a separate pathway" not in tc[9].get("M", ""):
+        raise BuildError("Hurricane wind × solar grounding crosswalk changed; check Team view note")
+    strong = _sheet_rows(ROOT / STRONG_SOLAR_BOOK, "StrongWind_Coverage")
+    for line, token in ((7, "ELECTRICAL_COLLECTION"), (8, "INVERTER_SYSTEM"), (9, "SUBSTATION"), (12, "CIVIL_INFRA")):
+        if token not in strong[line].get("B", "") or not ("no v1 curve" in strong[line].get("E", "") or "DR≈0" in strong[line].get("E", "")):
+            raise BuildError(f"Convective wind × solar workbook coverage row {line} changed; check Team view note")
+    return WORKBOOK_NOTES
 
 
 def _catalogue_source(cell: str, wording: str) -> str | None:
@@ -131,6 +154,7 @@ def _summary(rows: list[dict], cell_review: dict | None = None) -> dict:
 
 def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
     log = load_json(REVIEW)
+    workbook_notes = _verified_workbook_notes()
     cell_reviews = {item["cell"]: item for item in log.get("cell_reviews", [])}
     if len(cell_reviews) != len(log.get("cell_reviews", [])):
         raise BuildError("Duplicate cell-level Team review")
@@ -193,9 +217,10 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 wording = gap.get("own_words") or "unknown"
                 source = _catalogue_source(sub["entry_id"], wording)
             elif sub["cell_state"] == "not_named":
-                cell_dir = ROOT / "docs" / "cells" / sub["entry_id"]
-                wording = "Workbook mapping pending" if list(cell_dir.glob("current/*.xlsx")) else "not mentioned"
-                source = None
+                wording, source = workbook_notes.get(
+                    (sub["entry_id"], sub["key"]),
+                    ("No row-specific treatment in dashboard catalogue", f"docs/cells/catalogue/{sub['entry_id']}.json"),
+                )
             else:
                 wording = gap.get("own_words") or "unknown"
                 source = _catalogue_source(sub["entry_id"], wording) or (gap.get("source") or {}).get("path")
@@ -217,7 +242,8 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 damage_call = "has_curve"
             elif sub.get("cost_follows"):
                 damage_call = "cost_follows"
-            elif sub["key"] == "support" and (sub["entry_id"] == "flood_solar" or sub["cell_state"] == "withheld"):
+            elif ((sub["key"] == "support" and (sub["entry_id"] == "flood_solar" or sub["cell_state"] == "withheld"))
+                  or (sub["key"] == "fieldwork" and sub["cell_state"] in ("no_curve", "withheld"))):
                 damage_call = "cost_unallocated"
             elif gap.get("no_direct_damage") or (sub["entry_id"] == "hail_solar" and sub["key"] == "collection"):
                 damage_call = "no_direct_damage"

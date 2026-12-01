@@ -56,9 +56,11 @@ On 2026-12-01 the owner requested that the Team view UI refinements be pushed: s
 
 The same push also corrects withheld wind-farm fieldwork and transport rows: they are unallocated support costs, not independently damageable components. The Team view now says “Cost unallocated” in place of “O”.
 
+On 2026-12-01 the owner requested another push of the Team view refinements: distinguish included from unallocated support costs across cells, show the curve symbol as a letter O, define every damage/cost label, and replace the misleading workbook-mapping placeholder with verified workbook or catalogue notes. The local dashboard build and lint passed before this push.
+
 | Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
 |---|---|---|---|---|---|---|
-| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December Team view support-cost label correction | 2026-11-24 · 2026-12-01 | 34 / 0 | no | 143 | Pushed for Damage team review on the owner's instruction; keep open. |
+| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December Team view status and source-note refinements | 2026-11-24 · 2026-12-01 | 35 / 0 | no | 143 | Pushed for Damage team review on the owner's instruction; keep open. |
 | `origin/deploy/damage-curves` | `a4867ec` | 2026-10-22 · 2026-11-14 | 0 / 2 | yes | 0 | Deployment pointer; it has not received the hail × solar r10 release. |
 
 *"Behind" is left blank for Jung A's rows because `main` moved by six merge commits on 2026-10-20; the script

@@ -26,7 +26,7 @@ const DAMAGE_STATUS: Record<TeamCell["rows"][number]["damage_call"], string> = {
   not_damage_unit: "N/A",
   unknown: "Unknown",
   partly_covered: "O",
-  cost_follows: "Follows damage",
+  cost_follows: "Cost included",
   cost_unallocated: "Cost unallocated",
 };
 const DAMAGE_EXPLANATION: Record<TeamCell["rows"][number]["damage_call"], string> = {
@@ -36,8 +36,8 @@ const DAMAGE_EXPLANATION: Record<TeamCell["rows"][number]["damage_call"], string
   not_damage_unit: "This row is not treated as a physical damage unit.",
   unknown: "The dashboard has not established the cell's damage treatment for this row.",
   partly_covered: "Physical damage is possible; another curve models part of this row's value.",
-  cost_follows: "This supporting cost is added in step with damage modeled elsewhere; it is not a separate damage unit.",
-  cost_unallocated: "This is a supporting cost, not a part that breaks on its own. The cell has not yet allocated it to modeled damage.",
+  cost_follows: "The model adds this support cost once, in step with damage modeled for other parts. Fieldwork itself is not treated as a part that breaks.",
+  cost_unallocated: "The cell identifies a support cost, but the model does not yet add it to priced loss. Fieldwork itself is not treated as a part that breaks.",
 };
 const CURVE_STATUS: Record<TeamCell["rows"][number]["damage_call"], string> = {
   has_curve: "A curve models possible damage for this row",
@@ -46,8 +46,8 @@ const CURVE_STATUS: Record<TeamCell["rows"][number]["damage_call"], string> = {
   not_damage_unit: "No curve; this is not a damage unit",
   unknown: "No curve; damage has not been determined",
   partly_covered: "No curve of its own; some value is modeled by another curve",
-  cost_follows: "No curve of its own; this cost follows other modeled damage",
-  cost_unallocated: "X — no separate curve; support cost not allocated",
+  cost_follows: "No curve of its own; this support cost is included with other modeled damage",
+  cost_unallocated: "No curve of its own; this support cost is not yet included in priced loss",
 };
 type TeamRow = TeamCell["rows"][number];
 type ReviewDetails = { reviewer?: string; review_type?: string; condition?: string; discussion?: string; note?: string; next_action?: string; source?: string; model_pin?: string };
@@ -135,7 +135,8 @@ function teamCurveStatus(row: TeamRow): string {
 }
 function teamEvidenceLabel(row: TeamRow): string {
   if (row.damage_call === "cost_unallocated" && row.wording.startsWith("Replacement fieldwork")) return "Workbook does not allocate fieldwork";
-  if (row.wording === "not checked against the cell's workbook") return "Workbook mapping pending";
+  if (row.wording.startsWith("Earlier r1 workbook")) return "Earlier workbook; current mapping unverified";
+  if (row.wording.startsWith("Value crosswalk names grounding")) return "Grounding crosswalk note";
   if (BUILDING_WORDS.has(row.wording)) {
     return row.key.endsWith(":building") ? `${row.wording} whole-building curve` : `${row.wording} curve covers ${row.label.toLowerCase()}`;
   }
@@ -315,15 +316,18 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
     </div>
     <div className="overflow-x-auto">
     <div className="grid min-w-[980px] gap-x-3 border-b border-border pb-1 font-semibold" style={{ gridTemplateColumns: TEAM_PANEL_COLUMNS }}>
-      <span>Subsystem</span><span>Share</span><span className="whitespace-nowrap">Damage possible? <InfoHint label="What damage possible means"><strong>O</strong> means the cell treats physical damage as possible under this hazard. <strong>X</strong> means the cell assumes no direct damage; it is not proof of immunity. <strong>Unknown</strong> means the dashboard has not established the cell&apos;s treatment. <strong>Follows damage</strong> is a supporting cost added in step with other modeled damage, not a separate damage unit.</InfoHint></span><span className="whitespace-nowrap">Curve O/X <InfoHint label="What curve O and X mean"><strong>O</strong> means a curve covers this row, including a whole-building curve. <strong>X</strong> means this row has no curve of its own. An X row can still be partly priced by another curve or be a supporting cost that follows modeled damage. These symbols describe the model, not whether damage has occurred.</InfoHint></span><span className="whitespace-nowrap">Cell source / note <InfoHint align="right" label="What cell source and note means">This is the damage cell&apos;s stated basis for the row. Linked text opens its source. “Workbook mapping pending” means the dashboard has not yet matched this subsystem to a specific entry in an existing cell workbook; it is not a finding of no damage.</InfoHint></span><span>Color</span>
+      <span>Subsystem</span><span>Share</span>
+      <span className="whitespace-nowrap">Damage possible? <InfoHint label="Definitions for damage and cost labels"><div className="space-y-1.5"><p><strong>O (letter O):</strong> The cell treats physical damage as possible under this hazard. The Curve column shows whether it models that damage.</p><p><strong>X:</strong> The cell assumes no direct damage. This is an assumption, not proof of immunity.</p><p><strong>Unknown:</strong> The cell&apos;s treatment has not been established here.</p><p><strong>N/A:</strong> This row is not a physical damage unit.</p><p><strong>Cost included:</strong> The model adds this support cost once with damage to other parts.</p><p><strong>Cost unallocated:</strong> The cell identifies the support cost, but the model does not yet include it in priced loss.</p></div></InfoHint></span>
+      <span className="whitespace-nowrap">Curve O/X <InfoHint label="What curve O and X mean"><strong>O (letter O)</strong> means a curve covers this row, including a whole-building curve. <strong>X</strong> means this row has no curve of its own. A cost row can have X and still be included with damage modeled for other parts. These symbols describe the model, not whether damage has occurred.</InfoHint></span>
+      <span className="whitespace-nowrap">Cell explanation <InfoHint align="right" label="What cell explanation includes">This column summarizes what the damage cell&apos;s dossier, workbook, or curve record says about this row. It may explain why the row has a curve, has no curve, or is treated as a support cost. Click linked text to read the underlying file. This is the cell&apos;s modeling basis, not the Team&apos;s review decision. “No row-specific treatment in dashboard catalogue” means the current catalogue has no explicit match; it does not prove the workbook is silent. An older workbook note is marked when its mapping to the displayed artifact has not been verified.</InfoHint></span><span>Color</span>
     </div>
     {team.rows.map((row) => <Fragment key={row.key}>
       <div className="grid min-w-[980px] items-center gap-x-3 border-b border-border/60 py-1.5" style={{ gridTemplateColumns: TEAM_PANEL_COLUMNS }}>
         <span className="min-w-0 truncate" title={row.label}>{row.curves.length ? <button type="button" onClick={() => setOpen(open === row.key ? null : row.key)} aria-expanded={open === row.key} aria-label={`${open === row.key ? "Collapse" : "Expand"} ${row.label} curves`} className="inline-flex max-w-full items-center gap-1 text-left hover:underline"><span className="truncate">{row.label}</span><ExpandTriangle open={open === row.key} /></button> : row.label}</span>
         <span className="whitespace-nowrap">{row.share == null ? "unknown" : teamPct(row.share, 1)}</span>
         <span className="truncate font-medium" title={DAMAGE_EXPLANATION[row.damage_call]} aria-label={`${DAMAGE_STATUS[row.damage_call]}: ${DAMAGE_EXPLANATION[row.damage_call]}`}>{DAMAGE_STATUS[row.damage_call]}</span>
-        <span className="font-mono font-semibold" title={teamCurveStatus(row)} aria-label={`${row.curves.length ? "O" : "X"}: ${teamCurveStatus(row)}`}>{row.curves.length ? "O" : "X"}</span>
-        <span className="min-w-0 truncate" title={row.wording === "not checked against the cell's workbook" || row.wording === "Workbook mapping pending" ? "Dashboard has not mapped this subsystem to a specific cell workbook entry" : row.wording}>
+        <span className="font-sans font-bold" title={teamCurveStatus(row)} aria-label={`${row.curves.length ? "Letter O" : "X"}: ${teamCurveStatus(row)}`}>{row.curves.length ? "O" : "X"}</span>
+        <span className="min-w-0 truncate" title={row.wording}>
           {teamSourceUrl(repo, commit, row.source)
             ? <a href={teamSourceUrl(repo, commit, row.source)!} target="_blank" rel="noopener noreferrer" aria-label={row.wording} className="text-accent underline hover:text-accent/80">{teamEvidenceLabel(row)}</a>
             : <span className="text-muted-foreground">{teamEvidenceLabel(row)}</span>}
@@ -334,7 +338,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
         <Link href={`${href}/curves/${curve.id}`} title={curve.id} className="min-w-0 truncate pl-4 text-accent hover:underline">{curve.id}</Link>
         <span>{row.curves.length > 1 ? "alternative" : row.share == null ? "unknown" : teamPct(row.share, 1)}</span>
         <span className="font-medium" title={DAMAGE_EXPLANATION.has_curve} aria-label={`O: ${DAMAGE_EXPLANATION.has_curve}`}>O</span>
-        <span className="font-mono font-semibold" title="A curve models possible damage" aria-label="O: A curve models possible damage">O</span>
+        <span className="font-sans font-bold" title="A curve models possible damage" aria-label="Letter O: A curve models possible damage">O</span>
         <span className="min-w-0 truncate">{teamSourceUrl(repo, commit, curve.source)
           ? <a href={teamSourceUrl(repo, commit, curve.source)!} target="_blank" rel="noopener noreferrer" title={curve.source ?? undefined} className="text-accent underline hover:text-accent/80">Curve record</a>
           : "Curve record"}</span>
@@ -398,7 +402,7 @@ export function Library({ m }: { m: ManifestV3 }) {
         </div>
         <InfoHint label="How to read a tile">
           {/* the words themselves are in "What the words mean" above; this says only how to use the grid */}
-          {lens === "team" ? <div>Click a tile to open its cell page. Click its triangle to see subsystems, then click a subsystem to see its curves. Click a colored status badge to read its review log. Replacement support and fieldwork is listed but not counted.</div> : <div className="space-y-1">
+          {lens === "team" ? <div>Click a tile to open its cell page. Click its triangle to see subsystems, then click a subsystem to see its curves. Click a colored status badge to read its review log. Included support costs are excluded from review counts; unallocated support costs remain in review.</div> : <div className="space-y-1">
             <div>A tile&apos;s first line and shade say what exists; the second line is the view chosen here.</div>
             <div>Hover a tile for both halves of its evidence: <span className="italic">damage at each hazard level</span> and <span className="italic">the dollar value it is applied to</span>.</div>
           </div>}

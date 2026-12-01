@@ -45,7 +45,7 @@ Open <http://localhost:3211/>. The built data are committed, so the Python setup
 
 - Hail × solar grounding is not mentioned in the cell's current dossier, workbook coverage sheet, or curve artifact. The Team panel says damage is unknown and no curve is present.
 - The existing hail × solar coverage data say the DC harness, combiner boxes, collection cable, and collection feeders are not named. The workbook says `DR≈0 / optional secondary` for the inverter row containing `COMBINER_BOX`, and `DR≈0 for direct hail` for `CABLE_DC / CABLE_AC`. The coverage view was left unchanged as requested.
-- Nine other subsystem rows across flood × solar, hurricane wind × solar, convective wind × solar, and convective wind × wind are marked `not checked against the cell's workbook` because their workbook wording has not been mapped to those dashboard rows. Real estate has additional rows whose cell wording is unknown. These remain white.
+- Eight subsystem rows had the generic `Workbook mapping pending` label. Hurricane wind × solar grounding is named in its current value crosswalk and now links to that row. Four convective wind × solar rows link to the earlier r1 workbook, with the r3 artifact mapping explicitly left unverified. The remaining convective wind × solar grounding/support and convective wind × wind support rows have no row-specific treatment in the dashboard catalogue; this does not prove their workbooks are silent. These notes do not change Team review colors.
 - A fuller sign-off system would need review scope tied to exact curve versions, durable evidence links, a workflow for proposed fixes and re-review, and validation of event provenance. This branch keeps the requested single hand-edited event file.
 
 ---
