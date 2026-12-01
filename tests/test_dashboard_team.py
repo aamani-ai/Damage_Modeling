@@ -1,0 +1,37 @@
+"""Team view colours and checks for accepted_with_condition (JL, 2026-12-01)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "dashboard"))
+from dashboard_build import team  # noqa: E402
+
+
+def ev(team_name, event, date="2026-12-01"):
+    return {"team": team_name, "event": event, "date": date}
+
+
+def test_conditional_acceptance_by_both_teams_is_green_with_the_marker():
+    events = [ev("Damage", "accepted_with_condition"), ev("Hazard", "accepted")]
+    color = team._color(events, True)
+    assert color == "green" and team._conditional(events, color)
+
+
+def test_one_team_only_stays_yellow_without_the_marker():
+    events = [ev("Damage", "accepted_with_condition")]
+    color = team._color(events, True)
+    assert color == "yellow" and not team._conditional(events, color)
+
+
+def test_latest_event_wins_and_wrong_still_wins():
+    events = [ev("Damage", "accepted_with_condition", "2026-11-30"), ev("Damage", "accepted", "2026-12-02"), ev("Hazard", "accepted")]
+    color = team._color(events, True)
+    assert color == "green" and not team._conditional(events, color)
+    assert team._color([ev("Damage", "accepted_with_condition"), ev("Hazard", "wrong")], True) == "red"
+
+
+def test_every_logged_conditional_acceptance_states_its_condition_and_why():
+    import json
+    log = json.loads(team.REVIEW.read_text())
+    bad = [(e["cell"], e["id"]) for e in log["events"] if e["event"] == "accepted_with_condition"
+           and not all(isinstance(e.get(k), str) and e[k].strip() for k in ("condition", "discussion"))]
+    assert bad == []

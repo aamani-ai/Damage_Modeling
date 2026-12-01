@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-10-20
-updated: 2026-11-29
+updated: 2026-12-01
 status: active
 scope: The branch register — every branch of aamani-ai/Damage_Modeling with who created it, when, when it was last touched, how it stands against main and what should happen to it — plus the branch policy proposed for the owner's confirmation. Refreshed with scripts/reference_helpers/branch_register.py in the same commit as any branch action.
 -->
@@ -36,7 +36,7 @@ deploy branch is the one exception: a push to it deploys the dashboard, so it st
 | `origin/validation/damage-core` | jll-l · 2026-09-15 | jll-l · 2026-09-15 | 38 | 1 / — | no | 1 | `docs/extra/learning_logs/damage_core/VALIDATION_REPORT.md` — docs only | **Merge as a doc, then delete.** No model change; review evidence that only lives on a branch is invisible |
 | `origin/review/cell-curation-audit` | jll-l · 2026-08-27 | jll-l · 2026-08-27 | 57 | 1 / — | no | 2 | Standard-10 review scorecards and summary (2026-08-27) under `docs/extra/learning_logs/` — docs only | **Merge as docs, then delete.** Same reason |
 
-### Current local work (2026-11-29)
+### Current local work (2026-12-01)
 
 The register above is the 2026-10-23 historical snapshot. The branch inventory was refreshed from
 `origin` on 2026-11-27. `dashboard-team-view` was created from `main` at `a4867ec` and pushed on
@@ -49,9 +49,12 @@ The owner requested that the finished branch be pushed to `origin` on 2026-11-27
 
 On 2026-11-29, documentation-only hail × solar corrections were requested on the existing `dashboard-team-view` branch after the model v1.1/docs r10 release: audit year labels and archive link, the 2024 source role, the current default-fit description, Kiwa PVEL lab identity, and the HSS step-rule caveat. Each fix is a separate local commit; no push, merge, rebase, or deployment is authorized for this work yet.
 
+
+On 2026-12-01 the 30 November Damage review events, the `accepted_with_condition` event and the 19 November Hazard `review_started` events were pushed (`0e7761f` to `945c532`). Later that day JL asked that every `accepted_with_condition` event state its condition and why, and that four more convective wind value-share parts be logged `wrong`; that commit was pushed on JL's instruction. See `dashboard/BRANCH_CHANGES.md`.
+
 | Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
 |---|---|---|---|---|---|---|
-| `dashboard-team-view` = `origin/dashboard-team-view` | This register update (prior commit `ad87325`) | 2026-11-24 · 2026-11-27 | 18 / 0 | no | 133 | Pushed for Damage team review on the owner's instruction; keep open. |
+| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December conditions commit (prior commit `945c532`) | 2026-11-24 · 2026-12-01 | 30 / 0 | no | 142 | Pushed for Damage team review on the owner's instruction; keep open. |
 | `origin/deploy/damage-curves` | `a4867ec` | 2026-10-22 · 2026-11-14 | 0 / 2 | yes | 0 | Deployment pointer; it has not received the hail × solar r10 release. |
 
 *"Behind" is left blank for Jung A's rows because `main` moved by six merge commits on 2026-10-20; the script

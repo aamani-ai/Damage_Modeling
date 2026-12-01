@@ -30,10 +30,10 @@ const DAMAGE_CALL: Record<TeamCell["rows"][number]["damage_call"], string> = {
   cost_unallocated: "Replacement cost unallocated · no curve",
 };
 type TeamRow = TeamCell["rows"][number];
-type ReviewDetails = { reviewer?: string; review_type?: string; discussion?: string; note?: string; next_action?: string; source?: string; model_pin?: string };
+type ReviewDetails = { reviewer?: string; review_type?: string; condition?: string; discussion?: string; note?: string; next_action?: string; source?: string; model_pin?: string };
 type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string };
 type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string; status: "in_review"; date: string };
-type LogEntry = { id: string; date: string; actor: string; action: string; reviewType?: string; discussion?: string; nextAction?: string; sourceUrl?: string; modelPin?: string };
+type LogEntry = { id: string; date: string; actor: string; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; sourceUrl?: string; modelPin?: string };
 type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; entries: LogEntry[]; showCurveId: boolean };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
 const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix" };
@@ -42,7 +42,7 @@ function reviewEntries(cell: string, row: TeamRow, curveId?: string): LogEntry[]
   const kind = row.curves.length ? "curve" : "call";
   const events = REVIEW_LOG.events.filter((event) => event.cell === cell && event.kind === kind && ids.includes(event.id))
     .map((event) => ({ id: event.id, date: event.date, actor: event.reviewer ? `${event.reviewer} · ${event.team}` : event.team,
-      action: REVIEW_ACTION[event.event] ?? event.event, reviewType: event.review_type, discussion: event.discussion ?? event.note, modelPin: event.model_pin,
+      action: REVIEW_ACTION[event.event] ?? event.event, reviewType: event.review_type, condition: event.condition, discussion: event.discussion ?? event.note, modelPin: event.model_pin,
       nextAction: event.next_action, sourceUrl: event.source?.startsWith("https://") ? event.source : undefined }));
   const overrides = REVIEW_LOG.status_overrides.filter((item) => item.cell === cell && item.kind === kind && ids.includes(item.id))
     .map((item) => ({ id: item.id, date: item.date, actor: item.reviewer ?? "Owner", action: "reopened for review",
@@ -66,7 +66,8 @@ function ReviewLog({ id, label, entries, showCurveId }: { id: string; label: str
             {showCurveId ? <div className="mt-0.5 break-all text-[10.5px] text-muted-foreground">{entry.id}</div> : null}
             {entry.modelPin ? <div className="mt-0.5 break-all text-[10.5px] text-muted-foreground">{entry.modelPin}</div> : null}
             {entry.reviewType ? <div className="mt-0.5 text-[11px] text-muted-foreground">{entry.reviewType}</div> : null}
-            {entry.discussion ? <p className="mt-1 whitespace-pre-wrap break-words">{entry.discussion}</p> : null}
+            {entry.condition ? <p className="mt-1 whitespace-pre-wrap break-words"><span className="font-medium">Condition:</span> {entry.condition}</p> : null}
+            {entry.discussion ? <p className="mt-1 whitespace-pre-wrap break-words">{entry.condition ? <span className="font-medium">Why: </span> : null}{entry.discussion}</p> : null}
             {entry.nextAction ? <p className="mt-1 break-words"><span className="font-medium">Next:</span> {entry.nextAction}</p> : null}
             {entry.sourceUrl ? <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent underline">Source</a> : null}
           </div>

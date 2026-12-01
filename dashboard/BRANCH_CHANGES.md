@@ -31,6 +31,15 @@ Open <http://localhost:3211/>. The built data are committed, so the Python setup
 - The yellow tile's percentage is explicitly `value agreed`: it counts only the value of subsystems whose entire curve or call set is agreed. The default hail × solar curve is in review, so PV modules contribute no agreed value even though their two alternative curves remain agreed. Regular cell pages now start with `Every subsystem, curve or gap` folded, matching the existing no-curve cell behavior.
 - Screenshots are in `dashboard/screenshots/team-view/`: `matrix.jpg`, `hail-solar-subsystems.jpg`, `pv-module-curves.jpg`, `real-estate-residential.jpg`, `wording-and-colors.jpg`, `compact-subsystems.jpg`, `real-estate-evidence-labels.jpg`, `solar-in-review.jpg`, `agreed-value-label.jpg`, and `cell-subsystems-folded.jpg`.
 
+## Review events and conditions (1 December 2026)
+
+- `team_review.json` holds 102 Damage events dated 30 November 2026 from JL's evidence review (input: `curve_reviews/TEAM_VIEW_UPDATE_2026-11-30.md`) and 98 Hazard `review_started` events dated 19 November. Damage counts: 28 `accepted`, 59 `accepted_with_condition`, 3 `problem` (hurricane × battery storage) and 12 `wrong`.
+- `accepted_with_condition` counts as agreement: once both teams accept, the curve is green with a ◆ marker. JL decided on 1 December that every such event must say what the condition is and why: each carries a `condition` and a `discussion`, the build stops if either is missing, and the review record shows them as "Condition" and "Why".
+- `wrong` marks basis errors only: the hurricane × wind farm tower curve's wind type, and every convective wind value share that does not match the shared value list. On 1 December four more parts moved from `accepted_with_condition` to `wrong` for this reason: convective wind × solar modules, tracker and racking, and convective wind × wind farm power electronics. The curve shapes are not what is flagged; each discussion says so.
+- `HAIL_SOLAR_HARDENED_THICKER`: Damage's latest event is `accepted_with_condition` (optional only, never the default; the hardened anchor is a pooled result that includes standard modules). With Hazard's 19 November acceptance it shows green with the ◆ marker.
+- Team view: red for hurricane × wind farm, convective wind × wind farm and convective wind × solar; every other reviewed cell yellow.
+- Library data were updated by re-running only the Team step (`team.build`) on the committed data, so nothing else in `dashboard/data/` changed.
+
 ## Open points
 
 - Hail × solar grounding is not mentioned in the cell's current dossier, workbook coverage sheet, or curve artifact. The Team panel says damage is unknown and no curve is present.

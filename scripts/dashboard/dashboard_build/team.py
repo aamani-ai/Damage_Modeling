@@ -138,6 +138,11 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
     for event in log["events"]:
         if event["team"] not in ("Damage", "Hazard") or event["kind"] not in ("curve", "call") or event["event"] not in EVENTS:
             raise BuildError("Invalid Team view event")
+        # every conditional acceptance says what the condition is and why (JL, 2026-12-01)
+        if event["event"] == "accepted_with_condition" and not all(
+                isinstance(event.get(k), str) and event[k].strip() for k in ("condition", "discussion")):
+            raise BuildError(f"Team view event accepted_with_condition needs a condition and a discussion (why): "
+                             f"{event['cell']} {event['id']}")
         events[(event["cell"], event["kind"], event["id"])].append(event)
     overrides = {}
     for item in log.get("status_overrides", []):
