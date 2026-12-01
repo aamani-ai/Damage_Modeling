@@ -55,3 +55,28 @@ def test_a_part_without_curve_or_entry_is_not_in_review():
     assert team._color([], False) == "white"
     summary = team._summary([{"key": "civil", "share": 0.1, "color": "white", "condition": False}])
     assert summary["color"] == "white"
+
+
+def test_a_no_curve_decision_needs_both_teams_on_the_same_call():
+    def call(team_name, event, value, date="2026-12-01"):
+        return {"team": team_name, "event": event, "date": date, "call": value}
+    damage = call("Damage", "accepted", "withheld", "2026-08-14")
+    assert team._color([damage], False) == "yellow"
+    assert team._waiting([damage], None) == "Damage: no curve, withheld · Hazard not yet"
+    assert team._waiting([call("Damage", "accepted", "no_direct_damage")], None) == "Damage: no direct damage · Hazard not yet"
+    assert team._color([damage, call("Hazard", "accepted", "withheld")], False) == "green"
+    assert team._color([damage, call("Hazard", "accepted", "no_direct_damage")], False) == "yellow"
+
+
+def test_the_team_table_gives_the_no_curve_reason_in_a_few_words():
+    from dashboard_build.plain_reasons import short
+    assert short(["NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT"]) == "No reason given."
+    assert short(["NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT", "GEOMETRY_SCREENED_NOT_UNIVERSAL_ZERO"]) == "Usually above the water, but not always."
+    assert short(["WIND_SPECIFIC_EQUIPMENT_DECOMPOSITION_REQUIRED", "ELECTRICAL_VALUE_SPLIT_REQUIRED"]) == "Parts not split out yet; electrical value not split by part."
+
+
+def test_a_part_explained_in_the_cells_own_words_gets_a_few_words_too():
+    from dashboard_build.plain_reasons import short_words
+    assert short_words("Inverters, substation, foundations, civil works and drainage (treated as no direct hail damage by coverage decision; no curve)") == "Hail does no direct damage."
+    assert short_words("Civil works: roads, access and fencing (reviewed in the write-up; no curve)") == "No reason given."
+    assert short_words("PV modules") is None

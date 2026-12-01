@@ -14,7 +14,7 @@ CODES = {
     "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT": "The cell has no curve for this part.",
     "CONTENTS_DEFERRED_SEPARATE_FAILURE_UNIT": "Contents are set aside to be modeled separately later.",
     "VALUE_ALLOCATION_OR_RESPONSE_UNQUALIFIED": "Neither its share of the asset's value nor how this hazard damages it has been worked out yet.",
-    "GEOMETRY_SCREENED_NOT_UNIVERSAL_ZERO": "The cell judged it unlikely to be reached in most layouts, which is not the same as no damage.",
+    "GEOMETRY_SCREENED_NOT_UNIVERSAL_ZERO": "It usually sits above the water, but not in every layout.",
     "FULL_TURBINE_ECONOMIC_RESPONSE_NOT_CALIBRATED": "What a whole turbine costs to repair after this hazard has not been worked out.",
     "MIXED_CIVIL_BUCKET_REQUIRES_SPLIT": "Its value mixes roads, pads, buildings and fences, which would need separating first.",
     "NO_QUALIFIED_WIND_RESPONSE_OR_ALLOCATION": "No checked damage response or value share exists for it yet.",
@@ -43,6 +43,66 @@ CODES = {
     "SWITCHGEAR_RECONDITION_OR_REPLACE_MODEL_REQUIRED": "Whether switchgear is reconditioned or replaced after this hazard would need modelling first.",
     "TRANSFORMER_THERMAL_STATE_AND_DISPOSITION_MODEL_REQUIRED": "How heat leaves a transformer, and whether it is repaired or replaced, would need modelling first.",
 }
+
+
+# the same reasons in a few words, for the Team table (its Curve column already says there is no curve); the full
+# sentence stays in CODES for the review record and the gap pages
+SHORT = {
+    "NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT": None,
+    "GEOMETRY_SCREENED_NOT_UNIVERSAL_ZERO": "Usually above the water, but not always",
+    "MIXED_CIVIL_BUCKET_REQUIRES_SPLIT": "Roads, pads, buildings and fences not split apart yet",
+    "SUPPORT_COST_ALLOCATE_ONCE_AFTER_DISPOSITION": "Cost is added once, after the other damage",
+    "NO_INDEPENDENT_FRAGILITY": "Does not break on its own",
+    "FULL_TURBINE_ECONOMIC_RESPONSE_NOT_CALIBRATED": "Whole-turbine repair cost not worked out",
+    "NO_QUALIFIED_WIND_RESPONSE_OR_ALLOCATION": "No checked damage or value share yet",
+    "VALUE_ALLOCATION_OR_RESPONSE_UNQUALIFIED": "Value share and damage not worked out",
+    "SOURCE_NATIVE_ATOM_NOT_HARMONIZED_TO_STANDARD_EQUIPMENT_ASSEMBLY": "Source treats the turbine as one block",
+    "OMITTED_NON_TOWER_FAILURE_MODES": "Source covers the tower only",
+    "SEPARATE_FLOOD_SCOUR_EROSION_PATHWAY_REQUIRED": "Scour needs its own model, not built yet",
+    "WIND_SPECIFIC_EQUIPMENT_DECOMPOSITION_REQUIRED": "Parts not split out yet",
+    "PAD_TRANSFORMER_CONSTRUCTION_AND_VALUE_REQUIRED": "Pad transformer build and value not defined",
+    "ELECTRICAL_VALUE_SPLIT_REQUIRED": "Electrical value not split by part",
+    "LINE_NETWORK_EXPOSURE_AND_VALUE_REQUIRED": "Cable route and value not defined",
+    "LINE_NETWORK_EXPOSURE_REQUIRED": "Cable route and exposure not defined",
+    "LINE_EXPOSURE_AND_CONSTRUCTION_STATE_REQUIRED": "Line build and exposure not defined",
+    "FACILITY_LEVEL_EXPOSURE_REQUIRED": "Facility exposure not defined",
+    "DIRECT_THERMAL_RESPONSE_NOT_CALIBRATED": "Heat damage not worked out",
+    "MIXED_BUILDING_AND_INSTRUMENT_INVENTORY_REQUIRES_SPLIT": "Buildings and instruments not split apart yet",
+}
+
+
+def short(codes: list[str]) -> str | None:
+    """A few words for the Team table; 'No reason given.' when the codes say nothing beyond 'no curve'."""
+    said = [SHORT.get(c, CODES.get(c) or _humanise_code(c)) for c in codes]
+    said = [x.rstrip(".") for x in dict.fromkeys(said) if x]
+    if not said:
+        return "No reason given." if codes else None
+    return "; ".join([said[0]] + [x[0].lower() + x[1:] for x in said[1:]]) + "."
+
+
+# a no-curve part the cell explains in its own words (not codes), in a few words for the Team table
+SHORT_WORDS = [
+    (r"treated as no direct hail damage", "Hail does no direct damage."),
+    (r"optional secondary", "Optional part; judged too small to matter."),
+    (r"\(secondary, open", "Judged too small to matter; no source yet."),
+    (r"reviewed secondary units", "Reviewed; judged too small to need a curve."),
+    (r"debris and velocity load is a candidate mechanism", "Debris and fast water not modeled yet."),
+    (r"treated as protection state", "Protects the site; not a damaged part."),
+    (r"takes another part's damage ratio", "Takes another part's damage."),
+    (r"allocated once at the aggregate", "Cost is added once, after the other damage."),
+    (r"workbook has no support or fieldwork row", "No support row in the cell's workbook."),
+    (r"declares contents as their own failure unit", "Contents to be modeled separately."),
+    (r"reviewed in the write-up", "No reason given."),
+    (r"\(withheld, not zero\)$", "No reason given."),
+]
+
+
+def short_words(text: str | None) -> str | None:
+    """A few words for a part explained in the cell's own words; None when the words are already short or unknown."""
+    for pattern, phrase in SHORT_WORDS:
+        if re.search(pattern, text or ""):
+            return phrase
+    return None
 
 # a bracketed qualifier in a catalogue part list, and what it means
 QUALIFIERS = [

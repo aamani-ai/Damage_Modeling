@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import re
-
 from collections import defaultdict
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
 from .common import OUT, ROOT, BuildError, load_json
+from .plain_reasons import short as plain_short
+from .plain_reasons import short_words as plain_words_short
 
 REVIEW = OUT / "team_review.json"
 HAIL_BOOK = "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx"
@@ -134,10 +135,27 @@ def _catalogue_source(cell: str, wording: str) -> str | None:
 
 
 def _latest(events: list[dict]) -> dict[str, str]:
+    return {team_name: event["event"] for team_name, event in _latest_events(events).items()}
+
+
+def _latest_events(events: list[dict]) -> dict[str, dict]:
     latest = {}
     for event in sorted(events, key=lambda x: x["date"]):
-        latest[event["team"]] = event["event"]
+        latest[event["team"]] = event
     return latest
+
+
+# What a team can decide about a part with no curve (JL, 1 Dec): it takes no direct damage from this hazard, or the
+# cell leaves it without a curve for a stated reason ("withheld", which is not zero).
+CALLS = ("no_direct_damage", "withheld")
+CALL_WORDS = {"no_direct_damage": "no direct damage", "withheld": "no curve, withheld"}
+
+
+def _agreed_call(events: list[dict]) -> bool:
+    """Both teams' latest entries accept the same no-curve call."""
+    latest = _latest_events(events)
+    return len(latest) == 2 and len({e.get("call") for e in latest.values()}) == 1 and \
+        next(iter(latest.values())).get("call") in CALLS
 
 
 def _color(events: list[dict], has_curve: bool) -> str:
@@ -151,7 +169,7 @@ def _color(events: list[dict], has_curve: bool) -> str:
     if states & {"wrong", "problem"}:
         return "red"
     if len(latest) == 2 and states <= {"accepted", "accepted_with_condition"}:
-        return "green" if has_curve or all(e.get("call") == "no_direct_damage" for e in events) else "yellow"
+        return "green" if has_curve or _agreed_call(events) else "yellow"
     return "yellow"
 
 
@@ -171,10 +189,13 @@ def _waiting(events: list[dict], held: dict | bool | None) -> str:
         return "reopened · new curve version" if version else "reopened for review"
     latest = _latest(events)
     accepted = {team_name for team_name, state in latest.items() if state in ACCEPTS}
-    if accepted == {"Damage"}:
-        return "Damage accepted · Hazard review open"
-    if accepted == {"Hazard"}:
-        return "Hazard accepted · Damage review open"
+    if len(accepted) == 1:
+        side = next(iter(accepted))
+        other = "Hazard" if side == "Damage" else "Damage"
+        call = _latest_events(events)[side].get("call")
+        if call in CALL_WORDS:
+            return f"{side}: {CALL_WORDS[call]} · {other} not yet"
+        return f"{side} accepted · {other} review open"
     if not latest:
         return "Damage cell review only"
     return "one team entered" if len(latest) == 1 else "both teams reviewing"
@@ -201,6 +222,7 @@ def _summary(rows: list[dict], cell_review: dict | None = None) -> dict:
     return {"color": color, "rows": rows, "cell_review": cell_review,
             "agreed": sum(r["color"] == "green" for r in counted), "total": len(counted),
             "conditional": sum(r["color"] == "green" and r["condition"] for r in counted),
+            "decided": sum(bool(r.get("decided")) for r in counted),
             "agreed_value": green / denominator if denominator else None,
             "problem": next((r["label"] for r in counted if r["color"] == "red"), None)}
 
@@ -220,7 +242,10 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 isinstance(event.get(k), str) and event[k].strip() for k in ("condition", "discussion")):
             raise BuildError(f"Team view event accepted_with_condition needs a condition and a discussion (why): "
                              f"{event['cell']} {event['id']}")
+        if event["kind"] == "call" and event.get("call") not in CALLS:
+            raise BuildError(f"Team view call entry needs call: one of {CALLS}: {event['cell']} {event['id']}")
         events[(event["cell"], event["kind"], event["id"])].append(event)
+    used_calls = set()
     overrides = {}
     override_items = {}
     for item in log.get("status_overrides", []):
@@ -281,9 +306,11 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                 wording = gap.get("own_words") or "unknown"
                 source = _catalogue_source(sub["entry_id"], wording) or (gap.get("source") or {}).get("path")
             reason_codes = list(dict.fromkeys(REASON_CODE.findall(wording))) if not curves else []
+            # the table shows a few words; the full reason (or the cell's own words) stays in the hover
+            short = None if curves else plain_short(reason_codes) if reason_codes else plain_words_short(wording)
             if reason_codes:
                 # the cell's own codes, said in plain words (plain_reasons), linked to the line that records them
-                wording = gap.get("reason") or wording
+                wording = (gap.get("reason") or wording).replace("The cell has no curve for this part. ", "")
                 artifacts = list(dict.fromkeys(c.get("artifact") for s2 in by_cell[tile["entry_id"]]
                                                for c in s2.get("construction", []) if c.get("artifact")))
                 source = _code_source(sub["entry_id"], reason_codes[0], artifacts) or source
@@ -319,13 +346,16 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
             else:
                 # A part with no curve takes its colour from its own call entries only, never from the cell review.
                 call_events = events[(tile["entry_id"], "call", sub["key"])]
+                used_calls.add((tile["entry_id"], "call", sub["key"]))
                 color = _color(call_events, False)
                 review_basis = None
                 condition = _conditional(call_events, color)
                 waiting = _waiting(call_events, False) if color == "yellow" else None
-            rows.append({"key": sub["key"], "label": sub["label"], "share": sub["share"], "wording": wording,
+            rows.append({"key": sub["key"], "label": sub["label"], "share": sub["share"], "wording": wording, "short": short,
                          "source": source, "damage_call": damage_call, "color": color, "condition": condition,
-                         "waiting": waiting, "reason_codes": reason_codes, "review_basis": review_basis, "curves": curves})
+                         "waiting": waiting, "reason_codes": reason_codes, "review_basis": review_basis, "curves": curves,
+                         # a no-curve decision one team has entered and the other has not (counted apart from curves in review)
+                         "decided": bool(not curves and color == "yellow" and waiting and ": " in waiting)})
         tile["team"] = _summary(rows, cell_review)
     by_id = {t["entry_id"]: t.get("team") for t in tiles}
     for cat in library:
@@ -342,5 +372,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                     t["team"] = team
     for tile in tiles:
         tile.pop("team", None)
+    if stray := {k for k in events if k[1] == "call"} - used_calls:
+        raise BuildError(f"Team view call entries name no counted part without a curve: {sorted(stray)[:5]}")
     if unknown := overrides.keys() - used_overrides:
         raise BuildError(f"Team view status override names no curve: {sorted(unknown)}")

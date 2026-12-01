@@ -51,10 +51,11 @@ const CURVE_STATUS: Record<TeamCell["rows"][number]["damage_call"], string> = {
 };
 type TeamRow = TeamCell["rows"][number];
 type ReviewDetails = { reviewer?: string; review_type?: string; condition?: string; discussion?: string; note?: string; next_action?: string; source?: string; model_pin?: string };
-type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string };
+type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string; call?: string };
+const CALL_WORD: Record<string, string> = { no_direct_damage: "no direct damage", withheld: "no curve, withheld" };
 type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string; status: "in_review"; date: string };
 type LogEntry = { id: string; date: string; actor: string; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
-type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
+type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; waiting?: string | null; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
 const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix" };
 function reviewEntries(cell: string, row: TeamRow, curveId?: string): LogEntry[] {
@@ -62,7 +63,7 @@ function reviewEntries(cell: string, row: TeamRow, curveId?: string): LogEntry[]
   const kind = row.curves.length ? "curve" : "call";
   const events = REVIEW_LOG.events.filter((event) => event.cell === cell && event.kind === kind && ids.includes(event.id))
     .map((event) => ({ id: event.id, date: event.date, actor: event.reviewer ? `${event.reviewer} · ${event.team}` : event.team,
-      action: REVIEW_ACTION[event.event] ?? event.event, reviewType: event.review_type, condition: event.condition, discussion: event.discussion ?? event.note, modelPin: event.model_pin,
+      action: (REVIEW_ACTION[event.event] ?? event.event) + (event.call && CALL_WORD[event.call] ? ` · ${CALL_WORD[event.call]}` : ""), reviewType: event.review_type, condition: event.condition, discussion: event.discussion ?? event.note, modelPin: event.model_pin,
       nextAction: event.next_action, source: event.source, sourceUrl: event.source?.startsWith("https://") ? event.source : undefined }));
   const overrides = REVIEW_LOG.status_overrides.filter((item) => item.cell === cell && item.kind === kind && ids.includes(item.id))
     .map((item) => ({ id: item.id, date: item.date, actor: item.reviewer ?? "Owner", action: "reopened for review",
@@ -93,7 +94,7 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount }: { id: string
     <div className="font-medium break-words">{label}</div>
     {grouped.length ? <ol reversed className="ml-4 border-l border-border">
       {grouped.map((entry, index) => {
-        const tone = entry.action === "accepted" || entry.action === "accepted with condition" ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
+        const tone = entry.action.startsWith("accepted") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
           : entry.action === "marked wrong" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
           : "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
         return <li key={`${entry.id}-${entry.date}-${entry.actor}-${index}`} className="relative pb-3 pl-6 last:pb-0">
@@ -140,6 +141,7 @@ function teamCurveStatus(row: TeamRow): string {
   return CURVE_STATUS[row.damage_call];
 }
 function teamEvidenceLabel(row: TeamRow): string {
+  if (row.short) return row.short;
   if (row.damage_call === "cost_unallocated" && row.wording.startsWith("Replacement fieldwork")) return "Workbook does not allocate fieldwork";
   if (row.wording.startsWith("Earlier r1 workbook")) return "Earlier workbook; current mapping unverified";
   if (row.wording.startsWith("Value crosswalk names grounding")) return "Grounding crosswalk note";
@@ -164,7 +166,8 @@ function teamCounts(team: TeamCell) {
     total: counted.length,
     agreed: counted.filter((row) => row.color === "green").length,
     conditional: counted.filter((row) => row.color === "green" && row.condition).length,
-    inReview: counted.filter((row) => row.color === "yellow").length,
+    inReview: counted.filter((row) => row.color === "yellow" && !row.decided).length,
+    decided: counted.filter((row) => row.color === "yellow" && row.decided).length,
     notStarted: counted.filter((row) => row.color === "white").length,
     wrong: counted.filter((row) => row.color === "red").length,
     notCounted: team.rows.length - counted.length,
@@ -316,7 +319,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
   const counts = teamCounts(team);
   const assessment = team.cell_review?.assessment;
   const reviewSummary = [
-    [counts.agreed, counts.conditional ? `agreed (${counts.conditional} with condition)` : "agreed"], [counts.inReview, "in review"],
+    [counts.agreed, counts.conditional ? `agreed (${counts.conditional} with condition)` : "agreed"], [counts.inReview, "in review"], [counts.decided, "Damage decided"],
     [counts.notStarted, "not in review"], [counts.wrong, "flagged"], [counts.notCounted, "not counted"],
   ].filter(([count]) => Number(count) > 0).map(([count, label]) => `${count} ${label}`).join(" · ");
   const valueSummary = valueSplit && "priced" in valueSplit
@@ -329,11 +332,12 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
     <Drawer open={openLog !== null} title="Review record" onClose={closeLog} width={560}>
       {openLog ? <div className="space-y-3">
         <div className="flex flex-wrap gap-x-5 gap-y-2">
-          <div><span className="text-[11px] text-muted-foreground">Team decision for this {openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "cell"}</span><div className="mt-1"><span className={`inline-block rounded border px-1.5 py-0.5 text-[12px] ${openLog.color === "not_counted" ? "bg-muted" : TEAM_TILE[openLog.color]}`}>{openLog.color === "green" && openLog.condition ? `${CONDITION_MARK} ` : ""}{reviewStatusWord(openLog.color, !!openLog.condition)}</span></div></div>
+          <div><span className="text-[11px] text-muted-foreground">Team decision for this {openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "cell"}</span><div className="mt-1"><span className={`inline-block rounded border px-1.5 py-0.5 text-[12px] ${openLog.color === "not_counted" ? "bg-muted" : TEAM_TILE[openLog.color]}`}>{openLog.color === "green" && openLog.condition ? `${CONDITION_MARK} ` : ""}{openLog.color === "yellow" && openLog.waiting ? openLog.waiting : reviewStatusWord(openLog.color, !!openLog.condition)}</span></div></div>
         </div>
         <ReviewLog id={`review-log-${entryId}`} label={openLog.label} entries={openLog.entries} showCurveId={openLog.showCurveId} curveCount={openLog.curveCount} />
         {assessment && openLog.key.startsWith("row:") && !openLog.curveCount
-          ? <p className="border-t border-border pt-2 text-[12px] text-muted-foreground">This part has no curve; the cell&apos;s Damage reviews did not grade it.</p>
+          // a decided part's own entry already says the cell's reviews did not grade it; say it only when there is none
+          ? (openLog.entries.length ? null : <p className="border-t border-border pt-2 text-[12px] text-muted-foreground">This part has no curve; the cell&apos;s Damage reviews did not grade it.</p>)
           : assessment ? <CellAssessmentTimeline assessment={assessment} entries={openLog.entries} scopeLabel={scopeLabel} target={openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "target"} currentPin={currentPin} reviewer={team.cell_review?.reviewer} /> : null}
       </div> : null}
     </Drawer>
@@ -365,7 +369,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
             ? <a href={teamSourceUrl(repo, commit, row.source)!} target="_blank" rel="noopener noreferrer" aria-label={row.wording} className="text-accent underline hover:text-accent/80">{teamEvidenceLabel(row)}</a>
             : <span className="text-muted-foreground">{teamEvidenceLabel(row)}</span>}
         </span>
-        <span className="whitespace-nowrap"><ReviewBadge color={row.color} condition={row.condition} waiting={row.waiting} unallocated={row.damage_call === "cost_unallocated"} label={row.label} expanded={openLog?.key === `row:${row.key}`} onClick={(button) => showLog(button, { key: `row:${row.key}`, label: row.label, color: row.color, condition: row.condition, entries: reviewEntries(entryId, row), showCurveId: row.curves.length > 1, curveCount: row.curves.length })} controls={`review-log-${entryId}`} /></span>
+        <span className="whitespace-nowrap"><ReviewBadge color={row.color} condition={row.condition} waiting={row.waiting} unallocated={row.damage_call === "cost_unallocated"} label={row.label} expanded={openLog?.key === `row:${row.key}`} onClick={(button) => showLog(button, { key: `row:${row.key}`, label: row.label, color: row.color, condition: row.condition, waiting: row.waiting, entries: reviewEntries(entryId, row), showCurveId: row.curves.length > 1, curveCount: row.curves.length })} controls={`review-log-${entryId}`} /></span>
       </div>
       {open === row.key && row.curves.map((curve) => <Fragment key={curve.id}><div className="grid min-w-[1000px] items-center gap-x-3 border-b border-border/40 bg-muted/30 py-1" style={{ gridTemplateColumns: TEAM_PANEL_COLUMNS }}>
         <Link href={`${href}/curves/${curve.id}`} title={curve.id} className="min-w-0 truncate pl-4 text-accent hover:underline">{curve.id}</Link>
@@ -375,7 +379,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
         <span className="min-w-0 truncate">{teamSourceUrl(repo, commit, curve.source)
           ? <a href={teamSourceUrl(repo, commit, curve.source)!} target="_blank" rel="noopener noreferrer" title={curve.source ?? undefined} className="text-accent underline hover:text-accent/80">Curve record</a>
           : "Curve record"}</span>
-        <span className="whitespace-nowrap"><ReviewBadge color={curve.color} condition={curve.condition} waiting={curve.waiting} label={curve.id} expanded={openLog?.key === `curve:${curve.id}`} onClick={(button) => showLog(button, { key: `curve:${curve.id}`, label: curve.id, color: curve.color, condition: curve.condition, entries: reviewEntries(entryId, row, curve.id), showCurveId: false })} controls={`review-log-${entryId}`} /></span>
+        <span className="whitespace-nowrap"><ReviewBadge color={curve.color} condition={curve.condition} waiting={curve.waiting} label={curve.id} expanded={openLog?.key === `curve:${curve.id}`} onClick={(button) => showLog(button, { key: `curve:${curve.id}`, label: curve.id, color: curve.color, condition: curve.condition, waiting: curve.waiting, entries: reviewEntries(entryId, row, curve.id), showCurveId: false })} controls={`review-log-${entryId}`} /></span>
       </div></Fragment>)}
     </Fragment>)}
     </div>
