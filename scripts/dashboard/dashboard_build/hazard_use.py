@@ -345,6 +345,50 @@ def _plain_pin_reason(reason: str) -> str:
     return f"{plain} (Hazard's pin says: {reason})" if plain else f"Hazard's pin leaves it out: {reason}"
 
 
+# Wildfire × battery: the Hazard file that lists which response scenarios its battery runs compute
+BESS_WILDFIRE_RUNS = "drivers/conus_grid/src/conus_grid/wildfire/bess_placement.py"
+
+
+def _scenarios_on_refs(path: str) -> tuple[set[tuple[str, str]], list[str]]:
+    """The (policy, shape) pairs a Hazard file's SCENARIOS lists: from main when the file is there, else from every
+    branch that holds it, when they all list the same pairs; with the refs read. (set(), []) otherwise."""
+    def pairs(text: str) -> frozenset[tuple[str, str]]:
+        block = re.search(r"SCENARIOS\s*=\s*\((.*?)\)\s*\n", text, re.S)
+        return frozenset(re.findall(r'\(\s*"(\w+)"\s*,\s*"(\w+)"\s*\)', block.group(1))) if block else frozenset()
+    if text := _main_source(path):
+        return set(pairs(text)), ["main"]
+    found: dict[frozenset[tuple[str, str]], list[str]] = {}
+    for ref, rows in _trees().items():
+        oid = next((o for o, p in rows if p == path), None)
+        if oid:
+            found.setdefault(pairs(_blob(oid).decode("utf-8", "replace")), []).append(ref)
+    if len(found) != 1:
+        return set(), []
+    got, refs = next(iter(found.items()))
+    return set(got), sorted(refs)
+
+
+@functools.lru_cache(maxsize=None)
+def curve_stand_ins(cell_id: str, curve_ids: tuple[str, ...]) -> dict[str, str]:
+    """Curves of a unit Hazard runs, which Hazard's code never runs because it computes only some of the unit's
+    alternative curves: for wildfire × battery, the enclosure curves outside the (policy, shape) scenarios its
+    battery runs list. {curve_id: reason}; empty when Hazard's code does not say so."""
+    if cell_id != "wildfire_bess":
+        return {}
+    runs, refs = _scenarios_on_refs(BESS_WILDFIRE_RUNS)
+    if not runs:
+        return {}
+    where = "main" if refs == ["main"] else ("branch " + refs[0] if len(refs) == 1 else f"branches {refs[0]} and {len(refs) - 1} others")
+    policies = sorted({p for p, _ in runs})
+    out = {}
+    for cid in curve_ids:
+        m = re.fullmatch(r"BWF01_ENC_(\w+?)_(electronics_ordinal|heavy_electrical_ordinal)", cid)
+        if m and (m.group(1), m.group(2)) not in runs:
+            out[cid] = (f"Hazard's battery runs compute only the {' and '.join(p.replace('_', ' ') for p in policies)} versions of this "
+                        f"enclosure curve; this {m.group(1).replace('_', ' ')} version is in no Hazard run (Hazard {where}: {BESS_WILDFIRE_RUNS})")
+    return out
+
+
 def _curve_units(d: dict[str, Any]) -> dict[str, str]:
     """Each curve's failure unit, from the artifact's curve records."""
     rows = list(d.get("curve_records") or []) + [r for p in d.get("pathways") or [] for r in p.get("curve_records") or []]
@@ -442,6 +486,9 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
     plain = {u: (_plain_pin_reason(r) if u in pinned_out else r) for u, r in excluded.items()}
     excluded_curves = {cid: plain[u] for cid, u in curve_units.items() if u in plain}
     excluded_curves.update({u: r for u, r in plain.items() if u in (shown.get("records") or {}) and u not in excluded_curves})
+    # alternative curves of a unit Hazard runs, which its code never computes (wildfire × battery repair sensitivities)
+    for cid, reason in curve_stand_ins(cell_id, tuple(sorted(shown.get("records") or {}))).items():
+        excluded_curves.setdefault(cid, reason)
     # a curve shown here that no artifact Hazard's layers used has: Hazard runs another release without it
     if used_records is not None:
         for cid in shown.get("records") or {}:
