@@ -54,6 +54,9 @@ export type TeamColor = "white" | "yellow" | "green" | "red" | "not_counted";
 export interface TeamCell {
   color: Exclude<TeamColor, "not_counted">;
   agreed: number; total: number; conditional?: number; decided?: number; to_do?: number; agreed_value: number | null; problem: string | null;
+  value_basis?: { asset: string | null; label: string | null; total_usd: number | null; source: string | null; installed_usd: number | null;
+    physical_usd_per_kw: number | null; installed_usd_per_kw: number | null; note: string | null;
+    cell_lines: { label: string; share: number; basis: string; lines: string }[] } | null;
   cell_review?: { cell: string; team: "Damage"; reviewer: string; date: string; source: string; section: string; note?: string;
     assessment?: { date: string; source: string; model_pin?: string; grade: string; verdict: string; finding: string; damage_side: string; hazard_side: string; scope?: string; previous?: Record<string, unknown> } } | null;
   rows: { key: string; label: string; share: number | null; wording: string; short?: string | null; done?: NoCurveNoteData | null; source: string | null;

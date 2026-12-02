@@ -44,6 +44,25 @@ def _not_used(construction: dict, curve_id: str) -> str | None:
     return (hazard.get("excluded_curves") or {}).get(curve_id) or hazard.get("unused")
 
 
+CELL_LINES = re.compile(r"This cell's own value lines here \((?P<basis>[^)]*(?:\([^)]*\)[^)]*)*)\): (?P<lines>.+)$")
+
+
+def _value_basis(aslug: str | None, reference: dict | None, subs: list[dict]) -> dict | None:
+    """What a tile's "Asset value" percentages are shares of, for the button beside it: the reference value and, for
+    solar and wind, that physical value as a share of the whole installed cost; and the parts where the cell's own value
+    lines (the shares Hazard multiplies, where it uses the cell's) differ from the shared list the dashboard uses."""
+    if not reference:
+        return None
+    out = {"asset": aslug, "label": reference.get("label"), "total_usd": reference.get("total_usd"), "source": reference.get("source"),
+           "installed_usd": reference.get("installed_usd"), "physical_usd_per_kw": reference.get("physical_usd_per_kw"),
+           "installed_usd_per_kw": reference.get("installed_usd_per_kw"), "note": reference.get("note"), "cell_lines": []}
+    for sub in subs:
+        m = CELL_LINES.search(sub.get("share_basis") or "")
+        if m and sub.get("share") is not None:
+            out["cell_lines"].append({"label": sub["label"], "share": sub["share"], "basis": m["basis"], "lines": m["lines"]})
+    return out
+
+
 def rollup(colors: list[str]) -> str:
     if "red" in colors:
         return "red"
@@ -279,9 +298,11 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
     used_notes = set()
     hail = _hail_calls()
     by_cell = defaultdict(list)
-    for asset in assets.values():
+    reference_of = {}
+    for aslug, asset in assets.items():
         for sub in asset["subcomponents"]:
             by_cell[sub["entry_id"]].append(sub)
+            reference_of[sub["entry_id"]] = (aslug, asset.get("reference"))
     for tile in tiles:
         if tile["status"] == "gap":
             continue
@@ -384,6 +405,7 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
             if not curves and (tile["entry_id"], sub["key"]) in notes:
                 used_notes.add((tile["entry_id"], sub["key"]))
         tile["team"] = _summary(rows, cell_review)
+        tile["team"]["value_basis"] = _value_basis(*reference_of.get(tile["entry_id"], (None, None)), by_cell[tile["entry_id"]])
     by_id = {t["entry_id"]: t.get("team") for t in tiles}
     for cat in library:
         for row in cat["types"]:
@@ -395,7 +417,8 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                         scoped = [r for r in team["rows"] if r["key"].split(":", 1)[0] == building]
                         if not scoped:
                             raise BuildError(f"No Team rows for {t['entry_id']} building {building}")
-                        team = _summary(scoped, _building_review(team.get("cell_review"), building, t["entry_id"]))
+                        team = {**_summary(scoped, _building_review(team.get("cell_review"), building, t["entry_id"])),
+                                "value_basis": team.get("value_basis")}
                     t["team"] = team
     for tile in tiles:
         tile.pop("team", None)

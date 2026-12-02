@@ -95,10 +95,12 @@ def ledger_budget(aslug: str) -> dict[str, Any] | None:
     rows_ = list(wb[sheet].iter_rows(values_only=True))
     hdr = list(rows_[0])
     by_group: dict[tuple[str, ...], float] = {}
+    installed = 0.0
     for r in rows_[1:]:
         d = dict(zip(hdr, r))
         if not d.get("subsystem"):
             continue
+        installed += float(d.get("installed_usd_per_kw") or 0)
         if d["subsystem"] not in LEDGER_ROWS[aslug]:
             raise ValueError(f"{LEDGER_REL} {sheet}: subsystem {d['subsystem']!r} has no dashboard row; add it to LEDGER_ROWS")
         keys = tuple(LEDGER_ROWS[aslug][d["subsystem"]])
@@ -108,6 +110,8 @@ def ledger_budget(aslug: str) -> dict[str, Any] | None:
     plant_mw, plant_unit, plant_words = SETTLED_PLANT[aslug]
     return {"groups": [{"rows": list(k), "usd_per_kw": v, "share": v / total} for k, v in by_group.items()], "total_usd_per_kw": total,
             "capacity": plant_mw, "capacity_unit": plant_unit, "total_usd": total * plant_mw * 1000, "path": LEDGER_REL, "sha256": sha256(path),
+            # the whole installed cost the physical value is part of (fees, design, permits, grid upgrade are never lost)
+            "installed_usd_per_kw": installed, "installed_total_usd": installed * plant_mw * 1000,
             "ledger_default": f"{capacity:g} {cap_unit}",
             "label": f"{plant_words} (Hazard's settled reference) · {fmt_usd_compact(total * plant_mw * 1000)} physical replacement value",
             "note": f"the value ledger's ${total:,.0f}/kW × Hazard's settled plant of {plant_mw:g} {plant_unit}, not the ledger's own default size ({capacity:g} {cap_unit})"}
@@ -751,7 +755,8 @@ def asset_view(aslug: str, a_def: dict[str, Any], entries: list[Any], cells: dic
                 rec["gap"]["basis"] = [b for b in rec["gap"].get("basis") or [] if "docs/evidence/occurrence/" not in b["path"]]
     return {"rows": rows, "parts_by_cell": parts_by_cell, "subcomponents": subcomponents, "subcomponent_rollup": _rollup(subcomponents),
             **re_extra, "split": split, "twin": twin_block,
-            "budget": {k: budget[k] for k in ("groups", "label", "path", "sha256", "total_usd", "note")} if budget else None,
+            "budget": {k: budget[k] for k in ("groups", "label", "path", "sha256", "total_usd", "note", "total_usd_per_kw", "installed_usd_per_kw",
+                                              "installed_total_usd")} if budget else None,
             "labour_note": labour_note(aslug, subcomponents, hz, cells, budget),
             "value_source": ({"label": "reference budget r1 (battery value binding)", "path": "docs/cells/flood_bess/current/value_binding.json"} if aslug == "bess"
                              else {"label": "the solar and wind value ledger (NREL benchmarks)", "path": LEDGER_REL, "sha256": ledger_budget(aslug)["sha256"]} if aslug in LEDGER_ROWS
