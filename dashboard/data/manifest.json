@@ -1,16 +1,16 @@
 {
  "schema": "damage_dashboard_manifest.v1",
- "commit": "bfa7d94",
- "commit_full": "bfa7d94475ce391ea52b5c28674a74cec0055cba",
- "link_commit": "bfa7d94475ce391ea52b5c28674a74cec0055cba",
+ "commit": "4bb0b46",
+ "commit_full": "4bb0b46bcc16bbf90db4276f038e03da84e25e08",
+ "link_commit": "4bb0b46bcc16bbf90db4276f038e03da84e25e08",
  "link_note": null,
  "source": {
   "mode": "main",
   "ref": "origin/main",
-  "commit": "bfa7d94",
-  "commit_full": "bfa7d94475ce391ea52b5c28674a74cec0055cba",
+  "commit": "4bb0b46",
+  "commit_full": "4bb0b46bcc16bbf90db4276f038e03da84e25e08",
   "dirty": false,
-  "label": "main at bfa7d94"
+  "label": "main at 4bb0b46"
  },
  "hazard_main": {
   "available": true,
@@ -586,7 +586,7 @@
     "sha256": "f001eb0191439a1345a7a794995c684ef731f777c4b3e1eff0298de592999f30",
     "consumer_pin": "flood_substation@model_v1_0__docs_r1"
    },
-   "summary": "Flood on substations: 1 curve for 1 part (whole station (fenced assembly)). Each curve reads water depth above station grade (ft) at the facility point. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 100 % of the station's value is priced.",
+   "summary": "Flood on substations: 1 curve for 1 part (whole station (fenced assembly)). Each curve reads water depth above station grade (ft) at the facility point. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the station's value is priced; 100 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss.",
    "no_evaluator": false,
    "share_covered": null,
    "n_curves": 1,
@@ -599,11 +599,11 @@
    "word": "our judgment",
    "halves": "Damage at each hazard level: borrowed · the dollar value it is applied to: our judgment",
    "value_split": {
-    "priced": 0.9999999999999999,
+    "priced": 0.0,
     "partly": 0.0,
     "no_damage": 0.0,
     "not_priced": 0.0,
-    "not_run": 0.0,
+    "not_run": 0.9999999999999999,
     "basis": "of the reference station's budget"
    }
   },
@@ -1858,7 +1858,7 @@
     "sha256": "3f923f506a2082dd2f074c8b3cc3d696288097072eb8b6f803f3eb7d3f2b4e0d",
     "consumer_pin": "wildfire_wind@model_v1_0__docs_r1"
    },
-   "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 8 % of the plant's value is priced, 4 % partly; 87 % could be damaged but has no curve, so it is left out of the loss.",
+   "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the plant's value is priced, 4 % partly; 8 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 87 % could be damaged but has no curve, so it is left out of the loss.",
    "no_evaluator": false,
    "share_covered": null,
    "n_curves": 2,
@@ -1871,11 +1871,11 @@
    "word": "our judgment",
    "halves": "Damage at each hazard level: our judgment · the dollar value it is applied to: our judgment",
    "value_split": {
-    "priced": 0.08441158348736907,
+    "priced": 0.0,
     "partly": 0.04436229205175601,
     "no_damage": 0.0,
     "not_priced": 0.8712261244608749,
-    "not_run": 0.0,
+    "not_run": 0.08441158348736907,
     "basis": "of the reference plant's physical value"
    }
   },
@@ -5806,7 +5806,7 @@
         "sha256": "3f923f506a2082dd2f074c8b3cc3d696288097072eb8b6f803f3eb7d3f2b4e0d",
         "consumer_pin": "wildfire_wind@model_v1_0__docs_r1"
        },
-       "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 8 % of the plant's value is priced, 4 % partly; 87 % could be damaged but has no curve, so it is left out of the loss.",
+       "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the plant's value is priced, 4 % partly; 8 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 87 % could be damaged but has no curve, so it is left out of the loss.",
        "no_evaluator": false,
        "share_covered": null,
        "n_curves": 2,
@@ -5819,11 +5819,11 @@
        "word": "our judgment",
        "halves": "Damage at each hazard level: our judgment · the dollar value it is applied to: our judgment",
        "value_split": {
-        "priced": 0.08441158348736907,
+        "priced": 0.0,
         "partly": 0.04436229205175601,
         "no_damage": 0.0,
         "not_priced": 0.8712261244608749,
-        "not_run": 0.0,
+        "not_run": 0.08441158348736907,
         "basis": "of the reference plant's physical value"
        },
        "team": {
@@ -11076,7 +11076,7 @@
         "sha256": "f001eb0191439a1345a7a794995c684ef731f777c4b3e1eff0298de592999f30",
         "consumer_pin": "flood_substation@model_v1_0__docs_r1"
        },
-       "summary": "Flood on substations: 1 curve for 1 part (whole station (fenced assembly)). Each curve reads water depth above station grade (ft) at the facility point. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 100 % of the station's value is priced.",
+       "summary": "Flood on substations: 1 curve for 1 part (whole station (fenced assembly)). Each curve reads water depth above station grade (ft) at the facility point. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the station's value is priced; 100 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss.",
        "no_evaluator": false,
        "share_covered": null,
        "n_curves": 1,
@@ -11089,11 +11089,11 @@
        "word": "our judgment",
        "halves": "Damage at each hazard level: borrowed · the dollar value it is applied to: our judgment",
        "value_split": {
-        "priced": 0.9999999999999999,
+        "priced": 0.0,
         "partly": 0.0,
         "no_damage": 0.0,
         "not_priced": 0.0,
-        "not_run": 0.0,
+        "not_run": 0.9999999999999999,
         "basis": "of the reference station's budget"
        },
        "team": {
@@ -12959,7 +12959,7 @@
    },
    {
     "key": "not_run",
-    "word": "curve not run by Hazard",
+    "word": "curve not used by Hazard",
     "meaning": "Damage has a curve for these parts, but Hazard's model leaves it out (for example, the curve needs an input Hazard does not produce), so they are not in Hazard's loss."
    },
    {

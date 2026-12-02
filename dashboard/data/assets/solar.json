@@ -2576,7 +2576,8 @@
         }
        ],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -2770,7 +2771,8 @@
         }
        ],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -2964,7 +2966,8 @@
         }
        ],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -3751,6 +3754,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -3830,6 +3836,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -3837,7 +3846,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -3867,6 +3885,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -3874,7 +3895,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -3904,6 +3934,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -3911,7 +3944,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -3991,7 +4033,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -4072,7 +4115,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -4144,7 +4188,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -4153,7 +4197,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -4316,6 +4360,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -4323,7 +4370,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -4353,6 +4409,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -4360,7 +4419,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -4442,7 +4510,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -4478,7 +4547,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -4560,7 +4630,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -4632,7 +4703,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -4641,7 +4712,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -5463,6 +5534,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -5538,6 +5612,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -5545,7 +5622,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -5625,7 +5711,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -5707,7 +5794,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -5779,7 +5867,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -5788,7 +5876,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -6614,6 +6702,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -7357,6 +7448,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -7431,6 +7525,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -7438,7 +7535,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -7572,7 +7678,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -7609,7 +7716,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -7681,7 +7789,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -7690,7 +7798,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -8514,6 +8622,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -8588,6 +8699,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -8595,7 +8709,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -8725,7 +8848,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -8797,7 +8921,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -8806,7 +8930,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -9632,6 +9756,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -10375,6 +10502,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -10449,6 +10579,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -10456,7 +10589,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -10588,7 +10730,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -10660,7 +10803,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -10669,7 +10812,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -11493,6 +11636,9 @@
        "newer": null,
        "excluded": {
         "FS_FOUND": "velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it)"
+       },
+       "excluded_curves": {
+        "FS_FOUND": "This curve needs water speed, which Hazard's flood model does not produce (Hazard's pin says: velocity/scour axis — input not carried at grid support; open-seam flagged (matches the owner's own depth dashboard, which omits it))"
        }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
@@ -11567,6 +11713,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -11574,7 +11723,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -11654,7 +11812,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -11736,7 +11895,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -11808,7 +11968,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -11817,7 +11977,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -11978,6 +12138,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -11985,7 +12148,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -12117,7 +12289,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -12189,7 +12362,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -12198,7 +12371,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -12359,6 +12532,9 @@
        "state": "used",
        "sentences": [
         "Hazard's dashboard layer Hurricane × Solar Scientific Version 2 (STORM RP · real placements) uses model v2.1, docs r1; this page shows model v2.1, docs r2. Its 10 curves are identical to the ones shown here, and nothing else that can change a loss differs (the rest is wording).",
+        "Hazard's code does not run PV_TRACKER_MODULE_FIELD: Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_TRACKER_SBOS_ASSEMBLY: Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py).",
+        "Hazard's code does not run PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT: Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py).",
         "How this is known: the layer's own record names the artifact.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
@@ -12366,7 +12542,16 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {
+        "PV_TRACKER_MODULE_FIELD": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_TRACKER_SBOS_ASSEMBLY": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)"
+       },
+       "excluded_curves": {
+        "TCWS_PERRY_GROUND_FIXED_VISIBLE_REPLACEMENT_PROXY_V1": "Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, so no run uses it (Hazard: drivers/deep/src/deep/hurricane/product.py)",
+        "TCWS2_TRACKER_MODULE_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt module field curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)",
+        "TCWS2_TRACKER_SBOS_SYNTHETIC_T4_ORDERED_STATES": "Hazard uses the fixed-tilt support structure curve in its place on its map and in Deep runs. This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, and Hazard produces neither (Hazard: drivers/deep/src/deep/hurricane/adapter.py)"
+       }
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -12498,7 +12683,8 @@
        "values": [],
        "value_mismatches": [],
        "newer": null,
-       "excluded": {}
+       "excluded": {},
+       "excluded_curves": {}
       },
       "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
      },
@@ -12570,7 +12756,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -12579,7 +12765,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -12893,7 +13079,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -12902,7 +13088,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/bfa7d94475ce391ea52b5c28674a74cec0055cba/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4bb0b46bcc16bbf90db4276f038e03da84e25e08/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
