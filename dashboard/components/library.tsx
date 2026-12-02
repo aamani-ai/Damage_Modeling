@@ -206,6 +206,24 @@ function damageVerdictWord(assessment: DamageAssessment): string {
   if (assessment.grade.startsWith("green")) return "fine for screening";
   return "no curve";
 }
+// How many of the asset's parts this hazard can damage, and how many of those have a curve (and one Hazard uses).
+// A part's latest Damage decision wins over the cell's own call: a decided "no direct damage" is not damageable, a
+// withheld or to-do part is. Cost-only rows (fieldwork, unallocated cost) are not parts.
+function partsSummary(team: TeamCell): string {
+  const parts = team.rows.filter((row) => !["cost_unallocated", "cost_follows", "not_damage_unit"].includes(row.damage_call ?? ""));
+  const call = (row: TeamCell["rows"][number]) => {
+    const w = row.waiting ?? "";
+    if (/no direct damage/.test(w) || row.damage_call === "no_direct_damage") return "none";
+    if (row.curves.length || /withheld|to do/.test(w) || ["possible_no_curve", "partly_covered", "has_curve"].includes(row.damage_call ?? "")) return "damage";
+    return "unknown";
+  };
+  const damaged = parts.filter((row) => call(row) === "damage");
+  const withCurve = damaged.filter((row) => row.curves.length);
+  const used = withCurve.filter((row) => row.curves.some((curve) => !curve.not_run));
+  const unknown = parts.filter((row) => call(row) === "unknown").length;
+  return `${damaged.length} of ${parts.length} can be damaged · ${withCurve.length} of those ${damaged.length} have a curve`
+    + (used.length !== withCurve.length ? ` (${used.length} used by Hazard)` : "") + (unknown ? ` · ${unknown} not decided` : "");
+}
 // The cell's whole-cell Damage grades (19 Nov, 30 Nov) as entries of a target's own timeline, greyed and labelled:
 // they grade the cell's curves together, not this target, and never set its colour. A grade the target already has
 // its own entry for (same date and source) is not repeated.
@@ -411,6 +429,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
     <div className="mb-2 flex flex-wrap gap-x-6 gap-y-1 rounded-md border border-border bg-muted/30 px-2 py-1.5">
       <p><strong>Review:</strong> {reviewSummary || "No counted subsystems"}</p>
       <p><strong>Asset value:</strong> {valueSummary}</p>
+      <p><strong>Parts:</strong> {partsSummary(team)}</p>
     </div>
     <div className="overflow-x-auto">
     <div className="grid min-w-[1000px] gap-x-3 border-b border-border pb-1 font-semibold" style={{ gridTemplateColumns: TEAM_PANEL_COLUMNS }}>
