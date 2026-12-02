@@ -302,7 +302,7 @@ def legend(cat_text: str) -> dict[str, Any]:
             {"key": "partly", "word": "partly priced", "meaning": "A curve covers only some of these parts (for example wildfire on a substation, whose curve covers the yard equipment but not the rest of each subsystem)."},
             {"key": "no_damage", "word": "no direct damage", "meaning": "The cell judged this hazard does not damage these parts directly, so a loss of $0 there is right, not missing."},
             {"key": "not_priced", "word": "not priced", "meaning": "No curve, so any damage to these parts is not counted in the loss."},
-            {"key": "not_run", "word": "curve not run by Hazard", "meaning": "Damage has a curve for these parts, but Hazard's model leaves it out (for example, the curve needs an input Hazard does not produce), so they are not in Hazard's loss."},
+            {"key": "not_run", "word": "curve not used by Hazard", "meaning": "Damage has a curve for these parts, but Hazard's model leaves it out (for example, the curve needs an input Hazard does not produce), so they are not in Hazard's loss."},
             {"key": "no_budget", "word": "no value budget for buildings yet", "meaning": "Buildings have subsystem rows (structure, roof, contents and so on) but no budget saying what share of the building each row is worth, so the split cannot be worked out. Each curve is a share of the whole building's replacement cost, which Hazard supplies."},
         ],
         "evidence": [{"key": k, "word": TIER_SHORT[k], "meaning": TIER_MEANING[k].removeprefix(f"{TIER_SHORT[k]}: ")} for k in ("T1", "T2", "T3", "T4")],

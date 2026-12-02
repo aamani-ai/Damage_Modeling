@@ -133,6 +133,9 @@ def value_split(subs: list[dict[str, Any]], groups: list[list[str]] | None, stat
         left_out = {u for c in s.get("construction") or [] for u in (((c.get("production_use") or {}).get("hazard") or {}).get("excluded") or {})}
         if st in PRICED_STATES and left_out and s.get("failure_unit_ids") and set(s["failure_unit_ids"]) <= left_out:
             return "not_run"
+        # no Hazard layer uses the cell (or binding) at all
+        if st in PRICED_STATES and any((((c.get("production_use") or {}).get("hazard") or {}).get("unused")) for c in s.get("construction") or []):
+            return "not_run"
         if s.get("cost_follows"):
             return "priced" if any_priced else "not_priced"
         return "priced" if st in PRICED_STATES else "partly" if st == "partial" else "not_priced"

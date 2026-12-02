@@ -291,7 +291,17 @@ const STATUS_TILE: Record<string, string> = {
   reused: "border-dashed border-[var(--tile-reused-border)] bg-[var(--tile-live)]",
   gap: "border-border bg-[var(--tile-gap)]",
 };
-const TEAM_PANEL_COLUMNS = "minmax(170px,1.1fr) 64px minmax(130px,.55fr) minmax(90px,.4fr) minmax(190px,1.1fr) minmax(290px,1.2fr)";
+// A curve Hazard does not use, said in the Curve O/X cell rather than an extra column; hovering says why.
+// "not used by Hazard" when no curve of the row is used, "n of m not used by Hazard" when only some are.
+function NotRunTag({ curves }: { curves: { id: string; not_run?: string | null }[] }) {
+  const off = curves.filter((c) => c.not_run);
+  if (!off.length) return null;
+  const words = off.length === curves.length ? "not used by Hazard" : `${off.length} of ${curves.length} not used by Hazard`;
+  const why = off.map((c) => (curves.length > 1 ? `• ${c.id}: ` : "") + c.not_run).join("\n");
+  return <span title={`Why Hazard does not use ${off.length === 1 ? "this curve" : "these curves"}:\n${why}`}
+    className="cursor-help whitespace-nowrap rounded border border-gray-200 bg-gray-100 px-1 text-[10.5px] leading-[16px] text-gray-600">{words}</span>;
+}
+const TEAM_PANEL_COLUMNS = "minmax(170px,1.1fr) 64px minmax(130px,.55fr) minmax(170px,.5fr) minmax(190px,1.1fr) minmax(290px,1.2fr)";
 
 // "2026-10-19" → "19 Oct"
 function dayMonth(iso: string): string {
@@ -303,7 +313,7 @@ function dayMonth(iso: string): string {
 export function valueWords(v: ValueSplit | null | undefined, long = false): string {
   if (!v) return "no value budget for this asset";
   if (v.reason !== undefined) return v.reason;
-  const parts: [number, string][] = [[v.priced, "priced"], [v.partly, "partly priced"], [v.no_damage, "no direct damage"], [v.not_run ?? 0, "curve not run by Hazard"], [v.not_priced, "not priced"]];
+  const parts: [number, string][] = [[v.priced, "priced"], [v.partly, "partly priced"], [v.no_damage, "no direct damage"], [v.not_run ?? 0, "curve not used by Hazard"], [v.not_priced, "not priced"]];
   const shown = parts.filter(([n]) => n >= 0.005).map(([n, w]) => `${fmtPct(n)} ${w}`).join(" · ");
   return long ? `${shown} (${v.basis})` : shown;
 }
@@ -379,7 +389,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
   const valueSummary = valueSplit && "priced" in valueSplit
     ? ([
         [valueSplit.priced, "priced"], [valueSplit.partly, "partly priced"],
-        [valueSplit.no_damage, "assumed no direct damage"], [valueSplit.not_run ?? 0, "curve not run by Hazard"], [valueSplit.not_priced, "not priced"],
+        [valueSplit.no_damage, "assumed no direct damage"], [valueSplit.not_run ?? 0, "curve not used by Hazard"], [valueSplit.not_priced, "not priced"],
       ] as [number, string][]).filter(([share]) => share >= 0.005).map(([share, label]) => `${teamPct(share)} ${label}`).join(" · ")
     : valueSplit?.reason ?? "No value budget";
   return <div className="rounded-md border border-border bg-card p-3 text-[12px]">
@@ -412,7 +422,8 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
         <span className="min-w-0 truncate" title={row.label}>{row.curves.length ? <button type="button" onClick={() => setOpen(open === row.key ? null : row.key)} aria-expanded={open === row.key} aria-label={`${open === row.key ? "Collapse" : "Expand"} ${row.label} curves`} className="inline-flex max-w-full items-center gap-1 text-left hover:underline"><span className="truncate">{row.label}</span><ExpandTriangle open={open === row.key} /></button> : row.label}</span>
         <span className="whitespace-nowrap">{row.share == null ? "unknown" : teamPct(row.share, 1)}</span>
         <span className="truncate font-medium" title={DAMAGE_EXPLANATION[row.damage_call]} aria-label={`${DAMAGE_STATUS[row.damage_call]}: ${DAMAGE_EXPLANATION[row.damage_call]}`}>{DAMAGE_STATUS[row.damage_call]}</span>
-        <span className="font-sans font-bold" title={teamCurveStatus(row)} aria-label={`${row.curves.length ? "Letter O" : "X"}: ${teamCurveStatus(row)}`}>{row.curves.length ? "O" : "X"}</span>
+        <span className="flex items-center gap-1.5"><span className="font-sans font-bold" title={teamCurveStatus(row)} aria-label={`${row.curves.length ? "Letter O" : "X"}: ${teamCurveStatus(row)}`}>{row.curves.length ? "O" : "X"}</span>
+          <NotRunTag curves={row.curves} /></span>
         <span className="flex min-w-0 items-start gap-1">
         <span className={row.reason_codes?.length ? "min-w-0 whitespace-normal text-[12px] leading-snug" : "min-w-0 truncate"}
           title={row.reason_codes?.length ? `${row.wording}\nThe cell's own codes: ${row.reason_codes.join(", ")}` : row.wording}>
@@ -435,7 +446,8 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
         <Link href={`${href}/curves/${curve.id}`} title={curve.id} className="min-w-0 truncate pl-4 text-accent hover:underline">{curve.id}</Link>
         <span>{row.curves.length > 1 ? "alternative" : row.share == null ? "unknown" : teamPct(row.share, 1)}</span>
         <span className="font-medium" title={DAMAGE_EXPLANATION.has_curve} aria-label={`O: ${DAMAGE_EXPLANATION.has_curve}`}>O</span>
-        <span className="font-sans font-bold" title="A curve models possible damage" aria-label="Letter O: A curve models possible damage">O</span>
+        <span className="flex items-center gap-1.5"><span className="font-sans font-bold" title="A curve models possible damage" aria-label="Letter O: A curve models possible damage">O</span>
+          <NotRunTag curves={[curve]} /></span>
         <span className="min-w-0 truncate">{teamSourceUrl(repo, commit, curve.source)
           ? <a href={teamSourceUrl(repo, commit, curve.source)!} target="_blank" rel="noopener noreferrer" title={curve.source ?? undefined} className="text-accent underline hover:text-accent/80">Curve record</a>
           : "Curve record"}</span>

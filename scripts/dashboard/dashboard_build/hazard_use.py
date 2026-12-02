@@ -291,7 +291,64 @@ def for_binding(binding_id: str, shown_model: str | None, shown_docs: str | None
         lines.append(f"Hazard's binding file {path} was not found on any Hazard branch.")
     if checked:
         lines.append(checked)
-    return {"state": "used" if on_layer else "not_on", "sentences": lines, "differences": [], "values": [], "value_mismatches": [], "newer": None}
+    return {"state": "used" if on_layer else "not_on", "sentences": lines, "differences": [], "values": [], "value_mismatches": [], "newer": None,
+            **({} if on_layer else {"unused": "No map layer in Hazard uses this binding yet, so its curves are not in Hazard's loss"})}
+
+
+def _main_source(path: str) -> str:
+    """One file of Hazard's main, as text ("" when absent)."""
+    oid = next((o for o, p in _trees().get("main", []) if p == path), None)
+    return _blob(oid).decode("utf-8", "replace") if oid else ""
+
+
+# Hurricane × solar: the files where Hazard's code decides which of the cell's failure units it runs
+TC_SOLAR_ADAPTER = "drivers/deep/src/deep/hurricane/adapter.py"
+TC_SOLAR_PRODUCT = "drivers/deep/src/deep/hurricane/product.py"
+TC_SOLAR_GRID = "drivers/conus_grid/src/conus_grid/hurricane/reference_values.py"
+
+
+@functools.lru_cache(maxsize=None)
+def stand_ins(cell_id: str) -> dict[str, str]:
+    """Failure units Hazard's main never runs although its pin keeps them, read from Hazard's own code, with the reason
+    in plain words: for hurricane × solar, the tracker units its grid and Deep runs replace with the fixed-tilt response
+    (`proxy_source` in the Deep adapter; the grid admits only the fixed-tilt architecture) and the source-cohort unit its
+    Deep product marks inactive. {unit: reason}; empty when Hazard's code does not say so."""
+    if cell_id != "tropical_cyclone_wind_solar":
+        return {}
+    out: dict[str, str] = {}
+    adapter, product, grid = (_main_source(p) for p in (TC_SOLAR_ADAPTER, TC_SOLAR_PRODUCT, TC_SOLAR_GRID))
+    block = re.search(r"proxy_source\s*=\s*\{(.*?)\}", adapter, re.S)
+    trigger = re.search(r'retirement_trigger="(tracker-normal[^"]*)"', adapter)
+    fixed_only = 'curve["architecture"] != ARCH_FIXED' in grid
+    for unit, stand_in in re.findall(r'"(PV_[A-Z_]+)"\s*:\s*"(PV_[A-Z_]+)"', block.group(1) if block else ""):
+        out[unit] = (f"Hazard uses the {_unit_words(stand_in)} curve in its place{' on its map and in Deep runs' if fixed_only else ' in Deep runs'}. "
+                     + ("This curve needs the wind blowing across the tracker and the gust at which the tracker becomes unstable, "
+                        "and Hazard produces neither" if trigger else "Hazard's code does not run this curve")
+                     + f" (Hazard: {TC_SOLAR_ADAPTER})")
+    for unit in re.findall(r'"(PV_[A-Z_]+)"\s*:\s*\(\s*\(\)\s*,\s*None\s*,\s*"inactive_source_cohort"', product):
+        out[unit] = ("Hazard has switched this route off: it marks the plants this curve was fitted to as an inactive source group, "
+                     f"so no run uses it (Hazard: {TC_SOLAR_PRODUCT})")
+    return out
+
+
+def _unit_words(unit: str) -> str:
+    """PV_FIXED_TILT_MODULE_FIELD -> fixed-tilt module field."""
+    return unit.removeprefix("PV_").replace("FIXED_TILT", "fixed-tilt").replace("_", " ").lower()
+
+
+# a pin's own reason for leaving a unit out, said plainly where the wording is recognised; otherwise quoted
+PLAIN_PIN_REASONS = (("velocity", "This curve needs water speed, which Hazard's flood model does not produce"),)
+
+
+def _plain_pin_reason(reason: str) -> str:
+    plain = next((words for key, words in PLAIN_PIN_REASONS if key in reason.lower()), None)
+    return f"{plain} (Hazard's pin says: {reason})" if plain else f"Hazard's pin leaves it out: {reason}"
+
+
+def _curve_units(d: dict[str, Any]) -> dict[str, str]:
+    """Each curve's failure unit, from the artifact's curve records."""
+    rows = list(d.get("curve_records") or []) + [r for p in d.get("pathways") or [] for r in p.get("curve_records") or []]
+    return {r["curve_id"]: r["failure_unit_id"] for r in rows if r.get("curve_id") and r.get("failure_unit_id")}
 
 
 def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
@@ -312,7 +369,7 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
         raw = (ROOT / artifact_path).read_bytes()
         d = json.loads(raw)
         shown = {"sha256": hashlib.sha256(raw).hexdigest(), "model": d.get("semantic_damage_model_version"), "docs": d.get("documentation_revision"),
-                 "records": _records(d), "units": _units(d), "path": artifact_path,
+                 "records": _records(d), "units": _units(d), "path": artifact_path, "curve_units": _curve_units(d),
                  "shares": {u.get("id"): u.get(INSTALLED_SHARE) for u in d.get("failure_units") or [] if isinstance(u.get(INSTALLED_SHARE), (int, float))}}
     checked = f"Checked against Hazard's internal dashboard ({snap['dashboard']}) on {snap['checked_on']}."
     entry = (snap.get("cells") or {}).get(cell_id)
@@ -322,17 +379,26 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
         why = (f"Hazard branch{'es' if len(held) > 1 else ''} {', '.join(held[:3])}{' and more' if len(held) > 3 else ''} hold a copy of this cell's artifact, "
                "but no layer on Hazard's dashboard uses it." if held else "Hazard's repository has no reference to this cell's artifact.")
         return {"state": "not_on", "sentences": [f"No layer on Hazard's dashboard uses this cell. {why}", checked],
-                "differences": [], "values": [], "value_mismatches": [], "newer": None}
+                "differences": [], "values": [], "value_mismatches": [], "newer": None,
+                "unused": "No map layer in Hazard uses this cell yet, so none of its curves is in Hazard's loss"}
     subject = _labels(entry["layers"])
     verb = "uses" if len(entry["layers"]) == 1 else "use"
     sentences, why, values, mismatches = [], [], [], []
     newer = None
+    # the curves the artifacts Hazard's layers used hold (None: one could not be read, so nothing is called unused)
+    used_records: set[str] | None = set()
+    used_versions: list[str] = []
     for a in entry["artifacts"]:
         same = a["sha256"] == shown.get("sha256")
         if same:
             sentences.append(f"{subject} {verb} the file shown here ({a.get('model')}, {a.get('docs')}).")
+            if used_records is not None:
+                used_records |= set(shown.get("records") or {})
             continue
         facts = _facts(cell_id, a["sha256"])
+        used_versions.append(f"{a.get('model')}, {a.get('docs')}")
+        if used_records is not None:
+            used_records = used_records | set(facts.get("records") or {}) if facts else None
         diffs = _loss_diff(facts, shown) if facts else ["its curves could not be read to compare"]
         tail = (f"{_same_curves(facts, shown)}, and nothing else that can change a loss differs (the rest is wording)" if not diffs
                 else f"{_same_curves(facts, shown)}; " + "; ".join(diffs)) if facts else diffs[0]
@@ -365,6 +431,23 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
             values.append(row)
             if declared is not None and "install" in v["basis"].lower() and abs(declared - v["share"]) > 1e-4:
                 mismatches.append(row)
+    # units Hazard's pin keeps but its code never runs (hurricane × solar: the fixed-tilt curve stands in for the tracker)
+    for unit, reason in stand_ins(cell_id).items():
+        if unit not in excluded:
+            excluded[unit] = reason
+            sentences.append(f"Hazard's code does not run {unit}: {reason}.")
+    # the curves behind those units (a curve's id is its unit's id when the artifact records no unit)
+    curve_units = shown.get("curve_units") or {}
+    pinned_out = {u for c in copies() if c["sha256"] in used for x in c.get("excluded") or [] if "main" in x["refs"] for u in [x["unit"]]}
+    plain = {u: (_plain_pin_reason(r) if u in pinned_out else r) for u, r in excluded.items()}
+    excluded_curves = {cid: plain[u] for cid, u in curve_units.items() if u in plain}
+    excluded_curves.update({u: r for u, r in plain.items() if u in (shown.get("records") or {}) and u not in excluded_curves})
+    # a curve shown here that no artifact Hazard's layers used has: Hazard runs another release without it
+    if used_records is not None:
+        for cid in shown.get("records") or {}:
+            if cid not in used_records and cid not in excluded_curves:
+                excluded_curves[cid] = (f"Hazard's layer runs {' and '.join(dict.fromkeys(used_versions))}, which does not have this curve"
+                                        if used_versions else "no artifact Hazard's layers use has this curve")
     for v in mismatches:
         line = (f"Hazard multiplies {v['unit']} by {v['share']:.2%} of installed value" + (f" ({v['note']})" if v.get("note") else "")
                 + f"; the artifact shown here declares {v['declared']:.2%} of installed capex.")
@@ -375,4 +458,4 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
     sentences.append(checked)
     state = "differs" if why else "used"
     return {"state": state, "sentences": sentences, "differences": why, "values": values, "value_mismatches": mismatches, "newer": newer,
-            "excluded": excluded}
+            "excluded": excluded, "excluded_curves": excluded_curves}
