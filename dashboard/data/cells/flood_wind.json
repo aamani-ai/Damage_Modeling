@@ -63,7 +63,7 @@
    "label": "entry agent-read 2026-10-19 · release reviewed screening release"
   }
  },
- "summary": "Flood on wind farms: 1 curve for 1 part (GSU / substation (whole facility)). Each curve reads freshwater flood depth above substation grade (ft). The numbers are borrowed: taken from a similar asset or a related study and adapted. 0 % of the plant's value is priced, 4 % partly; 96 % could be damaged but has no curve, so it is left out of the loss.",
+ "summary": "Flood on wind farms: 1 curve for 1 part (GSU / substation (whole facility)). Each curve reads freshwater flood depth above substation grade (ft). The numbers are borrowed: taken from a similar asset or a related study and adapted. 0 % of the plant's value is priced; 4 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 96 % could be damaged but has no curve, so it is left out of the loss.",
  "chain": {
   "stations": [
    {
@@ -1769,7 +1769,7 @@
     "provenance": "register",
     "repo_path": "docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
     "doi": null,
-    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4fdde9e72a9fdd14f5b981dd2602233d47869ba7/docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
+    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/1f7dd0f7173eed43b92a10d83670b0d99e5d6e9b/docs/cells/flood_solar/current/flood_solar__model_v1_0__docs_r4__curve_artifact.json",
     "link_kind": "repo_file",
     "title": "Canonical Damage Modeling flood_solar artifact, flood_solar@model_v1_0__docs_r4.",
     "no_link_sentence": null,
@@ -1904,7 +1904,7 @@
     "provenance": "register",
     "repo_path": "docs/method/standards/00_index.md",
     "doi": null,
-    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4fdde9e72a9fdd14f5b981dd2602233d47869ba7/docs/method/standards/00_index.md",
+    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/1f7dd0f7173eed43b92a10d83670b0d99e5d6e9b/docs/method/standards/00_index.md",
     "link_kind": "repo_file",
     "title": "Damage Modeling method, contracts, and damage-curve skill governance.",
     "kind": "marker",
@@ -1926,7 +1926,7 @@
     "provenance": "register",
     "repo_path": "docs/method/shared_components/flood_electrical/README.md",
     "doi": null,
-    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4fdde9e72a9fdd14f5b981dd2602233d47869ba7/docs/method/shared_components/flood_electrical/README.md",
+    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/1f7dd0f7173eed43b92a10d83670b0d99e5d6e9b/docs/method/shared_components/flood_electrical/README.md",
     "link_kind": "repo_file",
     "title": "Flood-electrical non-runtime shared component substrate v0.1.",
     "no_link_sentence": null,
@@ -1947,7 +1947,7 @@
     "provenance": "register",
     "repo_path": "docs/cells/flood_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_flood_wind__model_v0_1__docs_r1.md",
     "doi": null,
-    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/4fdde9e72a9fdd14f5b981dd2602233d47869ba7/docs/cells/flood_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_flood_wind__model_v0_1__docs_r1.md",
+    "link": "https://github.com/aamani-ai/Damage_Modeling/blob/1f7dd0f7173eed43b92a10d83670b0d99e5d6e9b/docs/cells/flood_wind/proposed/BOUNDED_EVIDENCE_SEARCH_LOG_flood_wind__model_v0_1__docs_r1.md",
     "link_kind": "repo_file",
     "title": "Bounded evidence search log for flood_wind model v0.1/docs r1.",
     "no_link_sentence": null,
@@ -2930,8 +2930,8 @@
     },
     "research": []
    },
-   "value_kind": "partly",
-   "value_note": "shares one value line with GSU substation, which has a curve, so the line is partly priced"
+   "value_kind": "not_run",
+   "value_note": "has a curve, but Hazard's model leaves it out, so it is not in Hazard's loss"
   },
   {
    "key": "gsu",
@@ -3026,7 +3026,8 @@
     "hazard": "not_on"
    },
    "gap": null,
-   "value_kind": "partly"
+   "value_kind": "not_run",
+   "value_note": "has a curve, but Hazard's model leaves it out, so it is not in Hazard's loss"
   },
   {
    "key": "control",
@@ -3200,10 +3201,10 @@
  },
  "value_split": {
   "priced": 0.0,
-  "partly": 0.04436229205175601,
+  "partly": 0.0,
   "no_damage": 0.0,
   "not_priced": 0.955637707948244,
-  "not_run": 0.0,
+  "not_run": 0.04436229205175601,
   "basis": "of the reference plant's physical value"
  },
  "cell_notes": [

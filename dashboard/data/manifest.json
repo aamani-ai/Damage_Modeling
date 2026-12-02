@@ -1,16 +1,16 @@
 {
  "schema": "damage_dashboard_manifest.v1",
- "commit": "4fdde9e",
- "commit_full": "4fdde9e72a9fdd14f5b981dd2602233d47869ba7",
- "link_commit": "4fdde9e72a9fdd14f5b981dd2602233d47869ba7",
+ "commit": "1f7dd0f",
+ "commit_full": "1f7dd0f7173eed43b92a10d83670b0d99e5d6e9b",
+ "link_commit": "1f7dd0f7173eed43b92a10d83670b0d99e5d6e9b",
  "link_note": null,
  "source": {
   "mode": "main",
   "ref": "origin/main",
-  "commit": "4fdde9e",
-  "commit_full": "4fdde9e72a9fdd14f5b981dd2602233d47869ba7",
+  "commit": "1f7dd0f",
+  "commit_full": "1f7dd0f7173eed43b92a10d83670b0d99e5d6e9b",
   "dirty": false,
-  "label": "main at 4fdde9e"
+  "label": "main at 1f7dd0f"
  },
  "hazard_main": {
   "available": true,
@@ -659,7 +659,7 @@
     "sha256": "37da745d87a4722e13118319bd30d9d2bcfd18dabc2a198ac6b8b1422bc3e1c1",
     "consumer_pin": "flood_wind@model_v1_0__docs_r1"
    },
-   "summary": "Flood on wind farms: 1 curve for 1 part (GSU / substation (whole facility)). Each curve reads freshwater flood depth above substation grade (ft). The numbers are borrowed: taken from a similar asset or a related study and adapted. 0 % of the plant's value is priced, 4 % partly; 96 % could be damaged but has no curve, so it is left out of the loss.",
+   "summary": "Flood on wind farms: 1 curve for 1 part (GSU / substation (whole facility)). Each curve reads freshwater flood depth above substation grade (ft). The numbers are borrowed: taken from a similar asset or a related study and adapted. 0 % of the plant's value is priced; 4 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 96 % could be damaged but has no curve, so it is left out of the loss.",
    "no_evaluator": false,
    "share_covered": null,
    "n_curves": 1,
@@ -673,10 +673,10 @@
    "halves": "Damage at each hazard level: borrowed · the dollar value it is applied to: borrowed",
    "value_split": {
     "priced": 0.0,
-    "partly": 0.04436229205175601,
+    "partly": 0.0,
     "no_damage": 0.0,
     "not_priced": 0.955637707948244,
-    "not_run": 0.0,
+    "not_run": 0.04436229205175601,
     "basis": "of the reference plant's physical value"
    }
   },
@@ -1858,7 +1858,7 @@
     "sha256": "3f923f506a2082dd2f074c8b3cc3d696288097072eb8b6f803f3eb7d3f2b4e0d",
     "consumer_pin": "wildfire_wind@model_v1_0__docs_r1"
    },
-   "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the plant's value is priced, 4 % partly; 8 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 87 % could be damaged but has no curve, so it is left out of the loss.",
+   "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the plant's value is priced; 13 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 87 % could be damaged but has no curve, so it is left out of the loss.",
    "no_evaluator": false,
    "share_covered": null,
    "n_curves": 2,
@@ -1872,10 +1872,10 @@
    "halves": "Damage at each hazard level: our judgment · the dollar value it is applied to: our judgment",
    "value_split": {
     "priced": 0.0,
-    "partly": 0.04436229205175601,
+    "partly": 0.0,
     "no_damage": 0.0,
     "not_priced": 0.8712261244608749,
-    "not_run": 0.08441158348736907,
+    "not_run": 0.1287738755391251,
     "basis": "of the reference plant's physical value"
    }
   },
@@ -4643,7 +4643,7 @@
         "sha256": "37da745d87a4722e13118319bd30d9d2bcfd18dabc2a198ac6b8b1422bc3e1c1",
         "consumer_pin": "flood_wind@model_v1_0__docs_r1"
        },
-       "summary": "Flood on wind farms: 1 curve for 1 part (GSU / substation (whole facility)). Each curve reads freshwater flood depth above substation grade (ft). The numbers are borrowed: taken from a similar asset or a related study and adapted. 0 % of the plant's value is priced, 4 % partly; 96 % could be damaged but has no curve, so it is left out of the loss.",
+       "summary": "Flood on wind farms: 1 curve for 1 part (GSU / substation (whole facility)). Each curve reads freshwater flood depth above substation grade (ft). The numbers are borrowed: taken from a similar asset or a related study and adapted. 0 % of the plant's value is priced; 4 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 96 % could be damaged but has no curve, so it is left out of the loss.",
        "no_evaluator": false,
        "share_covered": null,
        "n_curves": 1,
@@ -4657,10 +4657,10 @@
        "halves": "Damage at each hazard level: borrowed · the dollar value it is applied to: borrowed",
        "value_split": {
         "priced": 0.0,
-        "partly": 0.04436229205175601,
+        "partly": 0.0,
         "no_damage": 0.0,
         "not_priced": 0.955637707948244,
-        "not_run": 0.0,
+        "not_run": 0.04436229205175601,
         "basis": "of the reference plant's physical value"
        },
        "team": {
@@ -5806,7 +5806,7 @@
         "sha256": "3f923f506a2082dd2f074c8b3cc3d696288097072eb8b6f803f3eb7d3f2b4e0d",
         "consumer_pin": "wildfire_wind@model_v1_0__docs_r1"
        },
-       "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the plant's value is priced, 4 % partly; 8 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 87 % could be damaged but has no curve, so it is left out of the loss.",
+       "summary": "Wildfire on wind farms: 2 curves for 2 parts (pad electrical and GSU protection, control and DC). Each curve reads USFS FSim conditional flame-length class. The numbers are our judgment: no published source gives them; they were built by reasoning from the references. 0 % of the plant's value is priced; 13 % has a curve that Hazard's model leaves out, so it is not in Hazard's loss; 87 % could be damaged but has no curve, so it is left out of the loss.",
        "no_evaluator": false,
        "share_covered": null,
        "n_curves": 2,
@@ -5820,10 +5820,10 @@
        "halves": "Damage at each hazard level: our judgment · the dollar value it is applied to: our judgment",
        "value_split": {
         "priced": 0.0,
-        "partly": 0.04436229205175601,
+        "partly": 0.0,
         "no_damage": 0.0,
         "not_priced": 0.8712261244608749,
-        "not_run": 0.08441158348736907,
+        "not_run": 0.1287738755391251,
         "basis": "of the reference plant's physical value"
        },
        "team": {
