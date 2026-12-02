@@ -135,3 +135,16 @@ def test_hazards_stand_in_curves_are_read_from_its_code():
     assert "fixed-tilt support structure" in found["PV_TRACKER_SBOS_ASSEMBLY"]
     assert "inactive" in found["PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT"]
     assert "PV_FIXED_TILT_MODULE_FIELD" not in found and hazard_use.stand_ins("flood_solar") == {}
+
+
+def test_battery_wildfire_repair_sensitivity_curves_are_read_as_not_run():
+    import pytest
+    from dashboard_build import hazard_use
+    if hazard_use.hazard_main.repo() is None:
+        pytest.skip("no Hazard_modeling checkout")
+    ids = ("BWF01_ENC_approved_replacement_electronics_ordinal", "BWF01_ENC_noncell_repair_sensitivity_electronics_ordinal",
+           "BWF01_PCS_ELECTRONICS")
+    found = hazard_use.curve_stand_ins("wildfire_bess", ids)
+    if not found:
+        pytest.skip("Hazard's battery wildfire scenarios not found on any ref")
+    assert set(found) == {"BWF01_ENC_noncell_repair_sensitivity_electronics_ordinal"}

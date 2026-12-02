@@ -54,7 +54,7 @@ type ReviewDetails = { reviewer?: string; review_type?: string; condition?: stri
 type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string; call?: string };
 const CALL_WORD: Record<string, string> = { no_direct_damage: "no direct damage", withheld: "no curve, withheld" };
 type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string; status: "in_review"; date: string };
-type LogEntry = { id: string; date: string; actor: string; team?: string; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
+type LogEntry = { id: string; date: string; actor: string; team?: string; cellWide?: boolean; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
 type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; waiting?: string | null; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
 const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix", to_do: "marked to do (not researched)" };
@@ -116,7 +116,9 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount, repo, commit }
     <div className="font-medium break-words">{label}</div>
     {grouped.length ? <ol reversed className="ml-4 border-l border-border">
       {grouped.map((entry, index) => {
-        const tone = entry.action.startsWith("accepted") || entry.action.startsWith("decided") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
+        // a whole-cell grade sits in the timeline greyed: it grades the cell, not this target, and sets no colour
+        const tone = entry.cellWide ? "border-gray-400 bg-gray-100 text-gray-700"
+          : entry.action.startsWith("accepted") || entry.action.startsWith("decided") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
           : entry.action === "marked wrong" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
           : "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
         return <li key={`${entry.id}-${entry.date}-${entry.actor}-${index}`} className="relative pb-3 pl-6 last:pb-0">
@@ -124,7 +126,7 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount, repo, commit }
           <div className="min-w-0 pt-0.5 leading-snug">
             <span className={`inline-block max-w-full rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${tone}`}>{entry.actor} · {entry.action}</span>
             <time dateTime={entry.date} className="mt-1 block text-[11px] font-semibold text-foreground">{dayMonth(entry.date)} {entry.date.slice(0, 4)}</time>
-            {showCurveId && entry.ids.length > 1 ? <div className="mt-0.5 text-[11px] text-muted-foreground">
+            {entry.cellWide ? null : showCurveId && entry.ids.length > 1 ? <div className="mt-0.5 text-[11px] text-muted-foreground">
               Applies to {curveCount === entry.ids.length ? `all ${entry.ids.length} curves` : `${entry.ids.length} of ${curveCount ?? entry.ids.length} curves`}
               <details className="mt-0.5"><summary className="cursor-pointer text-accent">Show curve IDs</summary><ul className="mt-1 space-y-0.5 break-all text-[10.5px] text-muted-foreground">{entry.ids.map((curveId) => <li key={curveId}>{curveId}</li>)}</ul></details>
             </div> : showCurveId ? <div className="mt-0.5 break-all text-[10.5px] text-muted-foreground">{entry.id}</div> : null}
@@ -204,34 +206,28 @@ function damageVerdictWord(assessment: DamageAssessment): string {
   if (assessment.grade.startsWith("green")) return "fine for screening";
   return "no curve";
 }
-function damageVerdictTone(assessment: DamageAssessment): string {
-  if (assessment.grade.startsWith("red")) return "border-[var(--team-red)] bg-[var(--team-red)] text-[var(--team-red-text)]";
-  if (assessment.grade.startsWith("amber")) return "border-[var(--team-yellow)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
-  if (/once .*reviewed/i.test(assessment.verdict)) return "border-[var(--team-yellow)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
-  if (assessment.grade.startsWith("green")) return "border-[var(--team-green)] bg-[var(--team-green)] text-[var(--team-green-text)]";
-  return "border-border bg-muted text-foreground";
-}
-function CellAssessmentTimeline({ assessment, entries, scopeLabel, target, currentPin, reviewer }: { assessment: DamageAssessment; entries: LogEntry[]; scopeLabel: string; target: string; currentPin?: string | null; reviewer?: string }) {
+// The cell's whole-cell Damage grades (19 Nov, 30 Nov) as entries of a target's own timeline, greyed and labelled:
+// they grade the cell's curves together, not this target, and never set its colour. A grade the target already has
+// its own entry for (same date and source) is not repeated.
+function cellWideEntries(assessment: DamageAssessment, entries: LogEntry[], scopeLabel: string, target: string, currentPin?: string | null): LogEntry[] {
   const previous = assessment.previous as DamageAssessment | undefined;
-  // A cell-wide record already logged on this target (same date and source) is shown once, in the log above.
-  const records = [assessment, ...(previous ? [previous] : [])]
-    .filter((record) => !entries.some((entry) => entry.date === record.date && entry.source === record.source));
-  if (!records.length) return null;
-  return <section className="border-t border-border pt-2 text-[12px]" aria-label="Cell-wide Damage review history">
-    <p className="mb-2 text-[11px] text-muted-foreground">Cell-wide Damage review · {scopeLabel}. These assessments cover the cell&apos;s curves together, not this {target} alone; they do not agree the {target}.</p>
-    <ol reversed className="ml-4 border-l border-border">
-      {records.map((record, index) => <li key={`${record.date}-${record.model_pin ?? index}`} className="relative pb-3 pl-6 last:pb-0">
-        <span aria-hidden="true" className={`absolute -left-[17px] top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 text-[13px] font-bold ${damageVerdictTone(record)}`}>{records.length - index}</span>
-        <div className="min-w-0 pt-0.5 leading-snug">
-          <span className={`inline-block rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${damageVerdictTone(record)}`}>{reviewer ?? "Damage"} · cell-wide Damage assessment</span>
-          <time dateTime={record.date} className="mt-1 block text-[11px] font-semibold text-foreground">{dayMonth(record.date)} {record.date.slice(0, 4)}</time>
-          {record.model_pin ? <div className="mt-0.5 break-all text-[10.5px] text-muted-foreground">{record.model_pin}{currentPin && record.model_pin !== currentPin ? " · earlier model" : ""}</div> : null}
-          <p className="mt-1"><span className="font-medium">Verdict:</span> {record.verdict}</p>
-          {record.finding ? <p className="mt-1 text-muted-foreground">{record.finding}</p> : null}
-        </div>
-      </li>)}
-    </ol>
-  </section>;
+  return [assessment, ...(previous ? [previous] : [])]
+    .filter((record) => !entries.some((entry) => entry.date === record.date && entry.source === record.source))
+    .map((record) => ({
+      id: `cell:${record.date}`, date: record.date, actor: "Damage", cellWide: true,
+      action: `cell-wide grade: ${damageVerdictWord(record)}`,
+      reviewType: `Whole-cell grade (${scopeLabel}): it covers the cell's curves together, not this ${target} alone, and does not set this colour`,
+      // the verdict's note on the old review page's state is about the page, not the curves
+      discussion: `Verdict: ${record.verdict.replace(/\s*\(page frozen[^)]*\)/, "")}${record.finding ? `\n${record.finding}` : ""}`,
+      modelPin: record.model_pin ? `${record.model_pin}${currentPin && record.model_pin !== currentPin ? " · earlier model" : ""}` : undefined,
+      source: record.source,
+    }));
+}
+// newest first; on the same day a target's own entries come before the whole-cell grade
+function withCellWide(entries: LogEntry[], extra: LogEntry[]): LogEntry[] {
+  return [...entries, ...extra].map((entry, order) => ({ entry, order }))
+    .sort((a, b) => b.entry.date.localeCompare(a.entry.date) || Number(!!a.entry.cellWide) - Number(!!b.entry.cellWide) || a.order - b.order)
+    .map(({ entry }) => entry);
 }
 function teamTileDetail(team: TeamCell, currentPin?: string | null): string {
   const counts = teamCounts(team);
@@ -398,11 +394,17 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <div><span className="text-[11px] text-muted-foreground">Team decision for this {openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "cell"}</span><div className="mt-1"><span className={`inline-block rounded border px-1.5 py-0.5 text-[12px] ${openLog.color === "not_counted" ? "bg-muted" : TEAM_TILE[openLog.color]}`}>{openLog.color === "green" && openLog.condition ? `${CONDITION_MARK} ` : ""}{openLog.color === "yellow" && openLog.waiting ? openLog.waiting : reviewStatusWord(openLog.color, !!openLog.condition)}</span></div></div>
         </div>
-        <ReviewLog id={`review-log-${entryId}`} label={openLog.label} entries={openLog.entries} showCurveId={openLog.showCurveId} curveCount={openLog.curveCount} repo={repo} commit={commit} />
-        {assessment && openLog.key.startsWith("row:") && !openLog.curveCount
-          // a decided part's own entry already says the cell's reviews did not grade it; say it only when there is none
-          ? (openLog.entries.length ? null : <p className="border-t border-border pt-2 text-[12px] text-muted-foreground">This part has no curve; the cell&apos;s Damage reviews did not grade it.</p>)
-          : assessment ? <CellAssessmentTimeline assessment={assessment} entries={openLog.entries} scopeLabel={scopeLabel} target={openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "target"} currentPin={currentPin} reviewer={team.cell_review?.reviewer} /> : null}
+        {(() => {
+          // a part with no curve was not graded by the cell's reviews, so its timeline carries no whole-cell grade
+          const noCurvePart = openLog.key.startsWith("row:") && !openLog.curveCount;
+          const target = openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "target";
+          const extra = assessment && !noCurvePart ? cellWideEntries(assessment, openLog.entries, scopeLabel, target, currentPin) : [];
+          return <>
+            <ReviewLog id={`review-log-${entryId}`} label={openLog.label} entries={withCellWide(openLog.entries, extra)} showCurveId={openLog.showCurveId} curveCount={openLog.curveCount} repo={repo} commit={commit} />
+            {assessment && noCurvePart && !openLog.entries.length
+              ? <p className="border-t border-border pt-2 text-[12px] text-muted-foreground">This part has no curve; the cell&apos;s Damage reviews did not grade it.</p> : null}
+          </>;
+        })()}
       </div> : null}
     </Drawer>
     <div className="mb-2 flex items-center justify-between"><strong>{title}</strong><Link href={href} className="text-accent underline">Open Damage cell</Link></div>
