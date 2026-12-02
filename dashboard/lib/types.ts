@@ -152,7 +152,7 @@ export interface Subcomponent {
   // the row's value share and its basis; real estate also: the building a row belongs to and what the row means
   group?: { key: string; label: string }; share?: number | null; share_basis?: string | null; note?: string | null;
   // where the row's money ends up in Value covered, and why when it is not what the coverage word suggests
-  value_kind?: "priced" | "partly" | "no_damage" | "not_priced" | "no_value"; value_note?: string;
+  value_kind?: "priced" | "partly" | "no_damage" | "not_priced" | "not_run" | "no_value"; value_note?: string;
   gap: {
     reason: string; own_words?: string | null; no_direct_damage?: boolean; source?: { label: string; path: string } | null;
     research?: { title: string; finding: string; link: string | null; where: string; repo: string; path: string }[]; occurrence: OccurrenceBucket | null; effect: string; basis: { label: string; path: string }[];
@@ -404,7 +404,7 @@ export interface TwinViewerManifest { twin_repo: string; twin_commit: string; th
 export interface FaqQuestion { id: string; q: string; updated: string | null; owner: string | null; answer: string[]; example: string | null; read_more: { label: string; path: string | null; href: string | null } | null }
 export interface Faq { sections: { title: string; questions: FaqQuestion[] }[]; n_questions: number; source: string; errors: string[] }
 
-export type ValueSplit = { priced: number; partly: number; no_damage: number; not_priced: number; basis: string; reason?: undefined } | { reason: string };
+export type ValueSplit = { priced: number; partly: number; no_damage: number; not_priced: number; not_run?: number; basis: string; reason?: undefined } | { reason: string };
 
 // what was done about a curve for a part that has none
 export type NoCurveNoteData = { status: "not_looked" | "named" | "searched" | "found" | "deferred" | "no_damage" | "elsewhere"; cell_says: string; source?: string; review?: string; review_source?: string; checked?: string };

@@ -129,10 +129,14 @@ def value_split(subs: list[dict[str, Any]], groups: list[list[str]] | None, stat
         if (s.get("gap") or {}).get("no_direct_damage"):
             return "no_damage"
         st = s.get("cell_state")
+        # a curve exists, but Hazard's pin leaves every one of this row's units out of its loss (hazard_use.for_cell)
+        left_out = {u for c in s.get("construction") or [] for u in (((c.get("production_use") or {}).get("hazard") or {}).get("excluded") or {})}
+        if st in PRICED_STATES and left_out and s.get("failure_unit_ids") and set(s["failure_unit_ids"]) <= left_out:
+            return "not_run"
         if s.get("cost_follows"):
             return "priced" if any_priced else "not_priced"
         return "priced" if st in PRICED_STATES else "partly" if st == "partial" else "not_priced"
-    out = {"priced": 0.0, "partly": 0.0, "no_damage": 0.0, "not_priced": 0.0}
+    out = {"priced": 0.0, "partly": 0.0, "no_damage": 0.0, "not_priced": 0.0, "not_run": 0.0}
     # where each row's money ends up, so a row's colour matches the bar: priced / partly / no_damage / not_priced,
     # or no_value for a row the budget gives no line of its own
     rows: dict[str, str] = {}

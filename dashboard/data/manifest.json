@@ -2669,9 +2669,9 @@
           "to_do": true,
           "done": {
            "status": "named",
-           "cell_says": "The cell says hail can damage the racking in extreme cases and left the question open in its workbook, waiting for a sourcing pass that never happened. No search is recorded; the only reason given is that it is small, with no number behind it (racking and trackers are about 12.5% of the plant's value).",
+           "cell_says": "The cell says hail can damage the racking in extreme cases, and its [workbook](docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx) left the question open, waiting for a search for sources that never happened. The only reason given is that the racking is small, with no number behind it (racking and trackers are about 12.5% of the plant's value).",
            "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L870",
-           "review": "SJ's 28 Oct list agrees hail on racking is not a priority. Logged as a Damage to-do: look for hail damage cases, or record a reasoned zero.",
+           "review": "Logged as a Damage to-do: look for hail damage cases, or record a reasoned zero.",
            "review_source": "Trails report, 1 Dec",
            "checked": "2026-12-01"
           }
@@ -2740,7 +2740,7 @@
           "to_do": false,
           "done": {
            "status": "no_damage",
-           "cell_says": "The workbook decides cables and trenches take no direct hail damage in a normal layout, unless cable runs unusually above ground. This is the team's judgment; no search is recorded.",
+           "cell_says": "The [workbook](docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx) decides cables and trenches take no direct hail damage in a normal layout, unless cables run unusually above ground. This is the team's judgment; no search is recorded.",
            "source": "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx · Hail_Solar_Coverage!C18",
            "checked": "2026-12-01"
           }
@@ -2788,7 +2788,7 @@
            "status": "named",
            "cell_says": "The write-up says exposed instruments can be damaged but are a small share of value. The coverage rule checks value before evidence, so a part judged small never gets a search; none is recorded.",
            "source": "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md#L873",
-           "review": "SJ's 28 Oct list also marks it not relevant for hail. Logged as a Damage to-do.",
+           "review": "Logged as a Damage to-do.",
            "review_source": "Trails report, 1 Dec",
            "checked": "2026-12-01"
           }
@@ -3005,18 +3005,18 @@
           "damage_call": "possible_no_curve",
           "color": "yellow",
           "condition": false,
-          "waiting": "Damage: to do · not researched",
+          "waiting": "Damage: no curve, withheld · Hazard not yet",
           "reason_codes": [],
           "review_basis": null,
           "curves": [],
-          "decided": false,
-          "to_do": true,
+          "decided": true,
+          "to_do": false,
           "done": {
-           "status": "named",
-           "cell_says": "An early version left the racking out because flood damages it through debris and fast water, not water depth, and put that work off until after the electrical parts. The current version dropped it from its list of open items; nobody looked for evidence.",
+           "status": "searched",
+           "cell_says": "The cell itself never searched: the [earlier version (v0.1)](docs/cells/flood_solar/archive/v0_1) left racking out because flood damages it through debris and fast water rather than water depth, planning to come back to it after the electrical parts, and the [current version (v1.0)](docs/cells/flood_solar/current) dropped that reminder.",
            "source": "docs/cells/flood_solar/basics/MODEL_REFERENCE.md#L67",
-           "review": "SJ's 28 Oct list ranks flood damage to racking as the first solar curve to build. One flooded plant in an IEA PVPS 2022 report had arrays broken by fast water and debris. Logged as a Damage to-do.",
-           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "review": "The Damage team then searched and found one flooded plant, described in three places (Shiradkar's 2019 IEEE paper and the IEA PVPS 2022 and 2025 reports built on it): fast water and debris broke steel racking at latitude tilt and uprooted its concrete foundations, while a 6° canal-top plant on an all-concrete structure had hardly any damage. None of them gives a water speed, a count of damaged racking or a cost, so there is nothing to build a curve from. The 2025 report had been in the repository since 10 Jul, but flood × solar never used it. Decision (1 Dec): withheld. Look again if Hazard adds water speed to its flood model, together with foundations.",
+           "review_source": "Damage team search, 30 Nov–1 Dec",
            "checked": "2026-12-01"
           }
          },
@@ -3212,10 +3212,10 @@
           "to_do": true,
           "done": {
            "status": "named",
-           "cell_says": "An early version left roads, access and fencing out as \"not always a replacement loss\". The current version mentions them in one line and gives no reason; nobody looked for evidence.",
+           "cell_says": "The [earlier version (v0.1)](docs/cells/flood_solar/archive/v0_1) listed roads, access and fencing as a minor part that flood can damage through fast water, erosion and debris, and noted the damage is often repairable or only blocks access, so it is not always a replacement loss. The [current version (v1.0)](docs/cells/flood_solar/current) keeps them in the same minor role and calls them reviewed, but does not repeat the reason; it may have carried the earlier judgment over, but nothing says so. Neither version records a search for evidence.",
            "source": "docs/cells/flood_solar/basics/MODEL_REFERENCE.md#L66",
-           "review": "A US court record (First Solar v. Zurich) describes flood damage to arrays, roads, fences and grading at a Georgia project, with one mixed dollar figure. Logged as a Damage to-do.",
-           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "review": "The Damage team's 30 Nov review found a US court record (First Solar v. Zurich) of flood damage to arrays, roads, fences and grading at a Georgia project, with one mixed dollar figure; the repository did not have it. The IEA PVPS 2025 report's flood chapter recommends drainage but describes no damage to roads or fences. Logged as a Damage to-do.",
+           "review_source": "30 Nov curve review, trails report and IEA PVPS 2025 (checked 1 Dec)",
            "checked": "2026-12-01"
           }
          },
@@ -3268,8 +3268,8 @@
         "agreed": 0,
         "total": 9,
         "conditional": 0,
-        "decided": 0,
-        "to_do": 2,
+        "decided": 1,
+        "to_do": 1,
         "agreed_value": 0.0,
         "problem": null
        }
@@ -3851,7 +3851,7 @@
           "to_do": false,
           "done": {
            "status": "named",
-           "cell_says": "The earlier workbook reviewed inverters and gave them no curve: wind damages them only if debris hits them or the enclosure is exposed. No search is recorded, and the current version has not confirmed this.",
+           "cell_says": "The [earlier workbook (docs r1)](docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx) reviewed this part and gave it no curve: wind damages them only if debris hits them or the enclosure is exposed. This is the team's judgment with no search recorded, and the [current version (docs r3)](docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json) has not confirmed it.",
            "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A8:F8",
            "checked": "2026-12-01"
           }
@@ -3874,7 +3874,7 @@
           "to_do": false,
           "done": {
            "status": "named",
-           "cell_says": "The earlier workbook says cables are damaged only after the structure collapses, so they get no wind curve of their own. No search is recorded, and the current version has not confirmed this.",
+           "cell_says": "The [earlier workbook (docs r1)](docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx) reviewed this part and gave it no curve: cables are damaged only after the structure collapses, so they get no wind curve of their own. This is the team's judgment with no search recorded, and the [current version (docs r3)](docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json) has not confirmed it.",
            "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A7:F7",
            "checked": "2026-12-01"
           }
@@ -3897,7 +3897,7 @@
           "to_do": false,
           "done": {
            "status": "named",
-           "cell_says": "The earlier workbook says the substation is not a first-order wind risk on a solar plant, to be revisited for tornado debris. No search is recorded, and the current version has not confirmed this.",
+           "cell_says": "The [earlier workbook (docs r1)](docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx) reviewed this part and gave it no curve: the substation is not a main wind risk on a solar plant, to be looked at again for tornado debris. This is the team's judgment with no search recorded, and the [current version (docs r3)](docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json) has not confirmed it.",
            "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A9:F9",
            "checked": "2026-12-01"
           }
@@ -3969,7 +3969,7 @@
           "to_do": false,
           "done": {
            "status": "no_damage",
-           "cell_says": "The earlier workbook says straight-line wind does not directly damage roads, fencing or drainage unless debris hits them. This is the team's judgment with no search recorded, and the current version has not confirmed it.",
+           "cell_says": "The [earlier workbook (docs r1)](docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx) reviewed this part and gave it no curve: straight-line wind does not directly damage roads, fencing or drainage unless debris hits them. This is the team's judgment with no search recorded, and the [current version (docs r3)](docs/cells/strong_wind_solar/current/strong_wind_solar__model_v1_0__docs_r3__curve_artifact.json) has not confirmed it.",
            "source": "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx · StrongWind_Coverage!A12:F12",
            "checked": "2026-12-01"
           }
@@ -4615,8 +4615,8 @@
            "status": "named",
            "cell_says": "The cell left the turbine out because it usually sits above the water, while saying that is not true in every layout. Its only search covered electrical parts, so the turbine, about two thirds of the farm's physical value, was never searched.",
            "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L182",
-           "review": "SJ's 28 Oct list names the tower as relevant but not yet found. The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
-           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "review": "The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
+           "review_source": "30 Nov curve review and trails report, 1 Dec",
            "checked": "2026-12-01"
           }
          },
@@ -4643,8 +4643,8 @@
            "status": "named",
            "cell_says": "The cell left the turbine out because it usually sits above the water, while saying that is not true in every layout. Its only search covered electrical parts, so the turbine, about two thirds of the farm's physical value, was never searched.",
            "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L182",
-           "review": "SJ's 28 Oct list names the tower as relevant but not yet found. The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
-           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "review": "The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
+           "review_source": "30 Nov curve review and trails report, 1 Dec",
            "checked": "2026-12-01"
           }
          },
@@ -4671,8 +4671,8 @@
            "status": "named",
            "cell_says": "The cell left the turbine out because it usually sits above the water, while saying that is not true in every layout. Its only search covered electrical parts, so the turbine, about two thirds of the farm's physical value, was never searched.",
            "source": "docs/cells/flood_wind/current/flood_wind__model_v1_0__docs_r1__curve_artifact.json#L182",
-           "review": "SJ's 28 Oct list names the tower as relevant but not yet found. The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
-           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "review": "The 30 Nov review found a lead: Vanneuville et al. 2006, a borrowed whole-turbine flood table. Logged as a Damage to-do.",
+           "review_source": "30 Nov curve review and trails report, 1 Dec",
            "checked": "2026-12-01"
           }
          },
@@ -4699,8 +4699,8 @@
            "status": "deferred",
            "cell_says": "Deferred by the written plan: flood damage by direct water first, scour separately (decision FWSE-D5). The work order puts foundations last, after a separate scour and erosion study.",
            "source": "docs/plans/flood_wind_shared_electrical/implementation_sequence.md#L29",
-           "review": "SJ's 28 Oct list names the foundation as relevant but not yet found. EPRI 2023 and an EIB 2024 guide list foundation scour as a flood risk, without numbers.",
-           "review_source": "Trails report, 1 Dec and 30 Nov curve review",
+           "review": "EPRI 2023 and an EIB 2024 guide list foundation scour as a flood risk, without numbers.",
+           "review_source": "30 Nov curve review",
            "checked": "2026-12-01"
           }
          },
@@ -5513,7 +5513,7 @@
           "to_do": true,
           "done": {
            "status": "named",
-           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "cell_says": "The [current version (v1.0)](docs/cells/wind_tornado_wind/current) treats these as minor parts, damaged only if the tornado's path crosses them, and gives them no default curve. A later [draft version (v2.0)](docs/cells/wind_tornado_wind/proposed) listed them as things to search for but never ran the search, saying their value and exposure must be split first. No search is recorded.",
            "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
            "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
            "review_source": "Trails report, 1 Dec",
@@ -5538,7 +5538,7 @@
           "to_do": true,
           "done": {
            "status": "named",
-           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "cell_says": "The [current version (v1.0)](docs/cells/wind_tornado_wind/current) treats these as minor parts, damaged only if the tornado's path crosses them, and gives them no default curve. A later [draft version (v2.0)](docs/cells/wind_tornado_wind/proposed) listed them as things to search for but never ran the search, saying their value and exposure must be split first. No search is recorded.",
            "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
            "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
            "review_source": "Trails report, 1 Dec",
@@ -5563,7 +5563,7 @@
           "to_do": true,
           "done": {
            "status": "named",
-           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "cell_says": "The [current version (v1.0)](docs/cells/wind_tornado_wind/current) treats these as minor parts, damaged only if the tornado's path crosses them, and gives them no default curve. A later [draft version (v2.0)](docs/cells/wind_tornado_wind/proposed) listed them as things to search for but never ran the search, saying their value and exposure must be split first. No search is recorded.",
            "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
            "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
            "review_source": "Trails report, 1 Dec",
@@ -5588,7 +5588,7 @@
           "to_do": true,
           "done": {
            "status": "named",
-           "cell_says": "The write-up treats these as secondary: damaged only if the tornado path crosses them. A later draft version listed them as search targets but ran no search, saying their value and exposure must be split first. No search is recorded.",
+           "cell_says": "The [current version (v1.0)](docs/cells/wind_tornado_wind/current) treats these as minor parts, damaged only if the tornado's path crosses them, and gives them no default curve. A later [draft version (v2.0)](docs/cells/wind_tornado_wind/proposed) listed them as things to search for but never ran the search, saying their value and exposure must be split first. No search is recorded.",
            "source": "docs/cells/wind_tornado_wind/current/wind_tornado_wind_curve_derivation_dossier_v1_0.md#L59",
            "review": "Hazard's old code priced the substation and civil works for tornadoes; the draft removed that. Logged as a Damage to-do.",
            "review_source": "Trails report, 1 Dec",

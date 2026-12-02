@@ -54,22 +54,44 @@ type ReviewDetails = { reviewer?: string; review_type?: string; condition?: stri
 type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string; call?: string };
 const CALL_WORD: Record<string, string> = { no_direct_damage: "no direct damage", withheld: "no curve, withheld" };
 type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string; status: "in_review"; date: string };
-type LogEntry = { id: string; date: string; actor: string; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
+type LogEntry = { id: string; date: string; actor: string; team?: string; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
 type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; waiting?: string | null; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
 const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix", to_do: "marked to do (not researched)" };
+// which review an event came from, when the log entry does not say: 19 Nov and 30 Nov were different reviews
+function reviewFrom(event: ReviewEvent): string | undefined {
+  // a cell declaration is what the cell's own files said when that version was released; nobody reviewed the part
+  if (event.review_type === "Cell declaration") return "From the cell's own files, written when this version was released (not a review)";
+  if (event.review_type) return event.review_type;
+  const source = event.source ?? "";
+  if (source.includes("2026-11-19_curve_status_matrix")) return "19 Nov status matrix: the Damage team's verdict from the 12 Nov review (v5: sources checked, curve challenged, Hazard's code read)";
+  if (source.includes("11/19 Damage Curve Review Meeting")) return "19 Nov review meeting (Damage and Hazard)";
+  if (source.includes("2026-11-19_hazard_team_actions")) return "19 Nov meeting: sent to Hazard";
+  if (source.startsWith("curve_reviews/")) return "30 Nov evidence-completeness review: searched for evidence the cell missed and tested the curve against real cases";
+  if (source.startsWith("24 Nov hail")) return "24 Nov hail × solar review";
+  return undefined;
+}
+// the 19 Nov matrix entries open with their own label; the review line above now says it
+const plainDiscussion = (text?: string) => text?.replace(/^19 Nov status matrix \([^)]*\):\s*/, "");
+const TEAM_ORDER: Record<string, number> = { Damage: 0, Hazard: 1 };
 function reviewEntries(cell: string, row: TeamRow, curveId?: string): LogEntry[] {
   const ids = curveId ? [curveId] : row.curves.length ? row.curves.map((curve) => curve.id) : [row.key];
   const kind = row.curves.length ? "curve" : "call";
   const events = REVIEW_LOG.events.filter((event) => event.cell === cell && event.kind === kind && ids.includes(event.id))
     .map((event) => ({ id: event.id, date: event.date, actor: event.reviewer ? `${event.reviewer} · ${event.team}` : event.team,
-      action: (REVIEW_ACTION[event.event] ?? event.event) + (event.call && CALL_WORD[event.call] ? ` · ${CALL_WORD[event.call]}` : ""), reviewType: event.review_type, condition: event.condition, discussion: event.discussion ?? event.note, modelPin: event.model_pin,
+      // a part with no curve is decided on, not accepted: there is no curve to accept
+      action: (event.call && event.event === "accepted" ? "decided" : REVIEW_ACTION[event.event] ?? event.event) + (event.call && CALL_WORD[event.call] && event.event !== "to_do" ? ` · ${CALL_WORD[event.call]}` : ""), reviewType: reviewFrom(event), condition: event.condition, discussion: plainDiscussion(event.discussion ?? event.note), modelPin: event.model_pin, team: event.team,
       nextAction: event.next_action, source: event.source, sourceUrl: event.source?.startsWith("https://") ? event.source : undefined }));
   const overrides = REVIEW_LOG.status_overrides.filter((item) => item.cell === cell && item.kind === kind && ids.includes(item.id))
     .map((item) => ({ id: item.id, date: item.date, actor: item.reviewer ?? "Owner", action: "reopened for review",
       reviewType: item.review_type, discussion: item.discussion ?? item.note ?? (item.source?.startsWith("https://") ? undefined : item.source), modelPin: item.model_pin,
       nextAction: item.next_action, source: item.source, sourceUrl: item.source?.startsWith("https://") ? item.source : undefined }));
-  return [...events, ...overrides].sort((a, b) => b.date.localeCompare(a.date));
+  // newest first; on the same day Damage's verdict comes before the ask to Hazard that followed it,
+  // and otherwise entries keep the log's order, the later one shown as newer (it also sets the colour)
+  const rank = (entry: LogEntry) => TEAM_ORDER[entry.team ?? ""] ?? 0;
+  return [...events, ...overrides].map((entry, order) => ({ entry, order }))
+    .sort((a, b) => b.entry.date.localeCompare(a.entry.date) || rank(b.entry) - rank(a.entry) || b.order - a.order)
+    .map(({ entry }) => entry);
 }
 function groupReviewEntries(entries: LogEntry[], showCurveId: boolean): (LogEntry & { ids: string[] })[] {
   const grouped: (LogEntry & { ids: string[] })[] = [];
@@ -88,13 +110,13 @@ function groupReviewEntries(entries: LogEntry[], showCurveId: boolean): (LogEntr
   }
   return grouped;
 }
-function ReviewLog({ id, label, entries, showCurveId, curveCount }: { id: string; label: string; entries: LogEntry[]; showCurveId: boolean; curveCount?: number }) {
+function ReviewLog({ id, label, entries, showCurveId, curveCount, repo, commit }: { id: string; label: string; entries: LogEntry[]; showCurveId: boolean; curveCount?: number; repo?: string; commit?: string }) {
   const grouped = groupReviewEntries(entries, showCurveId);
   return <div id={id} className="space-y-2 text-[12px]">
     <div className="font-medium break-words">{label}</div>
     {grouped.length ? <ol reversed className="ml-4 border-l border-border">
       {grouped.map((entry, index) => {
-        const tone = entry.action.startsWith("accepted") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
+        const tone = entry.action.startsWith("accepted") || entry.action.startsWith("decided") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
           : entry.action === "marked wrong" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
           : "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
         return <li key={`${entry.id}-${entry.date}-${entry.actor}-${index}`} className="relative pb-3 pl-6 last:pb-0">
@@ -109,7 +131,7 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount }: { id: string
             {entry.modelPin ? <div className="mt-0.5 break-all text-[10.5px] text-muted-foreground">{entry.modelPin}</div> : null}
             {entry.reviewType ? <div className="mt-0.5 text-[11px] text-muted-foreground">{entry.reviewType}</div> : null}
             {entry.condition ? <p className="mt-1 whitespace-pre-wrap break-words"><span className="font-medium">Condition:</span> {entry.condition}</p> : null}
-            {entry.discussion ? <p className="mt-1 whitespace-pre-wrap break-words">{entry.condition ? <span className="font-medium">Why: </span> : null}{entry.discussion}</p> : null}
+            {entry.discussion ? <p className="mt-1 whitespace-pre-wrap break-words">{entry.condition ? <span className="font-medium">Why: </span> : null}{withLinks(entry.discussion, repo, commit)}</p> : null}
             {entry.nextAction ? <p className="mt-1 break-words"><span className="font-medium">Next:</span> {entry.nextAction}</p> : null}
             {entry.sourceUrl ? <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-accent underline">Source</a> : null}
           </div>
@@ -234,11 +256,27 @@ const DONE_STATUS: Record<NoCurveNoteData["status"], string> = {
 function NoCurveNote({ done, label, repo, commit }: { done: NoCurveNoteData; label: string; repo: string; commit: string }) {
   const url = teamSourceUrl(repo, commit, done.source ?? null);
   return <div className="min-w-[1000px] border-b border-border/40 bg-muted/30 px-3 py-2 text-[12px] leading-snug" role="note" aria-label={`What was done about a curve for ${label}`}>
-    <p><span className="font-semibold">What was done: {DONE_STATUS[done.status]}.</span> {done.cell_says}
+    <p><span className="font-semibold">What was done: {DONE_STATUS[done.status]}.</span> {withLinks(done.cell_says, repo, commit)}
       {url ? <> <a href={url} target="_blank" rel="noopener noreferrer" className="text-accent underline hover:text-accent/80">Where the cell says this ↗</a></> : null}</p>
-    {done.review ? <p className="mt-1"><span className="font-medium">{done.review_source ?? "30 Nov curve review"}:</span> {done.review}</p> : null}
+    {done.review ? <p className="mt-1"><span className="font-medium">{done.review_source ?? "30 Nov curve review"}:</span> {withLinks(done.review, repo, commit)}</p> : null}
     {done.checked ? <p className="mt-1 text-[10.5px] text-muted-foreground">Read from the cell&apos;s files on {done.checked}.</p> : null}
   </div>;
+}
+// "[words](docs/path)" in a hand-written note or entry becomes a link to that file at the page's commit
+function withLinks(text: string, repo?: string, commit?: string): React.ReactNode[] {
+  const parts: React.ReactNode[] = [];
+  const pattern = /\[([^\]]+)\]\((docs\/[^)\s]+)\)/g;
+  let last = 0;
+  for (const match of text.matchAll(pattern)) {
+    parts.push(text.slice(last, match.index));
+    // a folder (no file extension) opens as a GitHub folder view
+    const isFolder = !/\.[A-Za-z0-9]+(#.*)?$/.test(match[2].split("/").pop() ?? "");
+    const url = repo && commit ? (isFolder ? `${repo}/tree/${commit}/${match[2]}` : teamSourceUrl(repo, commit, match[2])) : null;
+    parts.push(url ? <a key={match.index} href={url} target="_blank" rel="noopener noreferrer" className="text-accent underline hover:text-accent/80">{match[1]}</a> : match[1]);
+    last = (match.index ?? 0) + match[0].length;
+  }
+  parts.push(text.slice(last));
+  return parts;
 }
 function teamSourceUrl(repo: string, commit: string, source: string | null): string | null {
   if (!source) return null;
@@ -261,11 +299,11 @@ function dayMonth(iso: string): string {
   return d ? `${Number(d[3])} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(d[2]) - 1]}` : iso;
 }
 
-// the profile's value, in up to four parts that add up to all of it; a part under half a percent is left out
+// the profile's value, in up to five parts that add up to all of it; a part under half a percent is left out
 export function valueWords(v: ValueSplit | null | undefined, long = false): string {
   if (!v) return "no value budget for this asset";
   if (v.reason !== undefined) return v.reason;
-  const parts: [number, string][] = [[v.priced, "priced"], [v.partly, "partly priced"], [v.no_damage, "no direct damage"], [v.not_priced, "not priced"]];
+  const parts: [number, string][] = [[v.priced, "priced"], [v.partly, "partly priced"], [v.no_damage, "no direct damage"], [v.not_run ?? 0, "curve not run by Hazard"], [v.not_priced, "not priced"]];
   const shown = parts.filter(([n]) => n >= 0.005).map(([n, w]) => `${fmtPct(n)} ${w}`).join(" · ");
   return long ? `${shown} (${v.basis})` : shown;
 }
@@ -341,7 +379,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
   const valueSummary = valueSplit && "priced" in valueSplit
     ? ([
         [valueSplit.priced, "priced"], [valueSplit.partly, "partly priced"],
-        [valueSplit.no_damage, "assumed no direct damage"], [valueSplit.not_priced, "not priced"],
+        [valueSplit.no_damage, "assumed no direct damage"], [valueSplit.not_run ?? 0, "curve not run by Hazard"], [valueSplit.not_priced, "not priced"],
       ] as [number, string][]).filter(([share]) => share >= 0.005).map(([share, label]) => `${teamPct(share)} ${label}`).join(" · ")
     : valueSplit?.reason ?? "No value budget";
   return <div className="rounded-md border border-border bg-card p-3 text-[12px]">
@@ -350,7 +388,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <div><span className="text-[11px] text-muted-foreground">Team decision for this {openLog.key.startsWith("curve:") ? "curve" : openLog.key.startsWith("row:") ? "subsystem" : "cell"}</span><div className="mt-1"><span className={`inline-block rounded border px-1.5 py-0.5 text-[12px] ${openLog.color === "not_counted" ? "bg-muted" : TEAM_TILE[openLog.color]}`}>{openLog.color === "green" && openLog.condition ? `${CONDITION_MARK} ` : ""}{openLog.color === "yellow" && openLog.waiting ? openLog.waiting : reviewStatusWord(openLog.color, !!openLog.condition)}</span></div></div>
         </div>
-        <ReviewLog id={`review-log-${entryId}`} label={openLog.label} entries={openLog.entries} showCurveId={openLog.showCurveId} curveCount={openLog.curveCount} />
+        <ReviewLog id={`review-log-${entryId}`} label={openLog.label} entries={openLog.entries} showCurveId={openLog.showCurveId} curveCount={openLog.curveCount} repo={repo} commit={commit} />
         {assessment && openLog.key.startsWith("row:") && !openLog.curveCount
           // a decided part's own entry already says the cell's reviews did not grade it; say it only when there is none
           ? (openLog.entries.length ? null : <p className="border-t border-border pt-2 text-[12px] text-muted-foreground">This part has no curve; the cell&apos;s Damage reviews did not grade it.</p>)

@@ -871,6 +871,8 @@ def build(write: bool = True) -> dict[str, Any]:
                         x["value_note"] = f"shares one value line with {_join(others)}, which has a curve, so the line is partly priced"
                     elif k_ == "no_value":
                         x["value_note"] = "no value line of its own in the budget, so it adds nothing to the split"
+                    elif k_ == "not_run":
+                        x["value_note"] = "has a curve, but Hazard's model leaves it out, so it is not in Hazard's loss"
             vs = ({**split_, "basis": basis_words} if split_ else
                   {"reason": "no value budget for buildings yet" if aslug == "real_estate" else "no value budget for this asset"})
             cells[e.id]["value_split"] = vs
@@ -992,6 +994,8 @@ def build(write: bool = True) -> dict[str, Any]:
             sent = f"{fmt_pct(vs['priced'])} of {whose} value is priced" + (f", {fmt_pct(vs['partly'])} partly" if vs.get("partly", 0) >= 0.005 else "")
             if vs.get("no_damage", 0) >= 0.005:
                 sent += f"; {fmt_pct(vs['no_damage'])} is not damaged directly by this hazard"
+            if vs.get("not_run", 0) >= 0.005:
+                sent += f"; {fmt_pct(vs['not_run'])} has a curve that Hazard's model leaves out, so it is not in Hazard's loss"
             if vs.get("not_priced", 0) >= 0.005:
                 # the unpriced rows by name, when they add up to the split's own figure
                 rows_ = [s_ for s_ in (c_.get("subcomponents") or []) if s_["coverage"] == "gap" and not (s_.get("gap") or {}).get("no_direct_damage")
