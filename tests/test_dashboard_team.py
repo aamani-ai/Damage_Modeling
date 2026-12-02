@@ -99,3 +99,24 @@ def test_a_part_nobody_researched_is_a_damage_to_do_not_a_decision():
     assert team._waiting([todo], None) == "Damage: to do · not researched"
     # a later Hazard acceptance does not turn an unresearched part green
     assert team._color([todo, {"team": "Hazard", "event": "accepted", "date": "2026-12-02", "call": "withheld"}], False) == "yellow"
+
+
+def test_every_link_in_a_note_or_entry_points_at_a_file_or_folder_that_exists():
+    import json, re
+    root = Path(__file__).resolve().parents[1]
+    log = json.loads((root / "dashboard/data/team_review.json").read_text())
+    texts = [n.get(k, "") for n in log.get("no_curve_notes", []) for k in ("cell_says", "review")]
+    texts += [e.get("discussion") or "" for e in log["events"]]
+    paths = [m.group(1).split("#")[0] for t in texts for m in re.finditer(r"\]\((docs/[^)\s]+)\)", t)]
+    assert paths
+    assert all((root / p).exists() for p in paths), [p for p in paths if not (root / p).exists()]
+
+
+def test_a_curve_hazard_leaves_out_is_not_counted_as_priced():
+    from dashboard_build.parts import value_split
+    not_run = {"production_use": {"hazard": {"excluded": {"FS_FOUND": "velocity axis not carried"}}}}
+    subs = [{"key": "foundations", "share": 0.035, "cell_state": "curve", "failure_unit_ids": ["FS_FOUND"], "construction": [not_run]},
+            {"key": "inverters", "share": 0.045, "cell_state": "curve", "failure_unit_ids": ["FS_INV"], "construction": [not_run]}]
+    split = value_split(subs, None)
+    assert round(split["not_run"], 3) == 0.035 and round(split["priced"], 3) == 0.045
+    assert split["rows"] == {"foundations": "not_run", "inverters": "priced"}

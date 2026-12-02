@@ -116,19 +116,25 @@ def copies() -> tuple[dict[str, Any], ...]:
         if not isinstance(d, dict) or not d.get("cell_id"):
             continue
         merged: dict[tuple[Any, ...], dict[str, Any]] = {}
+        left_out: dict[tuple[Any, ...], dict[str, Any]] = {}
         for ref, path in where:
             for pin_oid, pin_path in pins_by_dir.get((ref, str(PurePosixPath(path).parent)), []):
                 try:
-                    found = _pin_values(json.loads(_blob(pin_oid)))
+                    pin = json.loads(_blob(pin_oid))
                 except ValueError:
                     continue
-                for v in found:  # one entry per distinct share, with every ref that holds it
+                for v in _pin_values(pin):  # one entry per distinct share, with every ref that holds it
                     merged.setdefault((v["unit"], v["share"], v["basis"], pin_path), {**v, "pin": pin_path, "refs": []})["refs"].append(ref)
+                # units the pin leaves out of Hazard's loss, with the pin's own reason
+                excluded = pin.get("excluded_units") if isinstance(pin, dict) else None
+                for unit, reason in (excluded.items() if isinstance(excluded, dict) else []):
+                    left_out.setdefault((unit, str(reason), pin_path), {"unit": unit, "reason": str(reason), "pin": pin_path, "refs": []})["refs"].append(ref)
         values = list(merged.values())
         main = sorted({p for r, p in where if r == "main"})
         out.append({"cell_id": d["cell_id"], "model": d.get("semantic_damage_model_version"), "docs": d.get("documentation_revision"),
                     "sha256": hashlib.sha256(raw).hexdigest(), "on_main": bool(main), "main_paths": main,
-                    "branches": sorted({r for r, _ in where if r != "main"}), "records": _records(d), "units": _units(d), "values": values})
+                    "branches": sorted({r for r, _ in where if r != "main"}), "records": _records(d), "units": _units(d), "values": values,
+                    "excluded": list(left_out.values())})
     return tuple(sorted(out, key=lambda c: (c["cell_id"], _model(c["model"]), _model(c["docs"]))))
 
 
@@ -345,9 +351,14 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
             why.append(words)
     # value shares: what Hazard's pins beside the artifacts its layers used multiply a unit's curve by
     used = {a["sha256"] for a in entry["artifacts"]}
+    excluded: dict[str, str] = {}
     for c in copies():
         if c["sha256"] not in used:
             continue
+        for x in c.get("excluded") or []:
+            if "main" in x["refs"] and x["unit"] not in excluded:
+                excluded[x["unit"]] = x["reason"]
+                sentences.append(f"Hazard's pin ({x['pin']}) leaves {x['unit']} out of its loss: {x['reason']}.")
         for v in c["values"]:
             declared = (shown.get("shares") or {}).get(v["unit"])
             row = {**v, "declared": declared, "where": _where_words("main" in v["refs"], sorted(r for r in v["refs"] if r != "main"))[0]}
@@ -363,4 +374,5 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
     sentences.append(f"How this is known: {how}.")  # Hazard-side record gaps (entry["notes"]) stay in the snapshot, not on the page
     sentences.append(checked)
     state = "differs" if why else "used"
-    return {"state": state, "sentences": sentences, "differences": why, "values": values, "value_mismatches": mismatches, "newer": newer}
+    return {"state": state, "sentences": sentences, "differences": why, "values": values, "value_mismatches": mismatches, "newer": newer,
+            "excluded": excluded}

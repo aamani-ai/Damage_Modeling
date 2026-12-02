@@ -32,7 +32,7 @@ const TEAM_COLORS: LegendItem[] = [
   { key: "team_gray", word: "Gray · not counted", meaning: "A supporting cost listed but excluded from the Team rollup: \u201cnot counted\u201d when its cost follows another part's modeled damage, \u201ccost unallocated · not counted\u201d when no curve in the cell carries it, so it is in no loss for that hazard." },
   { key: "damage_assessment", word: "Damage assessment", meaning: "Damage's screening conclusion for the whole tile, all its curves together: fine, conditional, not fine, or can't tell. Real-estate tiles show the conclusion for their own building type. It is not a decision on any single curve and does not itself mean the teams agreed." },
   { key: "open_subsystems", word: "Open subsystems", meaning: "Counted subsystems that are not fully agreed, including those in review, not started, or flagged. A subsystem is agreed only when every curve or subsystem decision in it is agreed." },
-  { key: "model_coverage", word: "Model coverage", meaning: "A separate value split: priced, partly priced, assumed no direct damage, and not priced. Assumed no direct damage is a cell decision, not proof that damage cannot happen." },
+  { key: "model_coverage", word: "Model coverage", meaning: "A separate value split: priced, partly priced, assumed no direct damage, curve not run by Hazard, and not priced. Assumed no direct damage is a cell decision, not proof that damage cannot happen. Curve not run by Hazard means Damage has a curve but Hazard's model leaves it out, so it is not in Hazard's loss." },
   { key: "no_budget", word: "No value budget", meaning: "The asset has no subsystem value shares, so a curve coverage percentage cannot be calculated. This does not mean there is no curve." },
 ];
 
