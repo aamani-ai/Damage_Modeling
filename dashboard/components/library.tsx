@@ -208,6 +208,20 @@ function damageVerdictWord(assessment: DamageAssessment): string {
   if (assessment.grade.startsWith("green")) return "fine for screening";
   return "no curve";
 }
+const usd = (v: number) => v >= 1e6 ? `$${(v / 1e6).toFixed(1)}M` : `$${Math.round(v).toLocaleString("en-US")}`;
+// What the "Asset value" percentages are shares of, kept to what a reader needs.
+function ValueBasis({ basis }: { basis: NonNullable<TeamCell["value_basis"]> }) {
+  const physicalShare = basis.installed_usd && basis.total_usd ? Math.round((basis.total_usd / basis.installed_usd) * 100) : null;
+  const plant = (basis.label ?? "").split(" (")[0].split(" · ")[0];
+  return <div className="basis-full space-y-1 rounded border border-border bg-card px-2.5 py-2 text-[12px] leading-snug">
+    {physicalShare && basis.installed_usd ? <p>The percentages are shares of the <strong>physical plant</strong>, {usd(basis.total_usd ?? 0)} ({plant}).
+      That is <strong>{physicalShare}% of the installed cost</strong> ({usd(basis.installed_usd)}); the other {100 - physicalShare}% (design, fees, grid upgrade)
+      is never lost.</p>
+      : <p>The percentages are shares of {basis.label}.</p>}
+    {basis.cell_lines.length ? <p>The cell itself uses different value shares:{" "}
+      {basis.cell_lines.map((l) => `${l.lines.replace(/ — listed as the cell gives them, not added up/, "").replace(/ %/g, "%")} (here ${Math.round(l.share * 1000) / 10}%)`).join("; ")}.</p> : null}
+  </div>;
+}
 // How many of the asset's parts this hazard can damage, and how many of those have a curve (and one Hazard uses).
 // A part's latest Damage decision wins over the cell's own call: a decided "no direct damage" is not damageable, a
 // withheld or to-do part is. Cost-only rows (fieldwork, unallocated cost) are not parts.
@@ -391,6 +405,7 @@ function TeamTile({ t, team, open, onClick, rc, tabIndex, onKey }: { t: LibraryT
 function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, entryId, currentPin }: { team: TeamCell; title: string; scopeLabel: string; href: string; repo: string; commit: string; valueSplit: ValueSplit | null | undefined; entryId: string; currentPin?: string | null }) {
   const [open, setOpen] = useState<string | null>(null);
   const [doneOpen, setDoneOpen] = useState<string | null>(null);
+  const [basisOpen, setBasisOpen] = useState(false);
   const [openLog, setOpenLog] = useState<ReviewSelection | null>(null);
   const logTrigger = useRef<HTMLButtonElement | null>(null);
   const showLog = (button: HTMLButtonElement, selection: ReviewSelection) => {
@@ -435,8 +450,11 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
     <div className="mb-2 flex items-center justify-between"><strong>{title}</strong><Link href={href} className="text-accent underline">Open Damage cell</Link></div>
     <div className="mb-2 flex flex-wrap gap-x-6 gap-y-1 rounded-md border border-border bg-muted/30 px-2 py-1.5">
       <p><strong>Review:</strong> {reviewSummary || "No counted subsystems"}</p>
-      <p><strong>Asset value:</strong> {valueSummary}</p>
+      <p className="flex items-center gap-1.5"><strong>Asset value:</strong> {valueSummary}
+        {team.value_basis ? <button type="button" onClick={() => setBasisOpen((v) => !v)} aria-expanded={basisOpen}
+          title="What these percentages are shares of" className={`flex h-5 w-5 items-center justify-center rounded-full border text-[11px] ${basisOpen ? "border-accent bg-accent text-white" : "border-border text-muted-foreground"}`}>?</button> : null}</p>
       <p><strong>Parts:</strong> {partsSummary(team)}</p>
+      {basisOpen && team.value_basis ? <ValueBasis basis={team.value_basis} /> : null}
     </div>
     <div className="overflow-x-auto">
     <div className="grid min-w-[1000px] gap-x-3 border-b border-border pb-1 font-semibold" style={{ gridTemplateColumns: TEAM_PANEL_COLUMNS }}>

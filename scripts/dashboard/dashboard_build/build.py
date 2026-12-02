@@ -885,7 +885,8 @@ def build(write: bool = True) -> dict[str, Any]:
             reference = {"label": f"{u['battery_enclosures']['count']} enclosures · {u['pcs']['count']} PCS · {fmt_usd_compact(fb_binding['reference_tiv_usd'])} reference value ({humanise(fb_binding.get('currency_basis'))})", "source": fb.artifact["value_linkage"]["value_binding_path"], "total_usd": fb_binding["reference_tiv_usd"]}
         elif view.get("budget"):
             reference = {"label": view["budget"]["label"], "source": view["budget"]["path"], "total_usd": view["budget"]["total_usd"],
-                         "note": view["budget"]["note"],
+                         "note": view["budget"]["note"], "installed_usd": view["budget"].get("installed_total_usd"),
+                         "physical_usd_per_kw": view["budget"].get("total_usd_per_kw"), "installed_usd_per_kw": view["budget"].get("installed_usd_per_kw"),
                          "also": {"label": "Hazard's settled reference", "link": hazard_main.lookup(SETTLED_REL)["link"]}}
         elif aslug == "substation" and sub_budget.get("available"):
             total = sum(float(r["amount_usd"]) for r in sub_budget["rows"] if r.get("amount_usd"))
