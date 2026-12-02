@@ -171,6 +171,19 @@ def _latest_events(events: list[dict]) -> dict[str, dict]:
     return latest
 
 
+def damage_calls() -> dict[tuple[str, str], str]:
+    """The Damage team's latest decision on each part with no curve, {(cell, part): "no_direct_damage" | "withheld"},
+    so the value split follows the team's decision over the cell's own call (a to-do keeps the earlier call)."""
+    out: dict[tuple[str, str], tuple[str, int, str]] = {}
+    for order, event in enumerate(load_json(REVIEW).get("events", [])):
+        if event.get("kind") != "call" or event.get("team") != "Damage" or event.get("event") == "to_do" or event.get("call") not in CALLS:
+            continue
+        key = (event["cell"], event["id"])
+        if key not in out or (event["date"], order) >= out[key][:2]:
+            out[key] = (event["date"], order, event["call"])
+    return {k: v[2] for k, v in out.items()}
+
+
 # What a team can decide about a part with no curve (JL, 1 Dec): it takes no direct damage from this hazard, or the
 # cell leaves it without a curve for a stated reason ("withheld", which is not zero).
 # what was done for a part with no curve, in the order the note's label reads

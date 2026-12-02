@@ -57,7 +57,7 @@ type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string;
 type LogEntry = { id: string; date: string; actor: string; team?: string; cellWide?: "green" | "yellow" | "red" | "grey"; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
 type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; waiting?: string | null; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
-const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix", to_do: "marked to do (not researched)" };
+const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "flagged", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix", to_do: "marked to do (not researched)" };
 // which review an event came from, when the log entry does not say: 19 Nov and 30 Nov were different reviews
 function reviewFrom(event: ReviewEvent): string | undefined {
   // a cell declaration is what the cell's own files said when that version was released; nobody reviewed the part
@@ -121,7 +121,7 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount, repo, commit }
             : entry.cellWide === "yellow" ? "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]"
             : entry.cellWide === "red" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]" : "border-gray-400 bg-gray-100 text-gray-700"}`
           : entry.action.startsWith("accepted") || entry.action.startsWith("decided") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
-          : entry.action === "marked wrong" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
+          : entry.action === "flagged" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
           : "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
         return <li key={`${entry.id}-${entry.date}-${entry.actor}-${index}`} className="relative pb-3 pl-6 last:pb-0">
           <span aria-hidden="true" className={`absolute -left-[17px] top-0 flex h-8 w-8 items-center justify-center rounded-full border-2 text-[13px] font-bold ${tone}`}>{grouped.length - index}</span>

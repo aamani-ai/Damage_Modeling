@@ -844,6 +844,10 @@ def build(write: bool = True) -> dict[str, Any]:
         # how much of the profile's value each hazard's curves price: priced · partly · no direct damage · not priced
         budget_total = (view.get("budget") or {}).get("total_usd") or (fb_binding["reference_tiv_usd"] if aslug == "bess" else None)
         basis_words = {"bess": "of the reference plant's value", "substation": "of the reference station's budget"}.get(aslug, "of the reference plant's physical value")
+        calls_ = team.damage_calls()
+        for x in view["subcomponents"]:
+            if (x.get("entry_id"), x["key"]) in calls_:
+                x["team_call"] = calls_[(x["entry_id"], x["key"])]
         for e in asset_entries:
             if e.kind == "gap":
                 continue
