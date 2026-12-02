@@ -120,3 +120,18 @@ def test_a_curve_hazard_leaves_out_is_not_counted_as_priced():
     split = value_split(subs, None)
     assert round(split["not_run"], 3) == 0.035 and round(split["priced"], 3) == 0.045
     assert split["rows"] == {"foundations": "not_run", "inverters": "priced"}
+
+
+def test_hazards_stand_in_curves_are_read_from_its_code():
+    import pytest
+    from dashboard_build import hazard_use
+    if hazard_use.hazard_main.repo() is None:
+        pytest.skip("no Hazard_modeling checkout with origin/main")
+    found = hazard_use.stand_ins("tropical_cyclone_wind_solar")
+    if not found:
+        pytest.skip("Hazard's main no longer names a stand-in for hurricane × solar")
+    # the tracker units run as the fixed-tilt response, and the satellite-data unit is inactive
+    assert "fixed-tilt module field" in found["PV_TRACKER_MODULE_FIELD"]
+    assert "fixed-tilt support structure" in found["PV_TRACKER_SBOS_ASSEMBLY"]
+    assert "inactive" in found["PV_PERRY_GROUND_FIXED_VISIBLE_MODULE_HARDWARE_SOURCE_UNIT"]
+    assert "PV_FIXED_TILT_MODULE_FIELD" not in found and hazard_use.stand_ins("flood_solar") == {}

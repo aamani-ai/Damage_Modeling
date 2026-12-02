@@ -58,7 +58,7 @@ export interface TeamCell {
     assessment?: { date: string; source: string; model_pin?: string; grade: string; verdict: string; finding: string; damage_side: string; hazard_side: string; scope?: string; previous?: Record<string, unknown> } } | null;
   rows: { key: string; label: string; share: number | null; wording: string; short?: string | null; done?: NoCurveNoteData | null; source: string | null;
           damage_call: "has_curve" | "possible_no_curve" | "no_direct_damage" | "not_damage_unit" | "unknown" | "partly_covered" | "cost_follows" | "cost_unallocated";
-          color: TeamColor; condition?: boolean; waiting?: string | null; reason_codes?: string[]; decided?: boolean; to_do?: boolean; review_basis?: "cell" | null; curves: { id: string; color: TeamColor; condition?: boolean; waiting?: string | null; review_basis?: "cell" | null; source: string | null }[] }[];
+          color: TeamColor; condition?: boolean; waiting?: string | null; reason_codes?: string[]; decided?: boolean; to_do?: boolean; review_basis?: "cell" | null; curves: { id: string; color: TeamColor; condition?: boolean; waiting?: string | null; review_basis?: "cell" | null; source: string | null; not_run?: string | null }[] }[];
 }
 
 export interface BuildCheck { id: string; name: string; ok: boolean; severity: "hard" | "data"; summary: string }

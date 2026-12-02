@@ -37,6 +37,13 @@ NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
       "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships"}
 
 
+def _not_used(construction: dict, curve_id: str) -> str | None:
+    """Why Hazard does not use this curve (hazard_use): its cell or binding is on no Hazard layer, its pin or code leaves
+    the curve's unit out, or the release Hazard runs lacks the curve. None when Hazard uses it, or it is not checked."""
+    hazard = (construction.get("production_use") or {}).get("hazard") or {}
+    return (hazard.get("excluded_curves") or {}).get(curve_id) or hazard.get("unused")
+
+
 def rollup(colors: list[str]) -> str:
     if "red" in colors:
         return "red"
@@ -293,7 +300,9 @@ def build(assets: dict, tiles: list[dict], library: list[dict]) -> None:
                                "condition": _conditional(events[key], curve_color),
                                "waiting": _waiting(events[key], override_items.get(key)) if curve_color == "yellow" else None,
                                "review_basis": review_basis,
-                               "source": next((c["artifact"] for c in sub.get("construction", []) if c["curve_id"] == cid), None)})
+                               "source": next((c["artifact"] for c in sub.get("construction", []) if c["curve_id"] == cid), None),
+                               # the curve exists, but Hazard's model never runs it (hazard_use.for_cell): why, or None
+                               "not_run": next((_not_used(c, cid) for c in sub.get("construction", []) if c["curve_id"] == cid), None)})
             gap = sub.get("gap") or {}
             if sub["entry_id"] == "hail_solar" and sub["key"] in hail:
                 wording, source = hail[sub["key"]]
