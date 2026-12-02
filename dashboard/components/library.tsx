@@ -54,7 +54,7 @@ type ReviewDetails = { reviewer?: string; review_type?: string; condition?: stri
 type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string; call?: string };
 const CALL_WORD: Record<string, string> = { no_direct_damage: "no direct damage", withheld: "no curve, withheld" };
 type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string; status: "in_review"; date: string };
-type LogEntry = { id: string; date: string; actor: string; team?: string; cellWide?: boolean; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
+type LogEntry = { id: string; date: string; actor: string; team?: string; cellWide?: "green" | "yellow" | "red" | "grey"; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
 type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; waiting?: string | null; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
 const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix", to_do: "marked to do (not researched)" };
@@ -116,8 +116,10 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount, repo, commit }
     <div className="font-medium break-words">{label}</div>
     {grouped.length ? <ol reversed className="ml-4 border-l border-border">
       {grouped.map((entry, index) => {
-        // a whole-cell grade sits in the timeline greyed: it grades the cell, not this target, and sets no colour
-        const tone = entry.cellWide ? "border-gray-400 bg-gray-100 text-gray-700"
+        // a whole-cell grade takes its grade's colour with a dashed ring: it grades the cell, not this target, and sets no colour
+        const tone = entry.cellWide ? `border-dashed ${entry.cellWide === "green" ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
+            : entry.cellWide === "yellow" ? "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]"
+            : entry.cellWide === "red" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]" : "border-gray-400 bg-gray-100 text-gray-700"}`
           : entry.action.startsWith("accepted") || entry.action.startsWith("decided") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
           : entry.action === "marked wrong" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
           : "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
@@ -232,14 +234,19 @@ function cellWideEntries(assessment: DamageAssessment, entries: LogEntry[], scop
   return [assessment, ...(previous ? [previous] : [])]
     .filter((record) => !entries.some((entry) => entry.date === record.date && entry.source === record.source))
     .map((record) => ({
-      id: `cell:${record.date}`, date: record.date, actor: "Damage", cellWide: true,
+      id: `cell:${record.date}`, date: record.date, actor: "Damage", cellWide: cellWideTone(record),
       action: `cell-wide grade: ${damageVerdictWord(record)}`,
-      reviewType: `Whole-cell grade (${scopeLabel}): it covers the cell's curves together, not this ${target} alone, and does not set this colour`,
+      reviewType: `Cell view (${scopeLabel}): a grade for the cell's curves together, not this ${target} alone; it does not set this colour`,
       // the verdict's note on the old review page's state is about the page, not the curves
       discussion: `Verdict: ${record.verdict.replace(/\s*\(page frozen[^)]*\)/, "")}${record.finding ? `\n${record.finding}` : ""}`,
       modelPin: record.model_pin ? `${record.model_pin}${currentPin && record.model_pin !== currentPin ? " · earlier model" : ""}` : undefined,
       source: record.source,
     }));
+}
+function cellWideTone(record: DamageAssessment): "green" | "yellow" | "red" | "grey" {
+  if (record.grade.startsWith("red")) return "red";
+  if (record.grade.startsWith("amber") || /once .*reviewed/i.test(record.verdict)) return "yellow";
+  return record.grade.startsWith("green") ? "green" : "grey";
 }
 // newest first; on the same day a target's own entries come before the whole-cell grade
 function withCellWide(entries: LogEntry[], extra: LogEntry[]): LogEntry[] {
