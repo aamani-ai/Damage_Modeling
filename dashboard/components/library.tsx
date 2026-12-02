@@ -54,7 +54,7 @@ type ReviewDetails = { reviewer?: string; review_type?: string; condition?: stri
 type ReviewEvent = ReviewDetails & { cell: string; kind: "curve" | "call"; id: string; event: string; team: string; date: string; call?: string };
 const CALL_WORD: Record<string, string> = { no_direct_damage: "no direct damage", withheld: "no curve, withheld" };
 type ReviewOverride = ReviewDetails & { cell: string; kind: "curve"; id: string; status: "in_review"; date: string };
-type LogEntry = { id: string; date: string; actor: string; team?: string; cellWide?: boolean; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
+type LogEntry = { id: string; date: string; actor: string; team?: string; cellWide?: "green" | "yellow" | "red" | "grey"; action: string; reviewType?: string; condition?: string; discussion?: string; nextAction?: string; source?: string; sourceUrl?: string; modelPin?: string };
 type ReviewSelection = { key: string; label: string; color: TeamColor; condition?: boolean; waiting?: string | null; entries: LogEntry[]; showCurveId: boolean; curveCount?: number };
 const REVIEW_LOG = teamReview as { events: ReviewEvent[]; status_overrides: ReviewOverride[] };
 const REVIEW_ACTION: Record<string, string> = { accepted: "accepted", accepted_with_condition: "accepted with condition", wrong: "marked wrong", review_started: "started review", question: "asked a question", problem: "reported a problem", fix_posted: "posted a fix", to_do: "marked to do (not researched)" };
@@ -116,8 +116,10 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount, repo, commit }
     <div className="font-medium break-words">{label}</div>
     {grouped.length ? <ol reversed className="ml-4 border-l border-border">
       {grouped.map((entry, index) => {
-        // a whole-cell grade sits in the timeline greyed: it grades the cell, not this target, and sets no colour
-        const tone = entry.cellWide ? "border-gray-400 bg-gray-100 text-gray-700"
+        // a whole-cell grade takes its grade's colour with a dashed ring: it grades the cell, not this target, and sets no colour
+        const tone = entry.cellWide ? `border-dashed ${entry.cellWide === "green" ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
+            : entry.cellWide === "yellow" ? "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]"
+            : entry.cellWide === "red" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]" : "border-gray-400 bg-gray-100 text-gray-700"}`
           : entry.action.startsWith("accepted") || entry.action.startsWith("decided") ? "border-[var(--team-green-text)] bg-[var(--team-green)] text-[var(--team-green-text)]"
           : entry.action === "marked wrong" || entry.action === "reported a problem" ? "border-[var(--team-red-text)] bg-[var(--team-red)] text-[var(--team-red-text)]"
           : "border-[var(--team-yellow-text)] bg-[var(--team-yellow)] text-[var(--team-yellow-text)]";
@@ -206,6 +208,24 @@ function damageVerdictWord(assessment: DamageAssessment): string {
   if (assessment.grade.startsWith("green")) return "fine for screening";
   return "no curve";
 }
+// How many of the asset's parts this hazard can damage, and how many of those have a curve (and one Hazard uses).
+// A part's latest Damage decision wins over the cell's own call: a decided "no direct damage" is not damageable, a
+// withheld or to-do part is. Cost-only rows (fieldwork, unallocated cost) are not parts.
+function partsSummary(team: TeamCell): string {
+  const parts = team.rows.filter((row) => !["cost_unallocated", "cost_follows", "not_damage_unit"].includes(row.damage_call ?? ""));
+  const call = (row: TeamCell["rows"][number]) => {
+    const w = row.waiting ?? "";
+    if (/no direct damage/.test(w) || row.damage_call === "no_direct_damage") return "none";
+    if (row.curves.length || /withheld|to do/.test(w) || ["possible_no_curve", "partly_covered", "has_curve"].includes(row.damage_call ?? "")) return "damage";
+    return "unknown";
+  };
+  const damaged = parts.filter((row) => call(row) === "damage");
+  const withCurve = damaged.filter((row) => row.curves.length);
+  const used = withCurve.filter((row) => row.curves.some((curve) => !curve.not_run));
+  const unknown = parts.filter((row) => call(row) === "unknown").length;
+  return `${damaged.length} of ${parts.length} can be damaged · ${withCurve.length} of those ${damaged.length} have a curve`
+    + (used.length !== withCurve.length ? ` (${used.length} used by Hazard)` : "") + (unknown ? ` · ${unknown} not decided` : "");
+}
 // The cell's whole-cell Damage grades (19 Nov, 30 Nov) as entries of a target's own timeline, greyed and labelled:
 // they grade the cell's curves together, not this target, and never set its colour. A grade the target already has
 // its own entry for (same date and source) is not repeated.
@@ -214,14 +234,19 @@ function cellWideEntries(assessment: DamageAssessment, entries: LogEntry[], scop
   return [assessment, ...(previous ? [previous] : [])]
     .filter((record) => !entries.some((entry) => entry.date === record.date && entry.source === record.source))
     .map((record) => ({
-      id: `cell:${record.date}`, date: record.date, actor: "Damage", cellWide: true,
+      id: `cell:${record.date}`, date: record.date, actor: "Damage", cellWide: cellWideTone(record),
       action: `cell-wide grade: ${damageVerdictWord(record)}`,
-      reviewType: `Whole-cell grade (${scopeLabel}): it covers the cell's curves together, not this ${target} alone, and does not set this colour`,
+      reviewType: `Cell view (${scopeLabel}): a grade for the cell's curves together, not this ${target} alone; it does not set this colour`,
       // the verdict's note on the old review page's state is about the page, not the curves
       discussion: `Verdict: ${record.verdict.replace(/\s*\(page frozen[^)]*\)/, "")}${record.finding ? `\n${record.finding}` : ""}`,
       modelPin: record.model_pin ? `${record.model_pin}${currentPin && record.model_pin !== currentPin ? " · earlier model" : ""}` : undefined,
       source: record.source,
     }));
+}
+function cellWideTone(record: DamageAssessment): "green" | "yellow" | "red" | "grey" {
+  if (record.grade.startsWith("red")) return "red";
+  if (record.grade.startsWith("amber") || /once .*reviewed/i.test(record.verdict)) return "yellow";
+  return record.grade.startsWith("green") ? "green" : "grey";
 }
 // newest first; on the same day a target's own entries come before the whole-cell grade
 function withCellWide(entries: LogEntry[], extra: LogEntry[]): LogEntry[] {
@@ -411,6 +436,7 @@ function TeamPanel({ team, title, scopeLabel, href, repo, commit, valueSplit, en
     <div className="mb-2 flex flex-wrap gap-x-6 gap-y-1 rounded-md border border-border bg-muted/30 px-2 py-1.5">
       <p><strong>Review:</strong> {reviewSummary || "No counted subsystems"}</p>
       <p><strong>Asset value:</strong> {valueSummary}</p>
+      <p><strong>Parts:</strong> {partsSummary(team)}</p>
     </div>
     <div className="overflow-x-auto">
     <div className="grid min-w-[1000px] gap-x-3 border-b border-border pb-1 font-semibold" style={{ gridTemplateColumns: TEAM_PANEL_COLUMNS }}>

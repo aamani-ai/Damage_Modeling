@@ -148,3 +148,12 @@ def test_battery_wildfire_repair_sensitivity_curves_are_read_as_not_run():
     if not found:
         pytest.skip("Hazard's battery wildfire scenarios not found on any ref")
     assert set(found) == {"BWF01_ENC_noncell_repair_sensitivity_electronics_ordinal"}
+
+
+def test_a_shared_value_line_hazard_prices_none_of_is_not_partly_priced():
+    from dashboard_build.parts import value_split
+    unused = {"production_use": {"hazard": {"unused": "No map layer in Hazard uses this cell yet"}}}
+    subs = [{"key": "collection", "share": 0.044, "cell_state": "withheld"},
+            {"key": "gsu", "share": None, "cell_state": "curve", "failure_unit_ids": ["GSU"], "construction": [unused]}]
+    split = value_split(subs, [["collection", "gsu"]])
+    assert round(split["not_run"], 3) == 0.044 and split["partly"] == 0

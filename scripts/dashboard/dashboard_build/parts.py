@@ -150,7 +150,8 @@ def value_split(subs: list[dict[str, Any]], groups: list[list[str]] | None, stat
         group = next((g for g in (groups or []) if key in g), [key])
         seen.update(group)
         kinds = {kind(by_key[k]) for k in group if k in by_key}
-        k = kinds.pop() if len(kinds) == 1 else "partly"
+        # a line Hazard prices none of (one row's curve it does not use, the others with no curve) is not "partly priced"
+        k = kinds.pop() if len(kinds) == 1 else "not_run" if "not_run" in kinds and kinds <= {"not_run", "not_priced"} else "partly"
         for k_ in group:
             rows[k_] = k
         share = float(s["share"])
