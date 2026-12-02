@@ -130,7 +130,10 @@ def value_split(subs: list[dict[str, Any]], groups: list[list[str]] | None, stat
         return None
     any_priced = any(s.get("cell_state") in ("curve", "whole", "partial") for s in subs)
     def kind(s: dict[str, Any]) -> str:
-        if (s.get("gap") or {}).get("no_direct_damage"):
+        # the Damage team's latest decision on a part with no curve wins over the cell's own call (team.damage_calls)
+        if not s.get("curve_ids") and s.get("team_call") == "withheld":
+            return "not_priced"
+        if (s.get("gap") or {}).get("no_direct_damage") or (not s.get("curve_ids") and s.get("team_call") == "no_direct_damage"):
             return "no_damage"
         st = s.get("cell_state")
         # a curve exists, but Hazard's pin leaves every one of this row's units out of its loss (hazard_use.for_cell)

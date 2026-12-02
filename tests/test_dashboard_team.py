@@ -157,3 +157,12 @@ def test_a_shared_value_line_hazard_prices_none_of_is_not_partly_priced():
             {"key": "gsu", "share": None, "cell_state": "curve", "failure_unit_ids": ["GSU"], "construction": [unused]}]
     split = value_split(subs, [["collection", "gsu"]])
     assert round(split["not_run"], 3) == 0.044 and split["partly"] == 0
+
+
+def test_the_damage_teams_call_on_a_no_curve_part_sets_its_value_split():
+    from dashboard_build.parts import value_split
+    subs = [{"key": "inverters", "share": 0.045, "cell_state": "gap", "gap": {"no_direct_damage": True}, "team_call": "withheld"},
+            {"key": "foundations", "share": 0.035, "cell_state": "gap", "gap": {"no_direct_damage": True}, "team_call": "no_direct_damage"},
+            {"key": "rotor", "share": 0.2, "cell_state": "withheld", "team_call": "no_direct_damage"}]
+    split = value_split(subs, None)
+    assert split["rows"] == {"inverters": "not_priced", "foundations": "no_damage", "rotor": "no_damage"}
