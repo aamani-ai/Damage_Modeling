@@ -124,7 +124,7 @@ first.
 **If chosen:** the dashboard build adds a value-weighted rollup beside the part counts; the catalogue's coverage map
 and the team view's box tile show the profile. No curve changes.
 
-**Ruling:** ______
+**Ruling:** (c), modified: split "not priced" into withheld · no damage expected · support cost. See §8. (JL, 10 Dec 2026)
 
 ### J2 · Should T4 be split so the far edge shows?
 
@@ -146,7 +146,7 @@ and Sarasi already hold. Not yet known: how many will come out *bounded*. Only t
 `plain.py` gain two phrases ("our judgment, within a published range" and "our judgment, placeholder"). Curves keep
 their numbers and versions.
 
-**Ruling:** ______
+**Ruling:** (c), modified: four kinds (bounded · form only · placeholder · owner rule). See §8. (JL, 10 Dec 2026)
 
 ### J3 · Which internal categories go forward for the shared vocabulary?
 
@@ -174,7 +174,7 @@ not ours.
 
 **If chosen:** a crosswalk table added to the tier guide; nothing on the platform changes until Shruti's review.
 
-**Ruling:** ______
+**Ruling:** (b), provisional, with three notes for SM's review. See §8. (JL, 10 Dec 2026)
 
 ### J4 · Fix the recording gaps now, or as each cell is next revised?
 
@@ -189,7 +189,7 @@ do not need roles (they use the catalogue's part tiers), but a rule based on rol
 **Recommendation:** (b). Backfilling now means re-releasing 7 curve files with no change in any number. Revisit if a
 role-based rule is ruled.
 
-**Ruling:** ______
+**Ruling:** (b). (JL, 10 Dec 2026)
 
 ### J5 · When does a grade count as read by a person?
 
@@ -204,7 +204,7 @@ per part (green, yellow, red). Should the tier word be part of that review?
 **Recommendation:** (b). One review, one colour, no new process; it also answers Sarasi's "where does each curve
 stand" from the same screen.
 
-**Ruling:** ______
+**Ruling:** (b), with two notes: the colour still means "usable"; "read" means checked against written rules. See §8. (JL, 10 Dec 2026)
 
 ## 6. Not decided here
 

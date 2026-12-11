@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-10-20
-updated: 2026-12-01
+updated: 2026-12-10
 status: active
 scope: The branch register — every branch of aamani-ai/Damage_Modeling with who created it, when, when it was last touched, how it stands against main and what should happen to it — plus the branch policy proposed for the owner's confirmation. Refreshed with scripts/reference_helpers/branch_register.py in the same commit as any branch action.
 -->
@@ -58,9 +58,11 @@ The same push also corrects withheld wind-farm fieldwork and transport rows: the
 
 On 2026-12-01 the owner requested another push of the Team view refinements: distinguish included from unallocated support costs across cells, show the curve symbol as a letter O, define every damage/cost label, and replace the misleading workbook-mapping placeholder with verified workbook or catalogue notes. The local dashboard build and lint passed before this push.
 
+On 2026-12-10 JL ruled on the five questions in DP's evidence-tier review. The rulings and JL's response (section 8) went in on `jl/evidence-tier-rulings` (**PR #29**, merged as `b23cf64`), and the five inline ruling lines followed on `jl/evidence-tier-ruling-lines` (**PR #30**). Both are documentation only. Their branches are to be deleted on GitHub: the agent session could not delete remote branches.
+
 | Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
 |---|---|---|---|---|---|---|
-| `dashboard-team-view` = `origin/dashboard-team-view` | The 1 December Team view status and source-note refinements | 2026-11-24 · 2026-12-01 | 35 / 0 | no | 143 | Pushed for Damage team review on the owner's instruction; keep open. |
+| `origin/dashboard-team-view` | `90b94b5`, Hazard's 2 Dec review logged in the Team view | 2026-11-24 · 2026-12-03 | 1 / 3 | **PR #28** merged on 2026-12-02 (`b947a6a`); `90b94b5` is not on `main` yet | — | Keep open until `90b94b5` is merged into `main` (the flood × wind farm Hazard entry and a pull request are pending JL's decision). |
 | `origin/deploy/damage-curves` | `a4867ec` | 2026-10-22 · 2026-11-14 | 0 / 2 | yes | 0 | Deployment pointer; it has not received the hail × solar r10 release. |
 
 *"Behind" is left blank for Jung A's rows because `main` moved by six merge commits on 2026-10-20; the script
@@ -73,6 +75,8 @@ merged 2026-06-25); #2, #3, #4, #5 and #6 merged 2026-10-20 (below); #7 closed w
 
 | When | Branch | What happened |
 |---|---|---|
+| 2026-12-10 | `jl/evidence-tier-ruling-lines` — **PR #30**, the five inline ruling lines in the evidence-tier review | Merged into `main` on JL's word; delete the branch on GitHub (the agent session could not) |
+| 2026-12-10 | `jl/evidence-tier-rulings` — **PR #29**, JL's rulings table and response (section 8) in the evidence-tier review | Merged into `main` as merge commit `b23cf64` on JL's word; delete the branch on GitHub (the agent session could not) |
 | 2026-10-23 | `deploy/damage-curves` — **PR #10**, the hosting setup (`DCD-D36`) | Merged into `main` as merge commit `54bcf28` on the owner's word ("Merge PR #10 into main with a merge commit and keep the deploy/damage-curves branch"); the branch kept as the deploy trigger, the one exception to the branch policy |
 | 2026-10-22 | `dashboard` — **PR #9**, the preview build's source links stay inside the repository | Merged into `main` as merge commit `01dbf18` on the owner's word ("Merge PR #9 first"); branch deleted on `origin` and locally under the branch policy |
 | 2026-10-22 | `dashboard` — **PR #8**, the damage-curve dashboard's iterations 2 and 3, accepted by the owner on the running app (`DCD-D35`) | Merged into `main` as merge commit `85aedf6`, which keeps every commit the review records name; branch deleted on `origin` and locally under the branch policy; the next dashboard iteration starts a new `dashboard` from `main` (`DCD-D25`) |
