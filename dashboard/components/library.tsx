@@ -114,6 +114,7 @@ function ReviewLog({ id, label, entries, showCurveId, curveCount, repo, commit }
   const grouped = groupReviewEntries(entries, showCurveId);
   return <div id={id} className="space-y-2 text-[12px]">
     <div className="font-medium break-words">{label}</div>
+    <p className="text-[11px] text-muted-foreground">Each entry below is one team&apos;s own decision. The tile colour combines the latest decision from each team.</p>
     {grouped.length ? <ol reversed className="ml-4 border-l border-border">
       {grouped.map((entry, index) => {
         // a whole-cell grade takes its grade's colour with a dashed ring: it grades the cell, not this target, and sets no colour

@@ -5590,6 +5590,19 @@
       "source": "https://github.com/aamani-ai/Hazard_Modeling/blob/a367db21f8a2a39b3c268d3794c03f548d4cc59f/docs/reviews/2026-11-24_damage_curve_review/flood_x_substation/20261202_flood_substation_review.pdf",
       "discussion": "Hazard scores every year deeper than 10 ft as $0 with a tag, which this cell's own text allows (derivation L27, metadata L15) and the 30 Nov condition forbids (FSS-1); 11,060 of 13,085 river cells are tagged. Most of those deep years come from stand-in stations Hazard places in river channels (FSS-2). On the curve: Entergy's estimates are 2-3x higher at 4-8 ft and FEMA never used this table for losses, so it is probably low (FSS-3); the fresh-water table is reused for coastal surge (FSS-4).",
       "next_action": "Hazard: add a siting screen first, then show deep or missing depths as lower bounds, never $0. Damage: choose an interim rule above 10 ft (15% floor, a 15-100% range, or withhold) and rewrite derivation L27 and metadata L15 to match; consider a curve built from components; add Entergy and Williams to the source register with page and table locators (FSS-9)."
+    },
+    {
+      "cell": "flood_wind",
+      "kind": "curve",
+      "id": "FW_HAZUS_2_1_SUBSTATION_SCREENING_PWL",
+      "event": "question",
+      "model_pin": "flood_wind@model_v1_0__docs_r1",
+      "team": "Hazard",
+      "date": "2026-12-02",
+      "review_type": "Hazard review, 2 Dec (part 1 of the orange-ringed pairs)",
+      "source": "https://github.com/aamani-ai/Hazard_Modeling/blob/a367db21f8a2a39b3c268d3794c03f548d4cc59f/docs/reviews/2026-11-24_damage_curve_review/2026-12-02_damage_curve_review_pt1.md?plain=1#L469",
+      "discussion": "Hazard reviewed this curve under flood x substation, which uses the same curve, and says findings 4 and 5 and the test gap apply here too. Finding 4: the curve is probably low; Entergy's estimates are 2-3x higher at 4-8 ft and FEMA never used this table for losses (FSS-3). Finding 5: a fresh-water curve is reused for salt water; flood x substation applies it to coastal surge while this cell allows fresh water only, so the two cells have different rules for one curve (FSS-4). Test gap: the known-answer tests check the curve, not what a withheld value does inside Hazard's yearly sum (FSS-8).",
+      "next_action": "Damage: settle the curve level and salt water once for both cells, ideally with a curve built from components (switchgear, transformers, control house, cable). Both teams: add a known-answer test through Hazard's yearly path. Hazard: repin and relabel once Damage settles the curve."
     }
   ],
   "cell_reviews": [
