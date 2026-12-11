@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-10
 status: active
 scope: Reasoning node — what the evidence-tier system (T1–T4, in use since June 2026) gets right and wrong, and what to change so every curve and every hazard × asset box can say the nature of its support in one word. For Jung A to rule (J1–J5). Promotion target: docs/plans/damage_curve_dashboard/decisions.md (team view and words) and docs/extra/damage_curve_skill/02_design_guides/PARAMETER_TIER_AND_RATIONALE.md (the tier rules).
 -->
@@ -10,6 +10,7 @@ scope: Reasoning node — what the evidence-tier system (T1–T4, in use since J
 
 > **Status: active.** Iteration 1, 4 December 2026, written for **Jung A** to read and rule. Nothing in the curves,
 > catalogue or dashboard has changed. Every number below comes from the scripts in [`evidence/`](evidence/).
+> Rulings added 10 December 2026: section 7, with the reasoning in section 8.
 
 **Starting problem.** At the 3 December Risk Modeling Call the team asked for one plain category per damage curve
 that says what its support is (taken from a study, derived, a proxy, or our own judgment). This repository has graded
@@ -220,11 +221,68 @@ stand" from the same screen.
 
 | ID | Question | Recommendation | Jung A's ruling | Date |
 |---|---|---|---|---|
-| J1 | One word per hazard × asset box | (c) value profile, (b) as the one-word summary | | |
-| J2 | Split T4 | (c) qualifier: bounded or placeholder | | |
-| J3 | Shared vocabulary | (b) sourced · derived · assumed · not priced | | |
-| J4 | Recording gaps | (b) as each cell is revised | | |
-| J5 | When a grade counts as read | (b) inside the team view's review | | |
+| J1 | One word per hazard × asset box | (c) value profile, (b) as the one-word summary | (c), modified: split "not priced" into withheld · no damage expected · support cost (see §8) | 2026-12-10 |
+| J2 | Split T4 | (c) qualifier: bounded or placeholder | (c), modified: four kinds (bounded · form only · placeholder · owner rule) (see §8) | 2026-12-10 |
+| J3 | Shared vocabulary | (b) sourced · derived · assumed · not priced | (b), provisional, with three notes for SM's review (see §8) | 2026-12-10 |
+| J4 | Recording gaps | (b) as each cell is revised | (b) | 2026-12-10 |
+| J5 | When a grade counts as read | (b) inside the team view's review | (b), with two notes (see §8) | 2026-12-10 |
+
+## 8. JL's response (10 Dec 2026)
+
+Thank you for this. The measurements and the diagnosis hold up, and I agree with R1–R5 and with leaving section 6
+open. Below is where I'd draw the lines differently.
+
+**J1 · Split "not priced".** It mixes three things that need different next steps: *withheld* (damage possible, no
+curve yet → research), *no damage expected* (judged zero in the team view → nothing to do) and *support cost* (the
+12% replacement-support share → DP's decision). Hail × solar would read: 33% published · 50% withheld · 5% no damage
+expected · 12% support cost. Clients can see the simpler "not priced" vs "no damage expected". The profile measures
+coverage, not loss. Value shares don't need a tier. They should match the value list or carry a written reason.
+
+**J2 · Four kinds of T4, not two.** Under bounded/placeholder, 75 of the 79 T4 numbers come out placeholder, and
+section 4's wind × tornado example ("within a published form") fits neither. Proposed kinds and counts:
+
+| Kind | Meaning | Count |
+|---|---|---:|
+| bounded | a source gives the number or a range around it | 4 |
+| form only | a source about this asset or how it fails gives the shape, not the number | 20 |
+| placeholder | nothing about this asset sets the number | 40 |
+| owner rule | a decision about use, not a damage estimate (e.g. "freshwater only") | 15 |
+
+Wind × tornado counts as placeholder: its only shape source is a NIST note about buildings, which the 30 Nov review
+found never mentions turbines. Two of the four "bounded" rows are Jaimes's own assumptions (see the copy rule
+below). Owner rules are listed beside the curve and don't count toward its evidence grade.
+
+**J3 · Three notes for SM's review.**
+
+1. The platform's measure library already uses T1–T4 with different meanings (its T2 is "observed loss data"; ours
+   is lab tests, standards or physics). Our lab-based curves shouldn't end up labelled as loss data.
+2. Use "expert judgment" rather than "assumed". It is already the platform's T4 word, and PM preferred it on 4 Dec.
+3. "Derived" needs one meaning. PM uses it for anything worked out from sources ("most will be derived"); the
+   mapping uses it for T3 proxies only.
+
+**J5 · Two notes.**
+
+1. The colour still means "usable". A low grade alone never stops a part turning green.
+2. "Read" means checked against written rules (below). Greens will appear later until the grade pass is done,
+   starting with the pilot cells. Today's three green curves (hail × solar modules) get checked when the rule
+   starts, so nothing turns yellow.
+
+**Two new rules for the tier guide.**
+
+- **Weakest number.** A part's shape (or cost) grade is its weakest load-bearing number, taken from the default
+  curve. Variants and add-ons carry their own grades, and owner rules are left out. This is the same logic as
+  DCD-D28, one level down, and it gives J5 something to check against. Example: flood × BESS separate PCS shows T3
+  because its depth points are borrowed from the solar inverter curve, but its entry depth, deep-water and
+  salt-water pieces are all T4 and drive the result. Under the rule it becomes T4. It is the only live part that
+  changes.
+- **Copied published curves.** Grade them by the evidence the publisher used, not by the fact that they are
+  published (unknown basis: say so, and no higher than T3). The EF-scale damage speeds in convective wind × real
+  estate ("expert elicitation") would go from T3 to T4, and the Hazus copies need a check. These sit mostly in the
+  real estate proposals, which the 51-part count doesn't include.
+
+**How sure.** The T4 counts are a first pass from each row's written reasoning, spot-checked by opening the sources
+for the bounded rows, convective wind × solar and wind × tornado. The full mapping with SJ may shift them slightly.
+The weakest-number test checked part words only, since 41 numbers lack a shape/cost role (J4).
 
 ## Evidence
 
