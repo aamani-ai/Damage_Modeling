@@ -64,7 +64,7 @@ On 2026-12-10 JL asked for `dashboard-team-view` to be brought up to date with `
 
 | Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
 |---|---|---|---|---|---|---|
-| `dashboard-team-view` (local; `origin` still at `90b94b5`, 1 / 5) | this commit, on top of merge `bfb8dd1` (`main` at `3f46ae3` merged in) | 2026-11-24 · 2026-12-10 | 3 / 0 | **PR #28** merged on 2026-12-02 (`b947a6a`); `90b94b5`, the merge and this commit are not on `main` yet | 5 | Push, open a pull request into `main` and merge it, each on JL's word. Then delete the branch on GitHub (the agent session cannot). |
+| `dashboard-team-view` (local; `origin` still at `90b94b5`, 1 / 5) | this commit, on top of merge `bfb8dd1` (`main` at `3f46ae3` merged in) | 2026-11-24 · 2026-12-10 | 3 / 0 | **PR #28** merged on 2026-12-02 (`b947a6a`); `90b94b5`, the merge and the flood × wind farm commit reach `main` through PR #31 | 5 | Pushed and merged into `main` as **PR #31** on JL's word (2026-12-10). Delete the branch on GitHub (the agent session cannot). |
 | `origin/deploy/damage-curves` | `5707858`, dashboard data rebuilt from `main` at `06b5c22` | 2026-10-22 · 2026-12-02 | 0 / 5 | yes | 0 | Deployment pointer. It does not yet carry the Team view's 2 Dec and 10 Dec entries; their data were built on Linux and are to be rebuilt on the Mac before deploy. |
 
 #### Every branch on `origin`, 2026-12-10 (script output, facts only)
@@ -98,6 +98,7 @@ merged 2026-06-25); #2, #3, #4, #5 and #6 merged 2026-10-20 (below); #7 closed w
 
 | When | Branch | What happened |
 |---|---|---|
+| 2026-12-10 | `dashboard-team-view` — **PR #31**, Hazard's 2 Dec review in the Team view (`90b94b5`), `main` merged in (`bfb8dd1`), the flood × wind farm Hazard question and the review-log note (`ac8b656`) | Merged into `main` with a merge commit on JL's word; delete the branch on GitHub (the agent session could not) |
 | 2026-12-10 | `jl/evidence-tier-ruling-lines` — **PR #30**, the five inline ruling lines in the evidence-tier review | Merged into `main` on JL's word; delete the branch on GitHub (the agent session could not) |
 | 2026-12-10 | `jl/evidence-tier-rulings` — **PR #29**, JL's rulings table and response (section 8) in the evidence-tier review | Merged into `main` as merge commit `b23cf64` on JL's word; delete the branch on GitHub (the agent session could not) |
 | 2026-10-23 | `deploy/damage-curves` — **PR #10**, the hosting setup (`DCD-D36`) | Merged into `main` as merge commit `54bcf28` on the owner's word ("Merge PR #10 into main with a merge commit and keep the deploy/damage-curves branch"); the branch kept as the deploy trigger, the one exception to the branch policy |
