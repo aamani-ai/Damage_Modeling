@@ -92,7 +92,7 @@ def load_entries() -> tuple[list[Entry], dict[str, Any], dict[str, Any]]:
     return entries, index, index_doc
 
 
-def _archived_release(cell_id: str | None, artifact_sha: str | None) -> str | None:
+def archived_release(cell_id: str | None, artifact_sha: str | None) -> str | None:
     """The repository path of an earlier release of a cell with exactly these bytes, read from the cell's changelog.
     None when the cell has no changelog entry whose artifact file has this SHA."""
     changelog = ROOT / "docs" / "cells" / str(cell_id) / "CHANGELOG.json"
@@ -131,7 +131,7 @@ def pin_checks(e: Entry, entries_by_cell_id: dict[str, Entry] | None) -> list[di
         if not p.exists():
             # the source cell released a later version and archived this one: the pin still names the exact bytes
             parts = Path(shown).parts
-            moved = _archived_release(parts[2], dr["source_artifact_sha256"]) if parts[:2] == ("docs", "cells") else None
+            moved = archived_release(parts[2], dr["source_artifact_sha256"]) if parts[:2] == ("docs", "cells") else None
             if moved:
                 p, shown = ROOT / moved, f"{moved} (archived; the pin still reads {dr['source_artifact_path']})"
         actual = sha256(p) if p.exists() else None
@@ -144,7 +144,7 @@ def pin_checks(e: Entry, entries_by_cell_id: dict[str, Entry] | None) -> list[di
         shown = src.artifact_path if src else None
         if src and actual != pin.get("artifact_sha256"):
             # a binding keeps the release it was built on; when the source cell moves on, that release is archived
-            moved = _archived_release(pin.get("cell_id"), pin.get("artifact_sha256"))
+            moved = archived_release(pin.get("cell_id"), pin.get("artifact_sha256"))
             if moved:
                 actual, shown = sha256(ROOT / moved), f"{moved} (archived release; the source cell's current artifact is {src.artifact_path})"
         checks.append({"what": "binding source_pin.artifact_sha256", "file": shown,

@@ -25,7 +25,8 @@ are sourced; the exact station's damage and actual insured ownership are unknown
 
 Missing hazard support or a depth above the 10 ft response domain yields missing DR.
 For missing support, Hazard may show zero **modeled contribution** with a reason tag under the
-owner's screening policy; it does not report zero physical risk. A depth above 10 ft is different
-(interim rule, 2026-12-16): it is counted at the edge value, at least 15%, flagged "≥", never $0. Known zero depth returns DR zero.
+owner's screening policy; it does not report zero physical risk. A depth above 10 ft is still withheld
+on model v1.0. A floor of 15% or more, flagged "≥", is decided (2026-12-16) and applies once Hazard's
+siting fix is in and a model v1.1 is released. Known zero depth returns DR zero.
 
 Read [how the model is built](HOW_THE_MODEL_IS_BUILT.md) and the [exact reference](MODEL_REFERENCE.md).

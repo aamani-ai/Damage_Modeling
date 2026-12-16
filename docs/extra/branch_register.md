@@ -100,7 +100,7 @@ On 2026-12-16 JL asked for one pull request that answers SJ's 2 Dec review (Haza
 14 Dec note on hurricane × solar above x = 2. The work is on `jl/sj-review-reply-dec`, created from `main` at
 `758669b`. It holds: hurricane × solar model v2.2 (demand above x = 2 counted and held at DR(2), flagged; model
 v2.1/docs r2 archived unchanged); a promotion condition on the unused convective wind × solar v2.0 draft; the
-flood × substation rule above 10 ft, two registered sources, the price year and a corrected sentence; the
+flood × substation floor above 10 ft (decided, in force only with a later model v1.1), two registered sources, the price year and a corrected sentence; the
 EF-scale gust basis in the convective wind × real estate proposal (CWRE-3); two correcting Damage entries in the
 Team view; and the November review files under `docs/extra/discussion/curve_evidence_review_2026-11/`. No real
 estate README, sources page or curve is touched. JL is asked before any push, pull request or merge.

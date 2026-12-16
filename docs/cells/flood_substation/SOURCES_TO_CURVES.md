@@ -33,7 +33,7 @@ The dashboard says "borrowed" (T3) rather than "published" because the table is 
 
 It is also borrowed in the plain sense, because this cell reuses the wind-farm cell's record, and its unit ID still starts with FW. There is no halfway point. The curve stops at 15 % at 10 ft, which for the reference station is 15 % of 27.35 million dollars, or about 4.1 million dollars. The curve is used for every substation placement in river and rain flooding.
 
-Above 10 ft the cell returns no number, and the review (v5, A.13, item M11) found that Hazard's yearly-loss code then counts that as zero, so a deep site can rank below a shallow one. Since 16 Dec 2026 the cell's rule for yearly sums is different (interim): a depth above 10 ft is counted at the edge value, at least 15 %, flagged as a lower bound ("≥"), never $0 and never dropped. Outside estimates are much higher (Entergy 2007: 58 % at 12 ft of storm surge), so 15 % is a floor.
+Above 10 ft the cell returns no number, and the review (v5, A.13, item M11) found that Hazard's yearly-loss code then counts that as zero, so a deep site can rank below a shallow one. On model v1.0 the cell still returns no number above 10 ft, and that is unknown, not $0. A floor was decided on 16 Dec 2026: 15 % or more, flagged as a lower bound ("≥"). It applies once Hazard's siting fix is in and a model v1.1 is released. Outside estimates are much higher (Entergy 2007: 58 % at 12 ft of storm surge), so 15 % is a floor.
 
 ## Curve 2 · the same curve reused for coastal flooding (a judgment transfer)
 

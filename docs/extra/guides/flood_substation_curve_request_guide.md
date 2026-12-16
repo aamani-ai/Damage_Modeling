@@ -33,10 +33,14 @@ A [known answer](../../cells/flood_substation/current/known_answers.json) is 3.5
 source's 3 ft and 4 ft knots. Negative depths reject. For a missing source or a depth
 above 10 ft the artifact returns no DR for that depth (above 10 ft: `DAMAGE_DEPTH_OUTSIDE_SOURCE_DOMAIN`).
 
-**In a yearly sum (interim rule, 2026-12-16):** count a depth above 10 ft at the edge value, at least
-DR(10 ft) = 15% of the station value, flagged as a lower bound ("≥"). Never score it as $0 and never drop
-it; keep its real depth and its probability mass. Do not extend the table's shape above 10 ft. Reasons and
-limits: the cell's [derivation](../../cells/flood_substation/current/derivation.md), "Above 10 ft".
+**In a yearly sum, today (model v1.0):** the artifact still withholds above 10 ft. Treat the year as unknown,
+not zero: keep it, with its real depth and probability mass, show it as unavailable, and never score it as $0.
+Do not extend the table's shape above 10 ft.
+
+**Decided for later (2026-12-16):** a depth above 10 ft counted at DR(10 ft) = 15% or more, flagged as a
+lower bound ("≥"). This applies only once Hazard's siting fix is in and a model v1.1 of this cell is
+released. Reasons and limits: the cell's [derivation](../../cells/flood_substation/current/derivation.md),
+"Above 10 ft".
 
 Apply the DR to the separately pinned same-station assembly value. Do not use
 whole-plant TIV, capacity aliases or extra losses already inside the assembly.

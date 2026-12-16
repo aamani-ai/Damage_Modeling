@@ -27,6 +27,7 @@ decision log: those stay in each cell's own folder under [`docs/cells/`](../../.
 | [PART_MATRIX.md](PART_MATRIX.md) | Every part of every cell, with its grade |
 | `<hazard>_x_<asset>_review.md` | The review report for one cell (19 cells) |
 | `<hazard>_x_<asset>_review.csv` or `.xlsx` | That cell's data table: sources, values read, fits, label mismatches |
+| `CWRE-12_*` | Three files on the office curve's slow section from 150 to 175 mph (CWRE-12 in SJ's review): the check, its data table, and a reading of Hazus Table 8-35 |
 | [red_flags/](red_flags/) | Three checks opened because something looked wrong: two readings of the hurricane × wind farm curve's wind axis, and a trace of where each value share comes from (`VALUE_SHARE_TRACE`) |
 | [parts_without_curves/](parts_without_curves/) | Parts that have no curve: which had never been researched (`no_research_trails_2026-12-01`), and the searches run for them on 1–2 Dec |
 
@@ -57,9 +58,11 @@ hazard intensity, so no curve rests on them.
   degree of damage 6 should rise to about 60% (range 55–62%; Hazus Tables 8-35 and 8-36 put walls, windows and
   doors at 12.6–14.8% of building value). Degree 5 at 50% is likely high (about 30–48%) and is held for now.
   Both are to be revised together in a new version, after DP's real estate merge. The call is a Tier-4 judgment
-  informed by Tier-3 cost shares. **No curve changes in this pull request.** The two CWRE-12 check files
-  (`CWRE-12_office_plateau_check`, `CWRE-12_table_8-35_check`) were not in the source folder on 16 Dec 2026
-  and are not included yet.
+  informed by Tier-3 cost shares. **No curve changes in this pull request.** The checks behind it are
+  [CWRE-12_office_plateau_check.md](CWRE-12_office_plateau_check.md) with its
+  [data table](CWRE-12_office_plateau_data.csv), and
+  [CWRE-12_table_8-35_check.md](CWRE-12_table_8-35_check.md). The first also shows that the office curve is
+  slow from 150 to 175 mph but not flat: the tornado curve rises from 46.1% to 61.3%.
 - **Entergy and Williams (flood × substation and flood × wind farm).** These reports cite "Entergy Texas 2009";
   the same appendix is in Entergy's Dec 2007 hardening study, now registered with exact pages as `SUB-S101` in
   the [flood × substation source register](../../../cells/flood_substation/current/sources.csv), with Williams
@@ -81,7 +84,7 @@ Tidied before adding:
 - people are named by initials only;
 - paths on a personal computer were replaced by links inside this repository (in the convective wind, hail,
   hurricane and wildfire × real estate reports);
-- six long quotations were cut to their opening words;
+- nine long quotations were cut to their opening words;
 - the link to the Jaimes et al. paper on wind-watch.org is kept and labelled as an unofficial copy, beside the
   official DOI;
 - links to files that were left out became plain text.
