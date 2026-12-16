@@ -1,8 +1,21 @@
 {
   "schema_version": "cell_runtime_changelog.v1",
   "cell_id": "tropical_cyclone_wind_solar",
-  "current_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+  "current_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
   "entries": [
+    {
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
+      "published_on": "2026-12-16",
+      "semantic_damage_model_version": "model v2.2",
+      "documentation_revision": "docs r1",
+      "artifact_schema_version": "damage_curve_record_bundle.v3",
+      "capability_schema_version": "capability_declaration.v3",
+      "artifact_path": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
+      "runtime_behavior_changed": true,
+      "contract_changed": true,
+      "summary": "MODEL_BEHAVIOR_CHANGE, minor step. Demand above the approved range (x > 2) on the fixed-tilt array axis and the site-facility axis is now counted, held at DR(2) per resistance scenario (fixed tilt, both axes: lower-resistance 0.94, central 0.80, upper-resistance 0.58), keeps its real x and is flagged ABOVE_APPROVED_RANGE_HELD_AT_DR2; model v2.1 rejected it. Every curve, parameter, value and every output at or below x = 2 is unchanged. The tracker axis and the Perry compatibility route are unchanged. The rule is interim (row TCWS2-P002).",
+      "consumer_action": "Until you adopt v2.2, keep the v2.1/docs r2 pin and current behaviour. To adopt: pin model v2.2/docs r1 by exact SHA; stop removing events above x = 2 and charge them DR(2); carry the flag; label EAL, PML and TVaR that include such events 'lower bound under the approved curve'; run the v2.2 known-answer tests, including the held values and the gust ratios 0.8 and 1.2. Hazard's national grid and Deep (per-site) hurricane x solar runs are both affected."
+    },
     {
       "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
       "published_on": "2026-08-30",
@@ -10,11 +23,11 @@
       "documentation_revision": "docs r2",
       "artifact_schema_version": "damage_curve_record_bundle.v3",
       "capability_schema_version": "capability_declaration.v3",
-      "artifact_path": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+      "artifact_path": "docs/cells/tropical_cyclone_wind_solar/archive/model_v2_1__docs_r2/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
       "runtime_behavior_changed": false,
       "contract_changed": true,
       "summary": "Fix-forward documentation/KAT release: preserves every curve, value and numerical output from docs r1 while replacing the inherited NONCANONICAL_MODEL_V2_1 result label with CANONICAL_SCREENING_RELEASE.",
-      "consumer_action": "Pin docs r2 and its exact SHA; run the docs-r2 KATs; mark docs r1 superseded; keep every screening/Tier-4/wind-only limitation."
+      "consumer_action": "Superseded by model v2.2/docs r1 (2026-12-16), which counts demand above 2 instead of withholding it. A consumer that has not adopted v2.2 keeps this pin and its exact SHA and keeps withholding above 2; the bytes are archived unchanged for that use, audit and rollback."
     },
     {
       "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r1",

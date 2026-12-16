@@ -7,6 +7,16 @@ state has advanced to `2026-08-30.hurricane-solar-screening-v2-1-docs-r2-v3`: th
 unchanged, while bundle v3/capability v3/emit v2 also serve canonical `flood_wind`, `wildfire_wind`,
 `tropical_cyclone_wind_wind`, and `tropical_cyclone_wind_solar` screening packages.
 
+On 2026-12-16 tropical-cyclone wind × solar advanced from model v2.1/docs r2 to **model v2.2/docs r1**, a
+`MODEL_BEHAVIOR_CHANGE` minor step decided by the damage-curve owner (JL). One rule changes: demand above the
+approved range (x > 2) on the fixed-tilt array axis and the site-facility axis is counted and held at DR(2)
+with the flag `ABOVE_APPROVED_RANGE_HELD_AT_DR2`; model v2.1 withheld it. Results that include held events are
+a "lower bound under the approved curve". Every curve, parameter, value and every output at or below x = 2 is
+unchanged; the tracker and Perry routes are unchanged; the rule is interim (row `TCWS2-P002`). Model v2.1/docs
+r2 is archived unchanged and stays the pin of any Hazard run that has not adopted v2.2: for a while both
+versions can be in use. See
+[`tropical_cyclone_wind_solar/current/`](tropical_cyclone_wind_solar/current/README.md).
+
 On 2026-08-30 tropical-cyclone wind × solar model v2.1 moved into `current/` after the exact proposal passed
 the Everglades Hazard M0→M4 experiment and proposal-to-current numerical parity. Docs r2 is current: it fixes
 forward docs r1's inherited `NONCANONICAL_MODEL_V2_1` KAT label without changing any curve, value or numerical
@@ -54,7 +64,7 @@ artifact index, the cell changelog, package releases, and Hazard runtime remain 
 | `flood_wind` | **model v1.0** | docs r1 | Current partial screening | One exact FEMA Hazus-MH 2.1 facility-substation atom; all component/wind units withheld; bundle v3 pin and KATs. |
 | `wildfire_wind` | **model v1.0** | docs r1 | Current Tier-4 partial screening | Two exact FSim-state electrical-unit curves; all other units withheld; bundle v3 pin and KATs. |
 | `tropical_cyclone_wind_wind` | **model v1.2** | docs r2 | Current owner-approved tower-only screening | Jaimes parameters and source selectors reproduce; the canonical-5-MW proxy covers tower value only (16% of TIV); remaining 84% withheld; old 63% route superseded. |
-| `tropical_cyclone_wind_solar` | **model v2.1** | docs r2 | Current owner-approved coverage-complete screening | Docs r2 corrects the result-status label only; ten failure-unit curves and a named physical replacement-value assembly produce plant DR, loss per kWdc and optional event dollars; Tier-4 assumptions and wind-only scope remain explicit. |
+| `tropical_cyclone_wind_solar` | **model v2.2** | docs r1 | Current owner-approved coverage-complete screening | Model v2.2 (2026-12-16) keeps model v2.1's ten failure-unit curves and named physical replacement-value assembly and changes one rule: demand above x = 2 on the fixed-tilt and site-facility axes is counted, held at DR(2) and flagged (interim); tracker demand above 2 stays withheld. Model v2.1/docs r2 is archived and still pinned by Hazard until it adopts v2.2. Tier-4 assumptions and wind-only scope remain explicit. |
 
 ---
 
@@ -96,7 +106,7 @@ explicit Tier-4 assumptions; annual/tail and BI outputs remain outside the damag
 the strict fail-closed alternative, v1.0 the narrow source-derived alternative, and v2.0 the preserved partial
 baseline. The immutable proposal remains the rollback and parity reference. See
 [`tropical_cyclone_wind_solar/`](tropical_cyclone_wind_solar/README.md) and the
-[`model-v2.1 current package`](tropical_cyclone_wind_solar/current/README.md).
+[`current package`](tropical_cyclone_wind_solar/current/README.md), now model v2.2/docs r1.
 
 The hail × wind proposal separates observed/radar hail descriptors from the future blade-contact demand
 bridge and keeps blades, exposed nacelle subjects, towers, turbine-pad electrical, collection, GSU, controls,

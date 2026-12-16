@@ -777,7 +777,7 @@ def sample_tc_wind(e: Entry, kat: dict[str, Any]) -> tuple[list[dict[str, Any]],
 def sample_tc_solar(e: Entry, kat: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, Any], list[str]]:
     import damage_curve_eval as dce
     import pathway_damage_curve_eval as pde
-    import tropical_cyclone_wind_solar_v2_1_curve_eval as v21
+    import tropical_cyclone_wind_solar_v2_2_curve_eval as v21  # model v2.2: the v2.1 response, held at DR(2) above x = 2
     a = e.artifact or {}
     curves = []
     for rec in curve_records(a):
@@ -804,7 +804,7 @@ def sample_tc_solar(e: Entry, kat: dict[str, Any]) -> tuple[list[dict[str, Any]]
             envelope = {"lower": per_scen["upper_resistance"], "upper": per_scen["lower_resistance"], "label": "lower–upper resistance scenarios — not a probability"}
         medians = {s["scenario_id"]: s["state_medians"] for s in rec["parameters"]["capacity_scenarios"]}
         central = medians.get("central_screening") or next(iter(medians.values()))
-        curves.append(_curve(e, rec, axis, series, evaluator=_evaluator("pathway_damage_curve_eval", "evaluate_ordered_damage_state_record", "ordered damage states with lognormal exceedance per unweighted resistance scenario; the cell's own v2.1 evaluator reproduces the known answers below"),
+        curves.append(_curve(e, rec, axis, series, evaluator=_evaluator("pathway_damage_curve_eval", "evaluate_ordered_damage_state_record", "ordered damage states with lognormal exceedance per unweighted resistance scenario; the cell's own v2.2 evaluator reproduces the known answers below; above 2 the fixed-tilt and site-facility curves are held at the value at 2"),
                              knots=[[float(m), 0.0] for m in central], domain=[0.0, 2.0], envelope=envelope,
                              scenario_note=f"{len(scen_ids)} unweighted scenarios ({', '.join(s.replace('_', ' ') for s in scen_ids)}) — alternatives, never averaged; the envelope is NONPROBABILISTIC_EPISTEMIC_ENVELOPE"))
     k = _kat(len(kat.get("runtime_known_answer_tests", [])) + len(kat.get("rejection_tests", [])))

@@ -1,5 +1,9 @@
 # Tropical-cyclone wind × solar model reference
 
+> **Current release: model v2.2/docs r1 (2026-12-16).** This page describes model v2.1. Model v2.2 keeps all of
+> it and changes one rule: demand above x = 2 on the fixed-tilt and site-facility axes is counted and held at
+> DR(2) with a flag, where v2.1 withheld it. See the [current package](../current/README.md).
+
 ```yaml
 cell_id: tropical_cyclone_wind_solar
 pathway_id: tropical_cyclone_wind

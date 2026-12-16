@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Validate the canonical TC-wind x solar v2.1 release and promotion parity."""
+"""Validate the archived TC-wind x solar v2.1/docs r2 release and its promotion parity.
+
+Model v2.1/docs r2 was the canonical release until model v2.2/docs r1 superseded it (2026-12-16). Its exact
+bytes now live in archive/model_v2_1__docs_r2/; this validator keeps proving that they are unchanged and
+that they still match the immutable proposal. The artifact index is checked by the v2.2 release validator.
+"""
 
 from __future__ import annotations
 
@@ -14,7 +19,7 @@ from typing import Any, Mapping
 ROOT = Path(__file__).resolve().parents[2]
 CELL = ROOT / "docs/cells/tropical_cyclone_wind_solar"
 PROPOSED = CELL / "proposed"
-CURRENT = CELL / "current"
+CURRENT = CELL / "archive/model_v2_1__docs_r2"  # the v2.1/docs r2 release, archived unchanged
 PROPOSED_NAME = "tropical_cyclone_wind_solar__model_v2_1__docs_r1"
 CURRENT_NAME = "tropical_cyclone_wind_solar__model_v2_1__docs_r2"
 PROPOSED_ARTIFACT = PROPOSED / f"{PROPOSED_NAME}__curve_artifact.json"
@@ -24,6 +29,7 @@ CURRENT_CAPABILITY = CURRENT / f"{CURRENT_NAME}__capability.json"
 PROPOSED_KATS = PROPOSED / f"known_answer_tests_{PROPOSED_NAME}.json"
 CURRENT_KATS = CURRENT / f"known_answer_tests_{CURRENT_NAME}.json"
 INDEX = ROOT / "docs/contracts/machine_readable_artifact_index.json"
+RELEASE_SHA = "2fbc34fbf8f91df408fe1b3c8d01d260d013119cbcba594b6a9a60044cd2113e"
 SCHEMA_DIR = ROOT / "docs/contracts/schemas"
 
 PROPOSAL_SHA = "4dd951495a9fedd975b5e519d778dae1e3c01b8bc48db0f6b1bebbec78146602"
@@ -295,6 +301,8 @@ def validate_kats(artifact: Mapping[str, Any]) -> tuple[int, int]:
 
 
 def validate_index(artifact: Mapping[str, Any]) -> None:
+    """The archived release keeps its exact bytes and pin; a later release holds the index entry."""
+    require(sha(CURRENT_ARTIFACT) == RELEASE_SHA, "archived model v2.1/docs r2 artifact bytes changed")
     index = load(INDEX)
     entries = [
         entry for entry in index["artifacts"]
@@ -302,24 +310,24 @@ def validate_index(artifact: Mapping[str, Any]) -> None:
     ]
     require(len(entries) == 1, "expected one artifact-index entry")
     entry = entries[0]
-    require(entry["damage_code_id"] == CURRENT_CODE, "index damage-code identity")
-    require(entry["semantic_damage_model_version"] == "model v2.1", "index model version")
-    require(entry["documentation_revision"] == "docs r2", "index docs revision")
-    require(entry["artifact_schema_version"] == "damage_curve_record_bundle.v3", "index schema")
-    require(entry["capability_schema_version"] == "capability_declaration.v3", "index capability schema")
-    require(ROOT / entry["path"] == CURRENT_ARTIFACT, "index does not point at current artifact")
-    require(entry["sha256"] == sha(CURRENT_ARTIFACT), "index SHA mismatch")
-    require("/proposed/" not in entry["path"], "index points at proposal")
-    require((ROOT / entry["known_answer_tests_path"]) == CURRENT_KATS, "index KAT path")
-    require((ROOT / entry["changelog_path"]).exists(), "index changelog missing")
+    require("/current/" in entry["path"], "index does not point at a current artifact")
+    require(
+        "/archive/" not in entry["path"] and "/proposed/" not in entry["path"],
+        "index points at an archived or proposed artifact",
+    )
+    require(
+        entry["semantic_damage_model_version"] != artifact["semantic_damage_model_version"]
+        or entry["sha256"] == RELEASE_SHA,
+        "index names model v2.1 with different bytes",
+    )
     pin = {
         "cell_id": artifact["cell_id"],
         "semantic_damage_model_version": artifact["semantic_damage_model_version"],
         "documentation_revision": artifact["documentation_revision"],
         "schema_version": artifact["schema_version"],
-        "artifact_sha256": entry["sha256"],
+        "artifact_sha256": RELEASE_SHA,
     }
-    v20.verify_artifact_pin(artifact, pin, artifact_sha256_hex=entry["sha256"])
+    v20.verify_artifact_pin(artifact, pin, artifact_sha256_hex=RELEASE_SHA)
 
 
 def main() -> int:
@@ -333,7 +341,7 @@ def main() -> int:
     comparisons = validate_dual_read(proposed, current)
     runtime_kats, rejection_kats = validate_kats(current)
     validate_index(current)
-    print("PASS tropical_cyclone_wind_solar model v2.1/docs r2 canonical screening release")
+    print("PASS tropical_cyclone_wind_solar model v2.1/docs r2 archived screening release (superseded by model v2.2)")
     print(f"checks={Checks.count}")
     print(f"proposal_sha256={sha(PROPOSED_ARTIFACT)}")
     print(f"canonical_sha256={sha(CURRENT_ARTIFACT)}")

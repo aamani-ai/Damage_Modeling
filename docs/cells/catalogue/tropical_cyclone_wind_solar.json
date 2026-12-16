@@ -3,11 +3,11 @@
   "kind": "cell",
   "asset": "Solar farm",
   "hazard": "Hurricane wind",
-  "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
-  "artifact_sha256": "2fbc34fbf8f91df408fe1b3c8d01d260d013119cbcba594b6a9a60044cd2113e",
-  "reviewed_on": "2026-10-19",
+  "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
+  "artifact_sha256": "7d0b99f4d076300be7eecb6878931b22819b12907fe0bc8e5f32f5670044afa5",
+  "reviewed_on": "2026-12-16",
   "read_by": "Agent-drafted, from the cell's own tier table, source register and decision log",
-  "input": "Demand ratio 0 to 2, withheld above 2: arrays use event/design net pressure (fixed tilt) or tracker-normal gust / exact-system critical gust (tracker); site facilities use event/design wind pressure or a gust-squared proxy. The satellite-data module route uses event maximum gust, 17.4 to 39.1 m/s",
+  "input": "Demand ratio, approved range 0 to 2. Above 2 the fixed-tilt array and site-facility curves count the event and hold it at the damage at 2, flagged as a lower bound under the approved curve (interim rule); the tracker curve is withheld above 2. Arrays use event/design net pressure (fixed tilt) or tracker-normal gust / exact-system critical gust (tracker); site facilities use event/design wind pressure or a gust-squared proxy. The satellite-data module route uses event maximum gust, 17.4 to 39.1 m/s",
   "not_covered": [
     "Replacement support (inspection, labour, rental, logistics, removal): no own curve; takes the value-weighted damage ratio of the other parts and is counted once"
   ],
@@ -51,7 +51,7 @@
   "judgment": [
     "Resistance medians and spreads for every array and facility curve are synthetic screening values",
     "Damage-state cost ratios for every part are synthetic",
-    "The 0 to 2 demand range is a bounded synthetic domain; values above 2 are withheld",
+    "The 0 to 2 demand range is where the approved placeholder ends, not a physical or evidence limit; above 2 the fixed-tilt and site-facility curves are held at the damage at 2 and flagged (interim rule, row TCWS2-P002), and the tracker curve is withheld",
     "Satellite-data route assumes uniform module value and full replacement of every visibly damaged module",
     "One representative array-zone curve is applied to the full array value"
   ],
@@ -63,14 +63,14 @@
     }
   ],
   "open_items": [
-    "Tier-4 curves to be replaced by better evidence in a later model version",
+    "Tier-4 curves to be replaced by better evidence in a later model version", "The hold-at-DR(2) rule above 2 is interim: reviewed at the next model version, with seven reopen triggers on row TCWS2-P002",
     "Wind-field, direction-history and duration-cycling bridge contracts are named but their external content is unresolved",
     "Capability field status_before_promotion should become a clearer consumer-readiness field"
   ],
   "files": {
-    "write_up": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar_curve_derivation_dossier__model_v2_1__docs_r2.md",
-    "decisions": "docs/cells/tropical_cyclone_wind_solar/current/DECISION_LOG_tropical_cyclone_wind_solar__model_v2_1__docs_r2.md",
-    "validation": "docs/cells/tropical_cyclone_wind_solar/current/VALIDATION_REPORT_tropical_cyclone_wind_solar__model_v2_1__docs_r2.md",
+    "write_up": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar_curve_derivation_dossier__model_v2_2__docs_r1.md",
+    "decisions": "docs/cells/tropical_cyclone_wind_solar/current/DECISION_LOG_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md",
+    "validation": "docs/cells/tropical_cyclone_wind_solar/current/VALIDATION_REPORT_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md",
     "notebooks": null
   },
   "rows": [
