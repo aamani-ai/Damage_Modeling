@@ -65,6 +65,8 @@ starts to, the rule is reopened (trigger 6).
 **Convective wind × solar.** The live curve (`strong_wind_solar` model v1.0) is unchanged. Its unused model
 v2.0 draft carries a condition to adopt the same rule before promotion.
 
+**Hurricane × battery storage.** Known leftover: the hurricane × battery storage artifact (`tropical_cyclone_wind_bess`), and its proposal copy, receipts and inventory, still name the old `current/` path for hurricane × solar v2.1/docs r2. The path resolves by SHA (`2fbc34fb…`) to the archived file in `archive/model_v2_1__docs_r2/`. Fix the string in the next battery docs revision; no bytes of that artifact are changed here.
+
 ## Rollback
 
 Disable the model v2.2 pin and return to the archived model v2.1/docs r2 artifact, which withholds above 2.

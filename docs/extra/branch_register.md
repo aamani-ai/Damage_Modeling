@@ -103,7 +103,7 @@ v2.1/docs r2 archived unchanged); a promotion condition on the unused convective
 flood × substation floor above 10 ft (decided, in force only with a later model v1.1), two registered sources, the price year and a corrected sentence; the
 EF-scale gust basis in the convective wind × real estate proposal (CWRE-3); two correcting Damage entries in the
 Team view; and the November review files under `docs/extra/discussion/curve_evidence_review_2026-11/`. No real
-estate README, sources page or curve is touched. JL is asked before any push, pull request or merge.
+estate README, sources page or curve is touched. JL is asked before any push, pull request or merge. On JL's word (16 Dec 2026) the branch was pushed and a pull request opened against `main`, with a review requested from DP; it is not merged.
 
 Two standing facts, recorded at JL's request:
 

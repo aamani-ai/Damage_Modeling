@@ -52,6 +52,10 @@ unchanged, SHA `2fbc34fbf8f91df408fe1b3c8d01d260d013119cbcba594b6a9a60044cd2113e
 - Per cell, the share of loss from events above x = 2.
 - A ceiling beside the floor: the same loss with total loss assumed above x = 2.
 
+## Known leftover
+
+The hurricane × battery storage artifact (`tropical_cyclone_wind_bess`), and its proposal copy, receipts and inventory, still name the old `current/` path for hurricane × solar v2.1/docs r2. The path resolves by SHA (`2fbc34fb…`) to the archived file in `archive/model_v2_1__docs_r2/`. Fix the string in the next battery docs revision; no bytes of that artifact are changed here.
+
 ## Rollback
 
 Return to the archived model v2.1/docs r2 pin, which withholds above 2. Never restore a withheld value as zero.
