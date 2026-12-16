@@ -5603,6 +5603,32 @@
       "source": "https://github.com/aamani-ai/Hazard_Modeling/blob/a367db21f8a2a39b3c268d3794c03f548d4cc59f/docs/reviews/2026-11-24_damage_curve_review/2026-12-02_damage_curve_review_pt1.md?plain=1#L469",
       "discussion": "Hazard reviewed this curve under flood x substation, which uses the same curve, and says findings 4 and 5 and the test gap apply here too. Finding 4: the curve is probably low; Entergy's estimates are 2-3x higher at 4-8 ft and FEMA never used this table for losses (FSS-3). Finding 5: a fresh-water curve is reused for salt water; flood x substation applies it to coastal surge while this cell allows fresh water only, so the two cells have different rules for one curve (FSS-4). Test gap: the known-answer tests check the curve, not what a withheld value does inside Hazard's yearly sum (FSS-8).",
       "next_action": "Damage: settle the curve level and salt water once for both cells, ideally with a curve built from components (switchgear, transformers, control house, cable). Both teams: add a known-answer test through Hazard's yearly path. Hazard: repin and relabel once Damage settles the curve."
+    },
+    {
+      "cell": "flood_substation",
+      "kind": "curve",
+      "id": "FW_HAZUS_2_1_SUBSTATION_SCREENING_PWL",
+      "event": "accepted_with_condition",
+      "model_pin": "flood_substation@model_v1_0__docs_r1",
+      "team": "Damage",
+      "date": "2026-12-16",
+      "review_type": "Damage correction of the 30 Nov entry",
+      "source": "docs/extra/discussion/curve_evidence_review_2026-11/flood_x_substation_review.md",
+      "condition": "Use within 0-10 ft of fresh water and label the result as likely low. Above 10 ft, count the depth at the edge value, 15% or more, flagged as a lower bound; never $0 and never dropped (interim rule).",
+      "discussion": "Corrects the 30 Nov entry, which said 'Williams 2025 puts this curve below its 5th percentile at 2-3 m'. Williams 2025 gives minimum and maximum curves, not percentiles. The figures, now in the cell's [source register](docs/cells/flood_substation/current/sources.csv) with page locators: Entergy 2007 (storm surge) is 2-3x this curve at 4-8 ft (22% and 25% against 7% and 12%); Williams 2025 is 3.5-5x at 3 m (52-76% against 14.8%). Both are engineering or expert estimates, not field data. The rule above 10 ft is now written in the cell's [derivation](docs/cells/flood_substation/current/derivation.md): counted at 15% or more, never $0. Hazard's order is its siting fix first, then this rule. The curve and its pin are unchanged."
+    },
+    {
+      "cell": "flood_wind",
+      "kind": "curve",
+      "id": "FW_HAZUS_2_1_SUBSTATION_SCREENING_PWL",
+      "event": "accepted_with_condition",
+      "model_pin": "flood_wind@model_v1_0__docs_r1",
+      "team": "Damage",
+      "date": "2026-12-16",
+      "review_type": "Damage correction of the 30 Nov entry",
+      "source": "docs/extra/discussion/curve_evidence_review_2026-11/flood_x_wind_review.md",
+      "condition": "Use only for 0-10 ft of fresh water, label it as likely low, and report it as the substation only, never as a wind-farm loss.",
+      "discussion": "Corrects the 30 Nov entry, which said 'Independent expert estimates (Williams 2025, Entergy 2009) sit 3-4x higher'. Read against the sources: Entergy 2007 (storm surge; the same appendix is also in Entergy Texas's 2009 rate case) is 2-3x this curve at 4-8 ft; Williams 2025 is 3.5-5x at 3 m. Both are estimates, not field data; locators are in the flood x substation [source register](docs/cells/flood_substation/current/sources.csv). The condition is unchanged: only the substation, 1 of 15 wind-farm units, has a curve. The curve and its pin are unchanged."
     }
   ],
   "cell_reviews": [

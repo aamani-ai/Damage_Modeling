@@ -1034,7 +1034,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 **Open items**
 
 - Equipment-local curves and heights deferred to the component research backlog
-- No qualified response above 10 ft or for coastal salt and wave effects
+- No qualified response above 10 ft or for coastal salt and wave effects; in yearly sums a depth above 10 ft is counted at the edge value, at least 15%, flagged as a lower bound, never $0 (interim rule, 16 Dec 2026)
 - National completion of Hazard's cloud run still to be verified
 
 **Files:** [write-up](flood_substation/current/derivation.md) · [decisions](../plans/substation_damage/decisions.md) · [validation](flood_substation/current/validation.json)

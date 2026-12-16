@@ -30,8 +30,13 @@ Coastal use retains the documented transfer flag; it is not a saline component
 model.
 
 A [known answer](../../cells/flood_substation/current/known_answers.json) is 3.5 ft → DR 0.065, linearly between the
-source's 3 ft and 4 ft knots. Negative depths reject. Missing source or depth
-above 10 ft withholds; never clamp high water to the last ordinate.
+source's 3 ft and 4 ft knots. Negative depths reject. For a missing source or a depth
+above 10 ft the artifact returns no DR for that depth (above 10 ft: `DAMAGE_DEPTH_OUTSIDE_SOURCE_DOMAIN`).
+
+**In a yearly sum (interim rule, 2026-12-16):** count a depth above 10 ft at the edge value, at least
+DR(10 ft) = 15% of the station value, flagged as a lower bound ("≥"). Never score it as $0 and never drop
+it; keep its real depth and its probability mass. Do not extend the table's shape above 10 ft. Reasons and
+limits: the cell's [derivation](../../cells/flood_substation/current/derivation.md), "Above 10 ft".
 
 Apply the DR to the separately pinned same-station assembly value. Do not use
 whole-plant TIV, capacity aliases or extra losses already inside the assembly.

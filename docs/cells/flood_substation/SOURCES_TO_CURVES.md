@@ -33,7 +33,7 @@ The dashboard says "borrowed" (T3) rather than "published" because the table is 
 
 It is also borrowed in the plain sense, because this cell reuses the wind-farm cell's record, and its unit ID still starts with FW. There is no halfway point. The curve stops at 15 % at 10 ft, which for the reference station is 15 % of 27.35 million dollars, or about 4.1 million dollars. The curve is used for every substation placement in river and rain flooding.
 
-Above 10 ft the cell returns no number, and the review (v5, A.13, item M11) found that Hazard's yearly-loss code then counts that as zero, so a deep site can rank below a shallow one.
+Above 10 ft the cell returns no number, and the review (v5, A.13, item M11) found that Hazard's yearly-loss code then counts that as zero, so a deep site can rank below a shallow one. Since 16 Dec 2026 the cell's rule for yearly sums is different (interim): a depth above 10 ft is counted at the edge value, at least 15 %, flagged as a lower bound ("≥"), never $0 and never dropped. Outside estimates are much higher (Entergy 2007: 58 % at 12 ft of storm surge), so 15 % is a floor.
 
 ## Curve 2 · the same curve reused for coastal flooding (a judgment transfer)
 
@@ -55,7 +55,7 @@ Curve 2 · coastal use: same numbers as curve 1 · our judgment (T4) · salt, wa
 
 For coastal flooding the cell applies the river and rain curve again. Nothing new is measured and no number moves. What was chosen is the decision itself, made by the cell's owner for the first national screening grid and recorded in derivation.md under "Coastal transfer (SUB-A02, Tier 4)". The derivation is explicit that this is a depth-only screening index and not a coastal loss.
 
-Salt-water corrosion, wave loading, scour and debris are left out, and the number must not be called a complete surge loss or a lower bound. The review (v5, A.13) gives a reason to expect it to read low on the coast: Con Edison's East 13th Street station had breakers fail under salt surge during Sandy. The review also found that Hazard's screening code hard-codes fresh water for every cell. There is no halfway point, as for curve 1.
+Salt-water corrosion, wave loading, scour and debris are left out, and the number must not be called a complete surge loss or a lower bound. The review (v5, A.13) gives a reason to expect it to read low on the coast: Con Edison's East 13th Street station had breakers fail under salt surge during Sandy. The review also found a fresh-water setting in Hazard's code. It applies in Hazard's screening code only, not in every cell: the coastal yearly run uses its own classification (corrected 16 Dec 2026, after Hazard's 2 Dec review, item FSS-7; the earlier text here said "for every cell"). There is no halfway point, as for curve 1.
 
 The curve is used for every coastal substation placement on the grid. The wind-farm cell, which owns the same curve, refuses salt water instead.
 
