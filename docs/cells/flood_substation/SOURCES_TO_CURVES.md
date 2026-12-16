@@ -59,6 +59,8 @@ Salt-water corrosion, wave loading, scour and debris are left out, and the numbe
 
 The curve is used for every coastal substation placement on the grid. The wind-farm cell, which owns the same curve, refuses salt water instead.
 
+The station value does not travel with the curve. The $27.35 M is for this one 345/138 kV transmission reference station; it is not used for wind farm substations, which are a different kind of station (decided 16 Dec 2026, item FSS-10 in Hazard's 2 Dec review). Wind farm substation losses stay withheld until a site substation value exists, and the reference value may be shown there only as a clearly labelled sensitivity.
+
 In short: flood and substation is one FEMA table used exactly as printed. Its eleven numbers rise to 15 % at 10 ft, and FEMA itself no longer runs them. The table is applied to one reference-design 345/138 kV station, not a real one, worth 27.35 million dollars. Nothing in the cell is measured, the coastal use is a stated judgment, and the two things that most change the answer, what happens above 10 ft and what salt water does, are left as unknowns. In the source table, the number of sources in each group is: A (the curve itself) 1, D (shape and choices) 2, E (bottom axis) 1, F (dollars) 1, H (method) 2, J (not used) 1.
 
 ## All 4 listed sources, sorted by what each one does: with links
