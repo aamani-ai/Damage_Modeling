@@ -15,7 +15,7 @@ from . import research
 from . import team
 from .plain_reasons import plain as plain_reason, source_doc, unit_name
 from . import twin as twin_mod
-from .catalogue import Entry, curve_records, load_entries
+from .catalogue import Entry, archived_release, curve_records, load_entries
 from .construction import construction_block, constructing_files, legend, path_leaks
 from .common import (OUT, ROOT, SENTENCES, SHOW_FIELD_REPORTS, SOURCE, STATION_ABSENT_SENTENCES, BuildError, fmt_pct, fmt_usd_compact, git,
                      humanise, load_json, rel, sha256, tier_span)
@@ -122,8 +122,12 @@ def shape_source_for(entries: list[Entry]) -> ShapeSource:
     def source(art: dict[str, Any]) -> tuple[str, dict[str, Any]] | None:
         dr = art.get("derivation_rationale") if isinstance(art.get("derivation_rationale"), dict) else {}
         path = dr.get("source_artifact_path")
-        if isinstance(path, str) and path.startswith("docs/cells/") and (ROOT / path).is_file():
-            return title(path.split("/")[2]), load_json(ROOT / path)
+        if isinstance(path, str) and path.startswith("docs/cells/"):
+            if not (ROOT / path).is_file():
+                # the source cell has since released a later version: find the pinned bytes where they were archived
+                path = archived_release(path.split("/")[2], dr.get("source_artifact_sha256")) or path
+            if (ROOT / path).is_file():
+                return title(path.split("/")[2]), load_json(ROOT / path)
         pin = art.get("source_pin") if isinstance(art.get("source_pin"), dict) else {}
         x = by_id.get(pin.get("cell_id") or "")
         return (title(x.id), x.artifact) if x and x.artifact else None

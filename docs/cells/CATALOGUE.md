@@ -1,7 +1,7 @@
 ---
 author: owner-directed (JL) · agent-drafted
 created: 2026-10-19
-updated: 2026-11-24
+updated: 2026-12-16
 status: draft
 ---
 
@@ -57,7 +57,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 |---|---|---|---|---:|---|---|---|
 | [Hail](#hail-solar) | Live | model v1.1, docs r10 | Fitted to data | 3 | T2 | T2 | 2 |
 | [Flood](#flood-solar) | Live | model v1.0, docs r4 | Built from references | 8 | T3–T4 | T3–T4 | 1 |
-| [Hurricane wind](#tropical-cyclone-wind-solar) | Live | model v2.1, docs r2 | Built from references | 10 | T3–T4 | T4 | 1 |
+| [Hurricane wind](#tropical-cyclone-wind-solar) | Live | model v2.2, docs r1 | Built from references | 10 | T3–T4 | T4 | 1 |
 | [Convective wind](#strong-wind-solar) | Live | model v1.0, docs r3 | Built from references | 5 | T4 | T4 | none yet |
 | [Wildfire](#wildfire-solar) | Live | model v1.0, docs r3 | Built from references | 10 | T4 | T2 | 1 |
 
@@ -229,9 +229,9 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 ### Solar farm × Hurricane wind
 
-**Live** · model v2.1, docs r2 · `tropical_cyclone_wind_solar` · [curve file](tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json) · 2026-10-19: Agent-drafted, from the cell's own tier table, source register and decision log
+**Live** · model v2.2, docs r1 · `tropical_cyclone_wind_solar` · [curve file](tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json) · 2026-12-16: Agent-drafted, from the cell's own tier table, source register and decision log
 
-**Input:** Demand ratio 0 to 2, withheld above 2: arrays use event/design net pressure (fixed tilt) or tracker-normal gust / exact-system critical gust (tracker); site facilities use event/design wind pressure or a gust-squared proxy. The satellite-data module route uses event maximum gust, 17.4 to 39.1 m/s
+**Input:** Demand ratio, approved range 0 to 2. Above 2 the fixed-tilt array and site-facility curves count the event and hold it at the damage at 2, flagged as a lower bound under the approved curve (interim rule); the tracker curve is withheld above 2. Arrays use event/design net pressure (fixed tilt) or tracker-normal gust / exact-system critical gust (tracker); site facilities use event/design wind pressure or a gust-squared proxy. The satellite-data module route uses event maximum gust, 17.4 to 39.1 m/s
 
 **Method:** Built from references. Ordered damage-state curves with Tier-4 synthetic resistance medians and cost ratios (cell-local decision, no direct TC calibration source); one module route fitted to NREL satellite storm-damage records.
 
@@ -275,7 +275,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 - Resistance medians and spreads for every array and facility curve are synthetic screening values
 - Damage-state cost ratios for every part are synthetic
-- The 0 to 2 demand range is a bounded synthetic domain; values above 2 are withheld
+- The 0 to 2 demand range is where the approved placeholder ends, not a physical or evidence limit; above 2 the fixed-tilt and site-facility curves are held at the damage at 2 and flagged (interim rule, row TCWS2-P002), and the tracker curve is withheld
 - Satellite-data route assumes uniform module value and full replacement of every visibly damaged module
 - One representative array-zone curve is applied to the full array value
 
@@ -286,10 +286,11 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 **Open items**
 
 - Tier-4 curves to be replaced by better evidence in a later model version
+- The hold-at-DR(2) rule above 2 is interim: reviewed at the next model version, with seven reopen triggers on row TCWS2-P002
 - Wind-field, direction-history and duration-cycling bridge contracts are named but their external content is unresolved
 - Capability field status_before_promotion should become a clearer consumer-readiness field
 
-**Files:** [write-up](tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar_curve_derivation_dossier__model_v2_1__docs_r2.md) · [decisions](tropical_cyclone_wind_solar/current/DECISION_LOG_tropical_cyclone_wind_solar__model_v2_1__docs_r2.md) · [validation](tropical_cyclone_wind_solar/current/VALIDATION_REPORT_tropical_cyclone_wind_solar__model_v2_1__docs_r2.md)
+**Files:** [write-up](tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar_curve_derivation_dossier__model_v2_2__docs_r1.md) · [decisions](tropical_cyclone_wind_solar/current/DECISION_LOG_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md) · [validation](tropical_cyclone_wind_solar/current/VALIDATION_REPORT_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md)
 
 <a id="strong-wind-solar"></a>
 
@@ -1033,7 +1034,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 **Open items**
 
 - Equipment-local curves and heights deferred to the component research backlog
-- No qualified response above 10 ft or for coastal salt and wave effects
+- No qualified response above 10 ft or for coastal salt and wave effects; above 10 ft the artifact still withholds (unknown, not $0); a floor of 15% or more, flagged as a lower bound, is decided (16 Dec 2026) and applies once Hazard's siting fix is in and a model v1.1 is released
 - National completion of Hazard's cloud run still to be verified
 
 **Files:** [write-up](flood_substation/current/derivation.md) · [decisions](../plans/substation_damage/decisions.md) · [validation](flood_substation/current/validation.json)

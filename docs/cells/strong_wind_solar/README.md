@@ -46,6 +46,8 @@ annual metrics from its validated frequency-driven loss distribution and must pr
 
 ## Active noncanonical convective proposal
 
+**Condition on the v2.0 draft (2026-12-16):** before promotion, replace "withhold above 2" with "hold at DR(2), flagged"; see its [promotion gate matrix](proposed/PROMOTION_GATE_MATRIX_strong_wind_solar__model_v2_0__docs_r1.md#condition-added-2026-12-16-demand-above-2). The live model v1.0 curve is unchanged.
+
 A pressure-tested [`model v2.0 / docs r1` proposal](proposed/README_strong_wind_solar__model_v2_0__docs_r1.md)
 rebuilds the cell for an explicit `straight_line_convective` pathway with separate rigid fixed-tilt and
 exact-system-qualified single-axis-tracker records, architecture-specific demand axes, state-aware

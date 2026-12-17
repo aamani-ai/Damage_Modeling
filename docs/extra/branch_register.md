@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-10-20
-updated: 2026-12-10
+updated: 2026-12-16
 status: active
 scope: The branch register — every branch of aamani-ai/Damage_Modeling with who created it, when, when it was last touched, how it stands against main and what should happen to it — plus the branch policy proposed for the owner's confirmation. Refreshed with scripts/reference_helpers/branch_register.py in the same commit as any branch action.
 -->
@@ -93,6 +93,69 @@ prints the current number.* Tags: none. Pull requests on `origin`: #1 (`codex/pu
 merged 2026-06-25); #2, #3, #4, #5 and #6 merged 2026-10-20 (below); #7 closed when its branch was renamed to `dashboard`, its commits carried by #8; #8 and #9 merged 2026-10-22, and #10 on 2026-10-23 (below); #11 open (2026-10-23), from `dashboard`. Remotes: `origin` only
 (`aamani-ai/Damage_Modeling`); the personal fork `Divi-patel/Damage_Modeling` is a dormant mirror at
 `a71ac72`, not a remote. No extra worktrees remain from the October cleanup.
+
+### 2026-12-16: reply to Hazard's 2 Dec review and 14 Dec note (`jl/sj-review-reply-dec`)
+
+On 2026-12-16 JL asked for one pull request that answers SJ's 2 Dec review (Hazard commit `a367db21`) and SJ's
+14 Dec note on hurricane × solar above x = 2. The work is on `jl/sj-review-reply-dec`, created from `main` at
+`758669b`. It holds: hurricane × solar model v2.2 (demand above x = 2 counted and held at DR(2), flagged; model
+v2.1/docs r2 archived unchanged); a promotion condition on the unused convective wind × solar v2.0 draft; the
+flood × substation floor above 10 ft (decided, in force only with a later model v1.1), two registered sources, the price year and a corrected sentence; the
+EF-scale gust basis in the convective wind × real estate proposal (CWRE-3); two correcting Damage entries in the
+Team view; and the November review files under `docs/extra/discussion/curve_evidence_review_2026-11/`. No real
+estate README, sources page or curve is touched. JL is asked before any push, pull request or merge. On JL's word (16 Dec 2026) the branch was pushed and **PR #32** opened against `main`; no reviewer is requested and it is not merged.
+
+Two standing facts, recorded at JL's request:
+
+- **`dashboard-team-view` is kept** as the staging branch for Team view changes. It is fully contained in
+  `main` (PR #31) and is not to be deleted; the next Team view change starts from it after bringing it up to
+  `main`.
+- **`main` was deployed on 11 Dec 2026.** `origin/deploy/damage-curves` now points at `758669b`, the same
+  commit as `main` (it pointed at `5707858` on 10 Dec). This pull request's Team view entries and the
+  hurricane × solar v2.2 pages reach the hosted dashboard only after the dashboard data are rebuilt from `main`
+  and the deploy branch is advanced.
+
+`jl/evidence-tier-rulings` and `jl/evidence-tier-ruling-lines` (PRs #29 and #30) are no longer on `origin`.
+
+Five files here are also changed on DP's open `codex/warehouse-flood-admission` (PR #12): `docs/cells/CATALOGUE.md`,
+`docs/cells/VERSION_REGISTRY.md`, `docs/contracts/machine_readable_artifact_index.json`,
+`docs/extra/guides/README.md` and `tests/test_curve_request_guides.py`. Whichever merges second resolves them;
+the hurricane × solar rows and DP's real estate rows are different rows.
+
+| Branch | What to do |
+|---|---|
+| `jl/sj-review-reply-dec` | Push, open the pull request and merge only on JL's word. Delete on GitHub after the merge (the agent session cannot delete remote branches). |
+| `origin/dashboard-team-view` | **Keep.** Staging branch for Team view changes. |
+| `origin/deploy/damage-curves` | Keep. Deployment pointer, at `main` since 11 Dec. |
+| `origin/codex/warehouse-flood-admission` | DP's, PR #12 open. It changes the real estate READMEs and sources pages, which this work leaves alone. |
+| `origin/claude/hail-solar-docs-r10`, `origin/dashboard`, `origin/cell/real-estate`, `origin/cell/flood-real-estate` | Fully contained in `main`; safe to delete when their creators (DP, JL) agree. |
+| `origin/cell/snow-freeze-real-estate`, `origin/cell/winter-storm-solar-wind`, `origin/validation/damage-core`, `origin/review/cell-curation-audit` | JL's, not merged; JL decides. |
+| `origin/derivation-dashboard`, `origin/deploy/derivation-dashboard` | DP's, not merged; DP decides. |
+
+#### Every branch, 2026-12-16 (script output, facts only)
+
+Printed by `branch_register.py` after every branch on `origin` was fetched explicitly (this checkout's fetch
+setting only fetches `main`). Git author names are shown as initials (JL, DP). The row for
+`jl/sj-review-reply-dec` was read before its final commit, so its commit and file count are the first commit's.
+
+| Branch | Last commit | Last by · on | Age (days) | Created by · on (first commit off main) | Ahead / behind | Merged into main | Files vs main |
+|---|---|---|---|---|---|---|---|
+| `jl/sj-review-reply-dec` | `3ce0e2d` Hurricane x solar model v2.2: count demand above x = 2 and hold it at  | Claude · 2026-12-16 | 0 | Claude · 2026-12-16 | 1 / 0 | no | 66 |
+| `main` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 6 | — | — / — | — | — |
+| `origin/deploy/damage-curves` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 6 | — (fully contained in main) | 0 / 0 | yes | 0 |
+| `origin/main` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 6 | — | — / — | — | — |
+| `origin/dashboard-team-view` | `1dc30ae` Branch register: dashboard-team-view merged as PR #31 on JL's word | Claude · 2026-12-11 | 5 | — (fully contained in main) | 0 / 1 | yes | 0 |
+| `origin/claude/hail-solar-docs-r10` | `0113471` hail_solar docs r10 (model v1.1): the default 3.2 mm curve refit as a  | DP · 2026-11-24 | 22 | — (fully contained in main) | 0 / 74 | yes | 0 |
+| `origin/cell/snow-freeze-real-estate` | `c573bfe` Re-derive snow office/warehouse loss shares; fix freeze Uri attributio | JL · 2026-11-17 | 29 | JL · 2026-11-17 | 2 / 329 | no | 53 |
+| `origin/cell/winter-storm-solar-wind` | `2904466` State the tight-spread sensitivity result in the winter_storm_solar RE | JL · 2026-11-17 | 29 | JL · 2026-10-12 | 4 / 384 | no | 82 |
+| `origin/derivation-dashboard` | `6963d09` Derivation dashboard: task history for the first build and hosting | DP · 2026-11-13 | 33 | DP · 2026-11-12 | 5 / 83 | no | 30 |
+| `origin/deploy/derivation-dashboard` | `9235c7f` Derivation dashboard: open to anyone with the link, no sign-in | DP · 2026-11-13 | 33 | DP · 2026-11-12 | 4 / 83 | no | 25 |
+| `origin/codex/warehouse-flood-admission` | `e94cfb5` Reconcile Damage improvements with the completed building screening sc | DP · 2026-10-26 | 51 | DP · 2026-10-25 | 14 / 246 | no | 102 |
+| `origin/dashboard` | `1fcf439` Record the redeploy that admits infrasure.ai accounts (DCD-D37) | DP · 2026-10-23 | 54 | — (fully contained in main) | 0 / 244 | yes | 0 |
+| `origin/cell/real-estate` | `d8f022a` catalogue: add damage-curve catalogue for all cells | JL · 2026-10-19 | 58 | — (fully contained in main) | 0 / 329 | yes | 0 |
+| `origin/cell/flood-real-estate` | `bc27524` flood_real_estate: normalise CSV line endings to LF | JL · 2026-10-12 | 65 | — (fully contained in main) | 0 / 377 | yes | 0 |
+| `origin/validation/damage-core` | `4bf4103` Add Damage Core validation report | JL · 2026-09-15 | 92 | JL · 2026-09-15 | 1 / 386 | no | 1 |
+| `origin/review/cell-curation-audit` | `c094682` review checkinglist for curation | JL · 2026-08-27 | 111 | JL · 2026-08-27 | 1 / 391 | no | 2 |
 
 ### Recently closed
 

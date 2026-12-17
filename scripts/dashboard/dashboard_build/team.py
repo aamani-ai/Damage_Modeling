@@ -14,7 +14,7 @@ from .plain_reasons import short_words as plain_words_short
 REVIEW = OUT / "team_review.json"
 HAIL_BOOK = "docs/cells/hail_solar/current/damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx"
 HAIL_DOSSIER = "docs/cells/hail_solar/current/hail_solar_curve_derivation_dossier_v1_3.md"
-TC_SOLAR_BOOK = "docs/cells/tropical_cyclone_wind_solar/current/damage_curve_records_tropical_cyclone_wind_solar__model_v2_1__docs_r2.xlsx"
+TC_SOLAR_BOOK = "docs/cells/tropical_cyclone_wind_solar/current/damage_curve_records_tropical_cyclone_wind_solar__model_v2_2__docs_r1.xlsx"
 STRONG_SOLAR_BOOK = "docs/cells/strong_wind_solar/current/damage_curve_records_model_v1_0_docs_r1_strong_wind_solar.xlsx"
 WT_WIND_BOOK = "docs/cells/wind_tornado_wind/current/damage_curve_records_v1_0_wind_tornado_wind.xlsx"
 # Support and fieldwork that no curve in the cell carries: shown "cost unallocated · not counted" (JL, 1 Dec).
