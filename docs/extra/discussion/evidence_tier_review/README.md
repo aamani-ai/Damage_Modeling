@@ -1,14 +1,14 @@
 <!--
-author: owner-directed (Divy) · agent-drafted
+author: owner-directed (DP) · agent-drafted
 created: 2026-12-04
-updated: 2026-12-16
+updated: 2026-12-17
 status: active
-scope: Reasoning node — what the evidence-tier system (T1–T4, in use since June 2026) gets right and wrong, and what to change so every curve and every hazard × asset box can say the nature of its support in one word. For Jung A to rule (J1–J5). Promotion target: docs/plans/damage_curve_dashboard/decisions.md (team view and words) and docs/extra/damage_curve_skill/02_design_guides/PARAMETER_TIER_AND_RATIONALE.md (the tier rules).
+scope: Reasoning node — what the evidence-tier system (T1–T4, in use since June 2026) gets right and wrong, and what to change so every curve and every hazard × asset box can say the nature of its support in one word. For JL to rule (J1–J5). Promotion target: docs/plans/damage_curve_dashboard/decisions.md (team view and words) and docs/extra/damage_curve_skill/02_design_guides/PARAMETER_TIER_AND_RATIONALE.md (the tier rules).
 -->
 
 # Evidence tiers: what to keep, what to fix
 
-> **Status: active.** Iteration 1, 4 December 2026, written for **Jung A** to read and rule. Nothing in the curves,
+> **Status: active.** Iteration 1, 4 December 2026, written for **JL** to read and rule. Nothing in the curves,
 > catalogue or dashboard has changed. Every number below comes from the scripts in [`evidence/`](evidence/).
 > Rulings added 10 December 2026: section 7, with the reasoning in section 8. DP's reply of 16 December 2026 is
 > recorded at the end of section 8.
@@ -98,7 +98,7 @@ Contrast, wind × tornado (`wind_tornado_wind`): blade, tower, nacelle and found
 them cites NIST and DOE fragility sources for the *form*. Under J2 (c) the reader would see "our judgment, within a
 published form" instead of the same word a placeholder gets.
 
-## 5. Decisions for Jung A
+## 5. Decisions for JL
 
 ### J1 · What one word does a hazard × asset box carry?
 
@@ -317,10 +317,11 @@ with leaving the shared terminology open for SM. DP prefers the four kinds of T4
 
 DP also asked that every coverage figure say whether support is included (the coverage note under J1).
 
-**Tower finding (16 Dec).** The hurricane × wind farm tower shows shape T3 in the catalogue, but its 90 km/h
-no-damage speed is a T4 shape number (now placeholder, see J2) on all three tower curves, the default included. By
+**Tower finding (16 Dec).** The hurricane × wind farm tower showed shape T3 in the catalogue, but its 90 km/h
+no-damage speed is a T4 shape number (now placeholder, see J2) on all four tower curve records, the default included. By
 the weakest-number rule the tower's shape becomes T4. So the live parts that change under the rule are two, not one:
-flood × BESS separate PCS and the hurricane × wind farm tower. Applying DP's second distinction to the 15 owner-rule
+flood × BESS separate PCS and the hurricane × wind farm tower. Both are applied in the catalogue (17 Dec), whose
+shape-and-cost rule now states the weakest-number rule. Applying DP's second distinction to the 15 owner-rule
 rows (below) changes no other part, because the other parts those rows touch are already T4.
 
 **The 15 owner-rule rows (16 Dec).** *Use rule* = a rule about eligibility or use, outside the grade. *Grade shown* =
