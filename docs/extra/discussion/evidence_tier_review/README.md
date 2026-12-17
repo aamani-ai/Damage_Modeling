@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-12-04
-updated: 2026-12-10
+updated: 2026-12-16
 status: active
 scope: Reasoning node — what the evidence-tier system (T1–T4, in use since June 2026) gets right and wrong, and what to change so every curve and every hazard × asset box can say the nature of its support in one word. For Jung A to rule (J1–J5). Promotion target: docs/plans/damage_curve_dashboard/decisions.md (team view and words) and docs/extra/damage_curve_skill/02_design_guides/PARAMETER_TIER_AND_RATIONALE.md (the tier rules).
 -->
@@ -10,7 +10,8 @@ scope: Reasoning node — what the evidence-tier system (T1–T4, in use since J
 
 > **Status: active.** Iteration 1, 4 December 2026, written for **Jung A** to read and rule. Nothing in the curves,
 > catalogue or dashboard has changed. Every number below comes from the scripts in [`evidence/`](evidence/).
-> Rulings added 10 December 2026: section 7, with the reasoning in section 8.
+> Rulings added 10 December 2026: section 7, with the reasoning in section 8. DP's reply of 16 December 2026 is
+> recorded at the end of section 8.
 
 **Starting problem.** At the 3 December Risk Modeling Call the team asked for one plain category per damage curve
 that says what its support is (taken from a study, derived, a proxy, or our own judgment). This repository has graded
@@ -238,19 +239,38 @@ curve yet → research), *no damage expected* (judged zero in the team view → 
 expected · 12% support cost. Clients can see the simpler "not priced" vs "no damage expected". The profile measures
 coverage, not loss. Value shares don't need a tier. They should match the value list or carry a written reason.
 
-**J2 · Four kinds of T4, not two.** Under bounded/placeholder, 75 of the 79 T4 numbers come out placeholder, and
-section 4's wind × tornado example ("within a published form") fits neither. Proposed kinds and counts:
+*Coverage note (added 16 Dec, from DP's reply).* Every coverage figure says whether replacement support is included,
+and what assumption puts it there. Hail × solar shows why. Module hardware alone is 33.18% of physical replaceable
+value. The hail artifact's Hazard-compatible profile adds 12.17% of replacement support, all charged to module damage
+(a T4 allocation), for 45.35%. CONUS Delivery 2 uses the 45.35% profile; Deep uses the 33.18% module share alone. So
+the same hail event touches a different share of value in the two runs, and neither figure is wrong as long as it says
+which one it is. Sources: [standard 24](../../../contracts/standards/24_asset_to_artifact_mapping_standard.md) (its
+hail × solar crosswalk) and the [hail × solar request guide](../../guides/hail_solar_curve_request_guide.md).
+Wildfire × solar is a second case. Its curve does price the replacement-support share, on expert judgment (a T4 rule:
+support is damaged in the same proportion as the direct and civil equipment, 189.59 of 877.80 $/kWdc of physical
+replaceable value). The team view, and so the 4 Dec measure, counts that 12% share as "no curve". It should read
+"support cost, priced on expert judgment".
+
+**J2 · Four kinds of T4, not two.** Under bounded/placeholder, 77 of the 79 T4 numbers come out placeholder, and
+section 4's wind × tornado example ("within a published form") fits neither. Proposed kinds and counts (updated
+16 Dec, see below):
 
 | Kind | Meaning | Count |
 |---|---|---:|
-| bounded | a source gives the number or a range around it | 4 |
+| bounded | a source gives the number or a range around it | 2 |
 | form only | a source about this asset or how it fails gives the shape, not the number | 20 |
-| placeholder | nothing about this asset sets the number | 40 |
-| owner rule | a decision about use, not a damage estimate (e.g. "freshwater only") | 15 |
+| placeholder | nothing about this asset sets the number | 42 |
+| owner rule | a decision by the owner, not a damage estimate (e.g. "freshwater only"); use rule 8 · grade shown 7 | 15 |
 
 Wind × tornado counts as placeholder: its only shape source is a NIST note about buildings, which the 30 Nov review
-found never mentions turbines. Two of the four "bounded" rows are Jaimes's own assumptions (see the copy rule
-below). Owner rules are listed beside the curve and don't count toward its evidence grade.
+found never mentions turbines. On 10 Dec this table read bounded 4 · placeholder 40. On DP's point (16 Dec), the two
+hurricane × wind farm rows taken from Jaimes et al. (the 90 km/h no-damage speed and the damage-state cost ratios)
+move to placeholder, with the note "assumed by the published author": a source states them, but nothing in the source
+constrains them. The two bounded rows left are both hurricane × BESS repair costs taken from a related cost benchmark.
+Owner rules split in two (DP's second distinction, 16 Dec). The 8 *use rules* decide where or how a curve is used;
+they are listed beside the curve and don't count toward its evidence grade. The 7 *grade shown* rows are numbers the
+owner chose that change damage or loss; they keep their T4 grade visible and count under the weakest-number rule.
+When PR #32's hurricane × solar v2.2 merges, the split becomes 7 / 8. The 15 rows are listed at the end of section 8.
 
 **J3 · Three notes for SM's review.**
 
@@ -270,11 +290,12 @@ below). Owner rules are listed beside the curve and don't count toward its evide
 **Two new rules for the tier guide.**
 
 - **Weakest number.** A part's shape (or cost) grade is its weakest load-bearing number, taken from the default
-  curve. Variants and add-ons carry their own grades, and owner rules are left out. This is the same logic as
-  DCD-D28, one level down, and it gives J5 something to check against. Example: flood × BESS separate PCS shows T3
-  because its depth points are borrowed from the solar inverter curve, but its entry depth, deep-water and
-  salt-water pieces are all T4 and drive the result. Under the rule it becomes T4. It is the only live part that
-  changes.
+  curve. Variants and add-ons carry their own grades, and owner rules about use are left out (owner-chosen numbers
+  that change loss count, from 16 Dec). This is the same logic as DCD-D28, one level down, and it gives J5 something
+  to check against. Example: flood × BESS separate PCS shows T3 because its depth points are borrowed from the solar
+  inverter curve, but its entry depth, deep-water and salt-water pieces are all T4 and drive the result. Under the
+  rule it becomes T4. On 10 Dec this was the only live part that changes; on 16 Dec it is two (see the tower finding
+  below).
 - **Copied published curves.** Grade them by the evidence the publisher used, not by the fact that they are
   published (unknown basis: say so, and no higher than T3). The EF-scale damage speeds in convective wind × real
   estate ("expert elicitation") would go from T3 to T4, and the Hazus copies need a check. These sit mostly in the
@@ -283,6 +304,51 @@ below). Owner rules are listed beside the curve and don't count toward its evide
 **How sure.** The T4 counts are a first pass from each row's written reasoning, spot-checked by opening the sources
 for the bounded rows, convective wind × solar and wind × tornado. The full mapping with SJ may shift them slightly.
 The weakest-number test checked part words only, since 41 numbers lack a shape/cost role (J4).
+
+**DP's response, 16 Dec.** DP agrees with both grading rules (weakest number and the copy rule), with backfilling the
+missing records as each cell is revised, with adding grades to the review, with "expert judgment" as the term, and
+with leaving the shared terminology open for SM. DP prefers the four kinds of T4, with two distinctions:
+
+1. An assumption made by a published author is not a number constrained by evidence. It counts as placeholder, not
+   bounded (applied to the J2 table above).
+2. An owner rule about eligibility or use can sit outside the evidence grade. But if an owner-selected number changes
+   the estimated damage or loss (an onset depth or speed, a cut-off, a full-replacement choice), its evidence grade
+   stays visible.
+
+DP also asked that every coverage figure say whether support is included (the coverage note under J1).
+
+**Tower finding (16 Dec).** The hurricane × wind farm tower shows shape T3 in the catalogue, but its 90 km/h
+no-damage speed is a T4 shape number (now placeholder, see J2) on all three tower curves, the default included. By
+the weakest-number rule the tower's shape becomes T4. So the live parts that change under the rule are two, not one:
+flood × BESS separate PCS and the hurricane × wind farm tower. Applying DP's second distinction to the 15 owner-rule
+rows (below) changes no other part, because the other parts those rows touch are already T4.
+
+**The 15 owner-rule rows (16 Dec).** *Use rule* = a rule about eligibility or use, outside the grade. *Grade shown* =
+an owner-chosen number that changes damage or loss, so its T4 grade stays visible. Rows are read from the live curve
+files on `main` at `758669b`.
+
+| # | Cell · row | What it does | Sort |
+|---:|---|---|---|
+| 1 | Flood × wind farm · freshwater only | numbers for fresh water only; salt water is withheld | use rule |
+| 2 | Hurricane × wind farm · value quarantine | keeps the published value base from being mapped onto today's turbine value | use rule |
+| 3 | Hurricane × wind farm · withheld, not zero | parts with no curve report "withheld", never $0 | use rule |
+| 4 | Hurricane × solar · hard-zero treatment | zero only at zero wind, no "no damage" band; the low-wind damage comes from the medians, graded on their own row | use rule |
+| 5 | Hurricane × solar · scenario loss withheld | loss withheld (main today); PR #32's v2.2 replaces it with the hold-at-DR(2) rule above x = 2, an owner-chosen number that changes loss (grade shown) | use rule |
+| 6 | Hurricane × BESS · pressure axis (BW-P01) | x = (event gust ÷ design gust)², the physics definition of the input, not an owner-chosen number | use rule |
+| 7 | Wildfire × wind farm · out-of-range input | inputs that are not whole classes, or are out of range, are rejected | use rule |
+| 8 | Wildfire × BESS · limits (BWF-P10) | no blanket protection, no default exposed share, no random draw, no leftover zero | use rule |
+| 9 | Flood × BESS · entry at 0.30 m | replace once water is above 0.30 m (an onset depth) | grade shown |
+| 10 | Flood × BESS · salt water above 0.30 m | full replacement in the salt-water variant | grade shown |
+| 11 | Hurricane × BESS · major damage = full replacement (BW-P05) | whole cabinet replaced | grade shown |
+| 12 | Hurricane × BESS · destroyed = full replacement (BW-P06) | destroyed unit replaced once | grade shown |
+| 13 | Hurricane × BESS · national wind reference (BW-P08) | which design-wind map sets x's denominator; none chosen yet, and the choice will change x | grade shown |
+| 14 | Wildfire × BESS · full replacement (BWF-P08) | $1.05M chosen over the $334k and $204k repair options | grade shown |
+| 15 | Wildfire × solar · support-cost allocation | support damaged in the same proportion as direct and civil equipment (see the J1 coverage note) | grade shown |
+
+Use rule 8 · grade shown 7 on `main` today; 7 / 8 once v2.2 merges (row 5). The list was rebuilt on 16 Dec from the
+10–14 Dec sort of the 79 rows, which was not saved as a file. That sort named "four hurricane × BESS policy choices"
+without listing them; they were identified as BW-P01, P05, P06 and P08, the only reading that matches all four kind
+counts (the cell's other rows are BW-P03 and P04, bounded, and BW-P02 and P07, placeholder).
 
 ## Evidence
 

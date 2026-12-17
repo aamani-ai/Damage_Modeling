@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-10-20
-updated: 2026-12-10
+updated: 2026-12-16
 status: active
 scope: The branch register — every branch of aamani-ai/Damage_Modeling with who created it, when, when it was last touched, how it stands against main and what should happen to it — plus the branch policy proposed for the owner's confirmation. Refreshed with scripts/reference_helpers/branch_register.py in the same commit as any branch action.
 -->
@@ -62,31 +62,35 @@ On 2026-12-10 JL ruled on the five questions in DP's evidence-tier review. The r
 
 On 2026-12-10 JL asked for `dashboard-team-view` to be brought up to date with `main` and for one more Hazard entry. `main` (`3f46ae3`, PRs #29 and #30) was merged into the branch as `bfb8dd1`, which keeps `90b94b5` unchanged (a rebase would have rewritten it and needed a force-push). The new commit adds a Hazard "question" on flood × wind farm for `FW_HAZUS_2_1_SUBSTATION_SCREENING_PWL`, sourced to line 469 of SJ's 2 Dec review summary (`2026-12-02_damage_curve_review_pt1.md` at Hazard commit `a367db21`): findings 4 and 5 (FSS-3, FSS-4) and the test gap FSS-8 apply to this cell too. It also adds one line at the top of every review log on the dashboard. Only the Team view data was rebuilt; the flood × wind farm tile stays yellow and the count of red tiles stays at 11. The branches `jl/evidence-tier-rulings` and `jl/evidence-tier-ruling-lines` are no longer on `origin`.
 
+On 2026-12-16 JL asked for a small pull request that adds DP's 16 Dec reply to the evidence-tier review (`docs/extra/discussion/evidence_tier_review/README.md`): a coverage note under J1, the two hurricane × wind farm rows assumed by their published author moved from bounded to placeholder, DP's response in section 8, the 15 owner-rule rows sorted (use rule 8 · grade shown 7, on JL's word) and the hurricane × wind farm tower finding. The work is on `evidence-tier-clarifications`, created from `main` at `758669b`. It is documentation only and leaves the discussion index untouched, so it merges cleanly beside PR #32, which adds a row next to this node's row. JL is asked before any push, pull request or merge.
+
 | Branch | Last commit | Created · last touched | Ahead / behind `main` | Merged | Files vs main | What to do |
 |---|---|---|---|---|---|---|
 | `dashboard-team-view` (local; `origin` still at `90b94b5`, 1 / 5) | this commit, on top of merge `bfb8dd1` (`main` at `3f46ae3` merged in) | 2026-11-24 · 2026-12-10 | 3 / 0 | **PR #28** merged on 2026-12-02 (`b947a6a`); `90b94b5`, the merge and the flood × wind farm commit reach `main` through PR #31 | 5 | Pushed and merged into `main` as **PR #31** on JL's word (2026-12-10). Delete the branch on GitHub (the agent session cannot). |
 | `origin/deploy/damage-curves` | `5707858`, dashboard data rebuilt from `main` at `06b5c22` | 2026-10-22 · 2026-12-02 | 0 / 5 | yes | 0 | Deployment pointer. It does not yet carry the Team view's 2 Dec and 10 Dec entries; their data were built on Linux and are to be rebuilt on the Mac before deploy. |
 
-#### Every branch on `origin`, 2026-12-10 (script output, facts only)
+#### Every branch on `origin`, 2026-12-16 (script output, facts only)
 
-Printed by `branch_register.py --fetch` after every branch on `origin` was fetched explicitly (this checkout's fetch setting only fetches `main`). The script's clock read 2026-12-11 (UTC). Git author names are shown as initials (JL, DP). Rows for branches not discussed above carry no recommendation here: their creators decide (see the policy below).
+Printed by `branch_register.py` after every branch on `origin` was fetched explicitly (this checkout's fetch setting only fetches `main`). The script's clock read 2026-12-17 (UTC). Git author names are shown as initials (JL, DP). The row for `evidence-tier-clarifications` was read before its commit, so it shows `main`. Rows for branches not discussed above carry no recommendation here: their creators decide (see the policy below).
 
-| Branch | Last commit | Last by · on | Age (days) | Created by · on (first commit off main) | Ahead / behind | Merged into main | Files vs main |
 |---|---|---|---|---|---|---|---|
-| `origin/main` | `3f46ae3` Merge pull request #30 from aamani-ai/jl/evidence-tier-ruling-lines | JL · 2026-12-10 | 1 | — | — / — | — | — |
-| `origin/dashboard-team-view` | `90b94b5` Team view: log Hazard's 2 Dec review of the three orange-ringed pairs | Claude · 2026-12-03 | 8 | Claude · 2026-12-03 | 1 / 5 | no | 3 |
-| `origin/deploy/damage-curves` | `5707858` dashboard: rebuild data from main at 06b5c22 | JL · 2026-12-02 | 9 | — (fully contained in main) | 0 / 5 | yes | 0 |
-| `origin/claude/hail-solar-docs-r10` | `0113471` hail_solar docs r10 (model v1.1): the default 3.2 mm curve refit as a | DP · 2026-11-24 | 17 | — (fully contained in main) | 0 / 69 | yes | 0 |
-| `origin/cell/snow-freeze-real-estate` | `c573bfe` Re-derive snow office/warehouse loss shares; fix freeze Uri attributio | JL · 2026-11-17 | 24 | JL · 2026-11-17 | 2 / 324 | no | 53 |
-| `origin/cell/winter-storm-solar-wind` | `2904466` State the tight-spread sensitivity result in the winter_storm_solar RE | JL · 2026-11-17 | 24 | JL · 2026-10-12 | 4 / 379 | no | 82 |
-| `origin/derivation-dashboard` | `6963d09` Derivation dashboard: task history for the first build and hosting | DP · 2026-11-13 | 28 | DP · 2026-11-12 | 5 / 78 | no | 30 |
-| `origin/deploy/derivation-dashboard` | `9235c7f` Derivation dashboard: open to anyone with the link, no sign-in | DP · 2026-11-13 | 28 | DP · 2026-11-12 | 4 / 78 | no | 25 |
-| `origin/codex/warehouse-flood-admission` | `e94cfb5` Reconcile Damage improvements with the completed building screening sc | DP · 2026-10-26 | 46 | DP · 2026-10-25 | 14 / 241 | no | 102 |
-| `origin/dashboard` | `1fcf439` Record the redeploy that admits infrasure.ai accounts (DCD-D37) | DP · 2026-10-23 | 49 | — (fully contained in main) | 0 / 239 | yes | 0 |
-| `origin/cell/real-estate` | `d8f022a` catalogue: add damage-curve catalogue for all cells | JL · 2026-10-19 | 53 | — (fully contained in main) | 0 / 324 | yes | 0 |
-| `origin/cell/flood-real-estate` | `bc27524` flood_real_estate: normalise CSV line endings to LF | JL · 2026-10-12 | 60 | — (fully contained in main) | 0 / 372 | yes | 0 |
-| `origin/validation/damage-core` | `4bf4103` Add Damage Core validation report | JL · 2026-09-15 | 87 | JL · 2026-09-15 | 1 / 381 | no | 1 |
-| `origin/review/cell-curation-audit` | `c094682` review checkinglist for curation | JL · 2026-08-27 | 106 | JL · 2026-08-27 | 1 / 386 | no | 2 |
+| `origin/jl/sj-review-reply-dec` | `eb32269` Team view: final 16 Dec conditions for the seven hurricane x solar cur | Claude · 2026-12-16 | 1 | Claude · 2026-12-16 | 8 / 0 | no | 142 |
+| `evidence-tier-clarifications` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 7 | — (fully contained in main) | 0 / 0 | yes | 0 |
+| `main` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 7 | — | — / — | — | — |
+| `origin/deploy/damage-curves` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 7 | — (fully contained in main) | 0 / 0 | yes | 0 |
+| `origin/main` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 7 | — | — / — | — | — |
+| `origin/dashboard-team-view` | `1dc30ae` Branch register: dashboard-team-view merged as PR #31 on JL's word | Claude · 2026-12-11 | 6 | — (fully contained in main) | 0 / 1 | yes | 0 |
+| `origin/claude/hail-solar-docs-r10` | `0113471` hail_solar docs r10 (model v1.1): the default 3.2 mm curve refit as a  | DP · 2026-11-24 | 23 | — (fully contained in main) | 0 / 74 | yes | 0 |
+| `origin/cell/snow-freeze-real-estate` | `c573bfe` Re-derive snow office/warehouse loss shares; fix freeze Uri attributio | JL · 2026-11-17 | 30 | JL · 2026-11-17 | 2 / 329 | no | 53 |
+| `origin/cell/winter-storm-solar-wind` | `2904466` State the tight-spread sensitivity result in the winter_storm_solar RE | JL · 2026-11-17 | 30 | JL · 2026-10-12 | 4 / 384 | no | 82 |
+| `origin/derivation-dashboard` | `6963d09` Derivation dashboard: task history for the first build and hosting | DP · 2026-11-13 | 34 | DP · 2026-11-12 | 5 / 83 | no | 30 |
+| `origin/deploy/derivation-dashboard` | `9235c7f` Derivation dashboard: open to anyone with the link, no sign-in | DP · 2026-11-13 | 34 | DP · 2026-11-12 | 4 / 83 | no | 25 |
+| `origin/codex/warehouse-flood-admission` | `e94cfb5` Reconcile Damage improvements with the completed building screening sc | DP · 2026-10-26 | 52 | DP · 2026-10-25 | 14 / 246 | no | 102 |
+| `origin/dashboard` | `1fcf439` Record the redeploy that admits infrasure.ai accounts (DCD-D37) | DP · 2026-10-23 | 55 | — (fully contained in main) | 0 / 244 | yes | 0 |
+| `origin/cell/real-estate` | `d8f022a` catalogue: add damage-curve catalogue for all cells | JL · 2026-10-19 | 59 | — (fully contained in main) | 0 / 329 | yes | 0 |
+| `origin/cell/flood-real-estate` | `bc27524` flood_real_estate: normalise CSV line endings to LF | JL · 2026-10-12 | 66 | — (fully contained in main) | 0 / 377 | yes | 0 |
+| `origin/validation/damage-core` | `4bf4103` Add Damage Core validation report | JL · 2026-09-15 | 93 | JL · 2026-09-15 | 1 / 386 | no | 1 |
+| `origin/review/cell-curation-audit` | `c094682` review checkinglist for curation | JL · 2026-08-27 | 112 | JL · 2026-08-27 | 1 / 391 | no | 2 |
 
 *"Behind" is left blank for Jung A's rows because `main` moved by six merge commits on 2026-10-20; the script
 prints the current number.* Tags: none. Pull requests on `origin`: #1 (`codex/publish-v2-5-implementation`,
