@@ -48,9 +48,15 @@ generated catalogue.
 | `left_out` | no | Parts deliberately left out of the cell, each `{part, reason, decision}` — a modelling choice, shown apart from `not_covered` ("no curve yet"). Empty or absent today |
 
 **Shape and cost.** *Shape* is what sets how damage rises with the hazard; *cost* is what turns that damage into a
-share of value. Each is given the tier its source carries in the cell's own tier table (the parameter rows for curve
-points or curve shape → shape; cost ratios, value denominators or cost mappings → cost). Where a source table already
-gives damage as a share of value (e.g. Hazus loss ratios), shape and cost share that tier.
+share of value. Each takes the **weakest number** behind it in the cell's own tier table (the parameter rows for
+curve points or curve shape → shape; cost ratios, value denominators or cost mappings → cost): one T4 number on the
+row's default curve makes that side T4, even when the rest is T2 or T3. Where a source table already gives damage as
+a share of value (e.g. Hazus loss ratios), shape and cost share that tier. Owner rules are of two kinds. A rule about
+where or how the curve is used (e.g. "freshwater only", "withheld, not zero", reject out-of-range input) is left out
+of the grade. A number the owner chose that changes damage or loss (an onset depth or speed, a cut-off, a
+full-replacement choice) counts like any other number. Variants and add-ons carry their own grade and do not pull the
+default down; the basis line names them. This matches the weakest-number rule and DP's 16 Dec distinctions in the
+[evidence-tier review](../../extra/discussion/evidence_tier_review/README.md) (section 8).
 
 **Note types** (at most two per row, short): `reused_from`, `not_a_hazard_profile`, `opt_in_only`, `key_assumption`,
 `known_bias`.
