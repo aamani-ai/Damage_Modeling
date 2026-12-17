@@ -87,7 +87,8 @@ Hazard's.
 - No Hazard run has used model v2.2. The Everglades M0→M4 experiment behind model v2.1 was not rerun.
 - The loss figures in SJ's 14 Dec 2026 note (about 4% nationally, 53% in the worst cell, +4.3% under hold) are
   SJ's and were not rerun.
-- The Ceferino, Lin & Xi 2023 figures quoted in that note were not checked against the paper.
+- The Ceferino, Lin & Xi 2023 figures quoted in that note were not checked for this validation. A separate
+  check of the paper was made on 17 Dec 2026 (decision log, answer to question 3); it changes no parameter.
 - Known-answer floats were written on Linux; the validator compares floats within 1e-9 relative, as the
   model v2.1 validator does, because macOS and Linux differ in the last digits.
 

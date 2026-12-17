@@ -106,6 +106,8 @@ The rule is interim and is reviewed at the next model version of this cell, what
 version. Any of these reopens it sooner (also written on row `TCWS2-P002`):
 
 1. field or claims evidence mapped onto x, for example a checked reading of Ceferino, Lin & Xi 2023;
+   (looked at on 17 Dec 2026, see the answer to question 3 below: the rule stays for v2.2, and
+   upper-resistance is the first scenario to revisit, after the design-wind decision)
 2. a formal elicitation;
 3. any change to the curve at or near x = 2;
 4. PML or TVaR delivered to a client;
@@ -122,9 +124,18 @@ version. Any of these reopens it sooner (also written on row `TCWS2-P002`):
    frequency, flag them, and label EAL, PML and TVaR that include them. Dropping them is no longer intended.
    This takes effect when a consumer adopts model v2.2; until then it keeps current behaviour.
 3. **Is there evidence above 2, and is extending the range worth doing?** Not in this release. Extending
-   means reviewing the placeholder parameters, not only the edge. Ceferino, Lin & Xi 2023 is the candidate
-   evidence; a checked mapping of it onto x is trigger 1. The figures quoted from it in SJ's note were not
-   checked against the paper here.
+   means reviewing the placeholder parameters, not only the edge. *Updated 17 Dec 2026, replacing the answer of
+   16 Dec, which had not checked the paper.* Ceferino, Lin & Xi 2023 was read against the curve on 17 Dec
+   ([check](../../../extra/discussion/curve_evidence_review_2026-11/ceferino_2023_check.md)):
+   - **Below x = 2** the paper sits between our central and upper-resistance scenarios. Central matches it if
+     the sites' design gust is 72 m/s, and is somewhat fragile if it is 63 m/s.
+   - **Above x = 2** the paper's failure chance keeps rising. So the hold fits the central scenario, which is
+     already at 0.80, but looks too low for upper-resistance, which is held at 0.58.
+   - **What it is.** A check only (claim register `TCWS-C006`, `TCWS-C010`): 14 sites, modelled winds, a
+     chance of site failure, not a damage ratio. No curve parameter rests on it; all stay Tier 4.
+   - **Reopen trigger 1** (a checked mapping onto x) has therefore been looked at. The rule stays for model
+     v2.2. Upper-resistance is the first scenario to revisit, after the design-wind decision (HWS-5), because
+     that choice alone moves the paper's x by about 30%.
 4. **Does the same answer apply to `strong_wind_solar`?** The live convective wind × solar curve (model v1.0)
    has no edge at 2 and is not affected. The unused model v2.0 draft, which has the 0 to 2 range, now carries
    a condition: before promotion, replace "withhold above 2" with "hold at DR(2), flagged".
@@ -143,3 +154,6 @@ version. Any of these reopens it sooner (also written on row `TCWS2-P002`):
   supporting the hold), and issue HWS-2.
 - This repository: commits `f8b5ec3` and `4f595e5`; the model v2.1/docs r2 artifact, from which the DR(2)
   values were recomputed.
+- Ceferino, Lin & Xi (2023), *Reliability Engineering & System Safety* 229, 108896 (source `TCWS-S002`), as
+  read in the 17 Dec 2026 check linked above. That check read the main text; it did not open the paper's
+  supplementary site table.
