@@ -40,6 +40,8 @@ assembly atom. All component and wind-specific units remain withheld; current Ha
 power loss results. Same-unit scenario loss requires explicit substation value and exposure. The model-v0.1
 zero-curve scaffold remains the component-level evidence audit.
 
+`tropical_cyclone_wind_solar` is current at [model v2.2 / docs r1](tropical_cyclone_wind_solar/current/README.md) (2026-12-16): model v2.1 with demand above x = 2 counted and held at DR(2), flagged, on the fixed-tilt and site-facility axes. The paragraph below is the earlier proposal history.
+
 `tropical_cyclone_wind_solar` now leads with a noncanonical
 [`model v2.1 / docs r1` coverage-complete screening candidate](tropical_cyclone_wind_solar/proposed/README_tropical_cyclone_wind_solar__model_v2_1__docs_r1.md). It preserves v2.0's Perry and four array records, adds five Tier-4 site-facility records, and reconciles a named 100%-physical-value profile into plant DR, loss per kWdc, and optional scenario dollars. The qualified fixed/tracker/site axes and attained-state controls remain; annual/tail metrics remain consumer-owned. Models v0.1, v1.0, and v2.0 remain preserved alternatives. The v2.1 candidate has no
 artifact-index entry, `current/` package, changelog event, package release, or consumer cutover.

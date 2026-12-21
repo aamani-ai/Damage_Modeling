@@ -1,7 +1,7 @@
 ---
 author: "owner-directed (Divy) · agent-implemented"
 created: 2026-10-16
-updated: 2026-10-16
+updated: 2026-12-16
 status: active
 scope: Standalone Substation Flood assembly screening, using existing hazard methods.
 ---
@@ -10,9 +10,9 @@ scope: Standalone Substation Flood assembly screening, using existing hazard met
 
 Owner-selected first delivery: one canonical station, existing Pluvial/Riverine/Coastal hazard methods, both map resolutions, tagged zero contributions where unsupported. This is a separate standalone cell; it does not promote or loosen the existing `flood_wind` contract.
 
-Read [derivation and seven-step audit](derivation.md), [metadata](metadata.md), [curve audit](curve_audit.csv) and [capability](flood_substation__model_v1_0__docs_r1__capability.json). The curve is the exact legacy Hazus table. Coastal reuse is explicitly T4 and depth-only. No intrinsic spread, component curves, saline/wave adjustment or >10 ft response is invented.
+Read [derivation and seven-step audit](derivation.md), [metadata](metadata.md), [curve audit](curve_audit.csv) and [capability](flood_substation__model_v1_0__docs_r1__capability.json). The curve is the exact legacy Hazus table. Coastal reuse is explicitly T4 and depth-only. No intrinsic spread, component curves, saline/wave adjustment or curve shape above 10 ft is invented.
 
-Annual metrics belong to Hazard and are conditional on the machine-declared probability, value, cap and coverage checks. Missing DR remains null; the owner's zero-with-tag convention belongs to the consumer's modeled-contribution projection. Complete grid rows are not complete physical risk coverage. National scientific/release identity remains Hazard-owned.
+Annual metrics belong to Hazard and are conditional on the machine-declared probability, value, cap and coverage checks. Missing DR remains null. **The artifact still withholds above 10 ft (model v1.0):** no damage ratio is returned there, and a withheld depth is unknown, not $0. A floor is decided for later (2026-12-16): 15% or more, flagged as a lower bound ("≥"). It applies once Hazard's siting fix is in and a model v1.1 is released; see [derivation](derivation.md), "Above 10 ft". The zero-with-tag convention applies only to a missing source depth, in the consumer's modeled-contribution projection. Complete grid rows are not complete physical risk coverage. National scientific/release identity remains Hazard-owned.
 
 
 ## Physical scope and coverage

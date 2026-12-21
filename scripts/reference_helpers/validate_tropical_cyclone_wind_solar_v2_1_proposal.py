@@ -439,8 +439,15 @@ def validate_governance(artifact: Mapping[str, Any]) -> tuple[int, int, int, int
     for expected_hash in (sha(ARTIFACT), sha(CAPABILITY), sha(KATS), sha(WORKBOOK)):
         require(expected_hash in report, f"validation report missing hash {expected_hash}")
     if current_entries:
-        require(current_entries[0]["sha256"] in guide, "canonical usage guide pin is stale")
-        require(Path(current_entries[0]["path"]).name in guide, "canonical usage guide path is stale")
+        # The v2.1 guide pins the v2.1/docs r2 release. A later canonical release (model v2.2) has its own
+        # guide and holds the index entry, so the v2.1 guide is checked against the archived v2.1 release.
+        release = ROOT / "docs/cells/tropical_cyclone_wind_solar/archive/model_v2_1__docs_r2" / (
+            "tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
+        )
+        if not release.exists():
+            release = ROOT / current_entries[0]["path"]
+        require(sha(release) in guide, "v2.1 usage guide pin is stale")
+        require(release.name in guide, "v2.1 usage guide path is stale")
     else:
         require(guide.count(artifact_hash) >= 3, "proposal usage guide artifact pins are stale")
     require(artifact_hash in handoff, "Hazard handoff artifact pin is stale")

@@ -117,6 +117,20 @@ def _capability_ref(
     }
 
 
+def _site_axis_limits(ratio: float, flags: list[str]) -> float:
+    """Model v2.1 range rule for the site-facility axis: reject outside [0, 2].
+
+    Kept as its own function so the model v2.2 evaluator can apply its hold-at-DR(2) rule above 2
+    without copying this module. Behaviour for model v2.1 is unchanged.
+    """
+    if ratio < 0 or ratio > 2:
+        raise TropicalCycloneWindSolarV21EvaluationError(
+            "SITE_AXIS_OUTSIDE_VALID_RANGE",
+            "site facility demand ratio must be within [0,2]",
+        )
+    return ratio
+
+
 def _site_axis(request: Mapping[str, Any]) -> tuple[float, dict[str, Any], list[str]]:
     bridge_id = _text(
         request.get("site_facility_demand_bridge_id"),
@@ -175,11 +189,7 @@ def _site_axis(request: Mapping[str, Any]) -> tuple[float, dict[str, Any], list[
             "site_facility_demand_bridge_id": bridge_id,
         }
         flags.append("SITE_GUST_SQUARED_PRESSURE_PROXY_USED")
-    if ratio < 0 or ratio > 2:
-        raise TropicalCycloneWindSolarV21EvaluationError(
-            "SITE_AXIS_OUTSIDE_VALID_RANGE",
-            "site facility demand ratio must be within [0,2]",
-        )
+    ratio = _site_axis_limits(ratio, flags)
     basis.update(
         {
             "axis_id": "site_facility_tropical_cyclone_wind_demand_ratio",

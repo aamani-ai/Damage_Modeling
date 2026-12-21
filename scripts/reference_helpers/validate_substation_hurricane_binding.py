@@ -11,7 +11,7 @@ def validate():
     folder = root / "docs/contracts/hazard_handoff/substation_hurricane_screening_v1"
     binding_path = folder / "binding.json"
     binding = json.loads(binding_path.read_bytes())
-    source = root / "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
+    source = root / "docs/cells/tropical_cyclone_wind_solar/archive/model_v2_1__docs_r2/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json"
     sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     assert sha(source) == binding["source_pin"]["artifact_sha256"]
     artifact = json.loads(source.read_bytes())
