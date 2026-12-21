@@ -42,10 +42,10 @@ Every damage curve in this repository, by asset and hazard: 13 live cells, 5 pro
 | Asset | Hail | Flood | Hurricane wind | Convective wind | Wildfire |
 |---|---|---|---|---|---|
 | **Solar farm** | [Live · T2 / T2 · partial](#hail-solar) | [Live · T3–T4 / T3–T4 · partial](#flood-solar) | [Live · T3–T4 / T4 · partial](#tropical-cyclone-wind-solar) | [Live · T4 / T4 · partial](#strong-wind-solar) | [Live · T4 / T2 · partial](#wildfire-solar) |
-| **Wind farm** | [Gap](#hail-wind) | [Live · T3 / T3 · partial](#flood-wind) | [Live · T3 / T4 · partial](#tropical-cyclone-wind-wind) | [Live · T4 / T3–T4 · partial](#wind-tornado-wind) | [Live · T4 / T4 · partial](#wildfire-wind) |
+| **Wind farm** | [Gap](#hail-wind) | [Live · T3 / T3 · partial](#flood-wind) | [Live · T4 / T4 · partial](#tropical-cyclone-wind-wind) | [Live · T4 / T3–T4 · partial](#wind-tornado-wind) | [Live · T4 / T4 · partial](#wildfire-wind) |
 | **Real estate** | [Proposal · T3–T4 / T3–T4 · partial](#hail-real-estate) | [Proposal · T2 / T2](#flood-real-estate) | [Proposal · T2 / T2](#tropical-cyclone-wind-real-estate) | [Proposal · T3 / T4](#convective-wind-real-estate) | [Proposal · T3 / T4](#wildfire-real-estate) |
 | **Substation** | [Gap](#hail-substation) | [Live · T3 / T4](#flood-substation) | [Reused · T4 / T4](#substation-hurricane-screening-v1) | [Reused · T4 / T4](#substation-convective-wind-screening-v1) | [Reused · T4 / T4 · partial](#substation-wildfire-screening-v1) |
-| **Battery storage** | [Gap](#hail-bess) | [Live · T3–T4 / T3–T4 · partial](#flood-bess) | [Live · T4 / T4 · partial](#tropical-cyclone-wind-bess) | [Gap](#convective-wind-bess) | [Live · T4 / T4 · partial](#wildfire-bess) |
+| **Battery storage** | [Gap](#hail-bess) | [Live · T4 / T4 · partial](#flood-bess) | [Live · T4 / T4 · partial](#tropical-cyclone-wind-bess) | [Gap](#convective-wind-bess) | [Live · T4 / T4 · partial](#wildfire-bess) |
 
 Cell text: status · shape tier / cost tier. *Partial* means some parts of the asset's value have no curve.
 
@@ -67,7 +67,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 |---|---|---|---|---:|---|---|---|
 | [Hail](#hail-wind) | Gap | – | – | 0 | – | – | – |
 | [Flood](#flood-wind) | Live | model v1.0, docs r1 | Adopted as published | 1 | T3 | T3 | none yet |
-| [Hurricane wind](#tropical-cyclone-wind-wind) | Live | model v1.2, docs r2 | Adopted as published | 4 | T3 | T4 | 1 |
+| [Hurricane wind](#tropical-cyclone-wind-wind) | Live | model v1.2, docs r2 | Adopted as published | 4 | T4 | T4 | 1 |
 | [Convective wind](#wind-tornado-wind) | Live | model v1.0, docs r4 | Built from references | 5 | T4 | T3–T4 | 1 |
 | [Wildfire](#wildfire-wind) | Live | model v1.0, docs r1 | Built from references | 2 | T4 | T4 | none yet |
 
@@ -96,7 +96,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 | Cell | Status | Version | Method | Curves | Shape | Cost | Outside checks |
 |---|---|---|---|---:|---|---|---|
 | [Hail](#hail-bess) | Gap | – | – | 0 | – | – | – |
-| [Flood](#flood-bess) | Live | model v1.0, docs r1 | Built from references | 3 | T3–T4 | T3–T4 | none yet |
+| [Flood](#flood-bess) | Live | model v1.0, docs r1 | Built from references | 3 | T4 | T4 | none yet |
 | [Hurricane wind](#tropical-cyclone-wind-bess) | Live | model v1.0, docs r1 | Built from references | 3 | T4 | T4 | none yet |
 | [Convective wind](#convective-wind-bess) | Gap | – | – | 0 | – | – | – |
 | [Wildfire](#wildfire-bess) | Live | model v1.0, docs r1 | Built from references | 7 | T4 | T4 | none yet |
@@ -507,7 +507,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 | Part | Curves | Variants | Shape | Cost | Notes |
 |---|---|---|---|---|---|
-| Turbine tower | `TCWW_JAIMES_1MW_44M_SCREENING`<br>`TCWW_JAIMES_2P5MW_80M_SCREENING`<br>`TCWW_JAIMES_3P3MW_100M_SCREENING`<br>`TCWW_JAIMES_3P3MW_AS_CANONICAL_5MW_TOWER_PROXY_V1` | source archetypes 1 MW / 44 m, 2.5 MW / 80 m, 3.3 MW / 100 m; canonical 5 MW / 100 m tower proxy (3.3 MW parameters unchanged) | T3 · Published fitted curve shape and archetype parameters | T4 · Damage-state cost ratios and the denominator quarantine are T4; the 0.16 tower share is owner-approved (no tier code) | *Key assumption:* The 5 MW turbine uses the 3.3 MW curve unchanged; no capacity scaling |
+| Turbine tower | `TCWW_JAIMES_1MW_44M_SCREENING`<br>`TCWW_JAIMES_2P5MW_80M_SCREENING`<br>`TCWW_JAIMES_3P3MW_100M_SCREENING`<br>`TCWW_JAIMES_3P3MW_AS_CANONICAL_5MW_TOWER_PROXY_V1` | source archetypes 1 MW / 44 m, 2.5 MW / 80 m, 3.3 MW / 100 m; canonical 5 MW / 100 m tower proxy (3.3 MW parameters unchanged) | T4 · Weakest number: the 90 km/h no-damage speed, a Jaimes assumption on all four tower curve records, is T4; the published fitted curve shape and archetype parameters are T3 | T4 · Damage-state cost ratios (Jaimes assumptions) are T4; the denominator quarantine is a use rule, outside the grade; the 0.16 tower share is owner-approved (no tier code) | *Key assumption:* The 5 MW turbine uses the 3.3 MW curve unchanged; no capacity scaling |
 
 **How to use this curve**
 
@@ -1235,7 +1235,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 | Part | Curves | Variants | Shape | Cost | Notes |
 |---|---|---|---|---|---|
 | Battery enclosure (active hardware) | `BESS_ACTIVE_CONTACT_STATE` | water: fresh or saline (same rule: full replacement once depth is strictly above 0.30 m) | T4 · 0.30 m entry step is an owner-approved policy, not a fragility (BF-Q01) | T4 · Full replacement on entry is policy; the $901,380 unit value split is T3 | *Key assumption:* Water assumed to enter at 0.30 m above grade<br>*Known bias:* Conservative policy, not a calibrated mean |
-| Separate PCS | `BESS_PCS_INUNDATION_PROXY`<br>`BESS_PCS_SALINE_CONTACT_STATE` | water: fresh (inverter curve on depth above 0.30 m entry) / saline (full replacement above 0.30 m) | T3 · Flood Solar inverter knots (T3); the entry offset, deep plateau and saline step are T4 | T3 · Same-unit value $520,000 from market cost shares (T3) | *Reused from:* flood_solar v1.0 docs r4 (FS_INV inverter curve) |
+| Separate PCS | `BESS_PCS_INUNDATION_PROXY`<br>`BESS_PCS_SALINE_CONTACT_STATE` | water: fresh (inverter curve on depth above 0.30 m entry) / saline (full replacement above 0.30 m) | T4 · Weakest number: the 0.30 m entry depth (owner-chosen) and the deep-water plateau are T4; Flood Solar inverter knots are T3; the saline step (variant) is T4 | T4 · Weakest number: full replacement held through deep water (DR 1.0 to 2.0 m) is T4; the same-unit value $520,000 from market cost shares is T3; the saline variant's full replacement is also T4 | *Reused from:* flood_solar v1.0 docs r4 (FS_INV inverter curve) |
 
 **How to use this curve**
 
