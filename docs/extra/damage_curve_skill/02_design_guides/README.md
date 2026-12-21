@@ -9,7 +9,8 @@ a justified current baseline and preserve evidence-backed next steps.
 For a new asset family or detailed twin, first read
 [ILLUSTRATIVE_ASSET_INTAKE_AND_REUSE.md](ILLUSTRATIVE_ASSET_INTAKE_AND_REUSE.md).
 
-Read in this order for new cells:
+The order of work is [the current telling](../../../method/building_a_curve/README.md), whose steps call these guides.
+To read the guides themselves for a new cell:
 
 ```text
 1. HAZARD_ASSET_SCOPE.md

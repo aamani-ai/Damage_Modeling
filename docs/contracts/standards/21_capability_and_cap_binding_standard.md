@@ -1,5 +1,8 @@
 # 21 · Capability Declaration and Cap-Binding Standard
 
+> **Contract** · called by [step 7](../../method/building_a_curve/step_contracts.md#step-7) of the current telling.
+> **Enter when** the curve records and the value crosswalk are done. **Takes** the curves, their weakest grade, and what the consumer will supply. **Gives** a declaration: each output supported, conditional or withheld, with a reason code. **Stop when** every output has a status, and none claims more than the records behind it allow. **No answer:** *withheld* or *waiting*, by cause; see [the states of "no answer"](../hazard_handoff/no_answer_states.md).
+
 ## 1. Purpose
 
 Every runtime cell must state what its damage emit contains and what a downstream consumer must supply. The

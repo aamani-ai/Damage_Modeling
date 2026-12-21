@@ -1,5 +1,8 @@
 # 04 · X-Axis Decision Standard
 
+> **Contract** · called by [step 3](../building_a_curve/step_contracts.md#step-3) of the current telling.
+> **Enter when** a failing part has its way of failing written down. **Takes** what the hazard data reports; what reaches the part. **Gives** one variable, its unit and datum, and the bridge to it. **Stop when** each part and pathway has one axis, or a written reason for the 2-D curve or state model allowed below, and each bridge has a formula or source and an owner. **No answer:** a bridge nobody can compute is *withheld* for that part.
+
 Every curve must clearly answer:
 
 ```text

@@ -155,6 +155,9 @@ Walk through:
 QUESTION -> EVIDENCE -> GRAIN -> AXIS -> FORM -> ADJUSTMENTS -> EMIT -> SHIP
 ```
 
+This is the layout of the page: how a finished cell is explained to a reader. The order of *work* is
+[the current telling](../building_a_curve/README.md); existing cell pages do not need rewriting.
+
 Include source limits, coverage roles, rejected alternatives, selector/conditioner/exposure/value separation,
 current capability, the exact consumer pin, and proposed/noncanonical boundaries.
 

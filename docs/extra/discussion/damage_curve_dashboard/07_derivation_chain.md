@@ -17,6 +17,10 @@ comes on the running V0.*
 
 ## 1 · The chain as the house defines it
 
+> *Added 2026-12-21:* the order of work is now
+> [the current telling](../../../method/building_a_curve/README.md). The ten stations below stay as how the dashboard
+> lines the records up.
+
 The framework exists in three places that say the same thing in three vocabularies: the skill's
 add-new-cell phases (`docs/extra/damage_curve_skill/01_workflows/ADD_NEW_CELL_WORKFLOW.md`), the skill's
 review gates (`00_governance/REVIEW_GATES.md`), and the human reasoning order every cell's basics set must

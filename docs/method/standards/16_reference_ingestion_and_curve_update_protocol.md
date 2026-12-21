@@ -1,5 +1,8 @@
 # 16 · Reference ingestion and curve-update protocol
 
+> **Contract** · called by [steps 4 and 5](../building_a_curve/step_contracts.md#step-4) of the current telling.
+> **Enter when** a source is offered for a part whose axis is set. **Takes** the source itself, opened at the page or table, not a summary of it. **Gives** step 4: an intake record and the job the source may do here. Step 5: its row in the source-to-parameter map, and any conflict settled. **Stop when**, at step 4, §14's relevance, axis, basis and conflict checks pass, or the source is set aside with a reason; at step 5, its parameter check; its impact, version and traceability checks close at step 8. **No answer:** a source set aside stays on the register; the number it would have given is *withheld* or rests on another source.
+
 This document defines how the damage-curve library should absorb **new evidence**: public reports,
 research papers, standards, lab-test results, vendor documentation, insurer/claims studies,
 engineering calculations, proprietary datasets, and post-event forensic findings.

@@ -80,6 +80,9 @@ guide, one topic apart.
 
 ## 3 · The derivation method skeleton (the reusable pattern) `[SRC → OURS]`
 
+> The order of work is [the current telling](../../building_a_curve/README.md); this skeleton is the reasoning behind
+> its steps 4 and 5.
+
 The field's method skeleton is good and we adopt its *structure* (reasoning past its default
 numbers). Run this per hazard-subcomponent; keep each step short and auditable:
 

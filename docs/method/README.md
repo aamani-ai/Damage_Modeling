@@ -6,6 +6,13 @@ This is the durable method surface. `foundations/` contains the canonical princi
 `standards/` contains the global method standards; `templates/` contains package templates; `value_basis/`
 contains reader-facing valuation support.
 
+## Building a curve — start here
+
+- [`building_a_curve/README.md`](building_a_curve/README.md) — the one current telling: eight questions in order, the
+  contract for the whole, what is fixed and free, and what every other telling now is.
+- [`building_a_curve/step_contracts.md`](building_a_curve/step_contracts.md) — a contract for each step.
+- [`building_a_curve/checker_brief.md`](building_a_curve/checker_brief.md) — what an independent checker is given.
+
 ## Shared component substrates
 
 - [`shared_components/README.md`](shared_components/README.md)

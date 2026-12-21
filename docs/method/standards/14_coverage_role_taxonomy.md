@@ -1,5 +1,8 @@
 # 14 · Coverage Role Taxonomy — how to classify subsystems inside a hazard × asset cell
 
+> **Contract** · called by [step 2](../building_a_curve/step_contracts.md#step-2) of the current telling.
+> **Enter when** the asset's part list is in hand and the scope is accepted. **Takes** the parts; the hazard's ways of doing damage. **Gives** one of the five roles for each part in this cell, with a reason. **Stop when** every part has a role; where the table in §9 offers two, the cell picks one and says why. **No answer:** near zero is an answer; a deferred part is *withheld*. "No source found" is *withheld* too, never near zero ([rule 5](../building_a_curve/step_contracts.md#what-this-page-adds)).
+
 **Purpose:** This document defines the standard coverage-map roles used in each hazard × asset cell. It answers a deceptively important question:
 
 > When we review a subsystem/component under a specific hazard, is it a directly damaged failure-unit, a conditional/secondary pathway, a state conditioner, an exposure/protection modifier, or an intentionally reviewed-out `DR≈0` bucket?
@@ -349,8 +352,12 @@ This does **not** mean the equipment has no value. It means:
 
 ```text
 For this hazard mechanism, direct physical damage to this bucket is not material enough,
-not sourceable enough, or not physically plausible enough to model as a nonzero v1 curve.
+or not physically plausible enough, to model as a nonzero v1 curve.
 ```
+
+A bucket for which no source was found is **not** in this group. It is *withheld*: unknown, with what would reopen it
+(changed 2026-12-21, `DMT-D07`; until then this section also allowed "not sourceable enough"). A released cell that
+relied on the old wording is read again at its next revision.
 
 ### Hail × solar example
 

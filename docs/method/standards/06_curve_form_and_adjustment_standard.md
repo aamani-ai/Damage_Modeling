@@ -1,5 +1,8 @@
 # 06 · Curve Form and Adjustment Standard
 
+> **Contract** · called by [step 4](../building_a_curve/step_contracts.md#step-4) of the current telling.
+> **Enter when** the source register for the part is written and graded. **Takes** the register; the axis. **Gives** the form, or an adjustment to an existing curve; the alternatives set aside; where the shape alone decides. **Stop when** the reason cites only registered sources, and at least one alternative has a written reason. **No answer:** nothing can carry a shape: *withheld*, `NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT` for that part.
+
 This document explains how to choose a physical vulnerability response and how to decide whether a new
 configuration requires a new Damage artifact or an adjustment to an existing response. It does not define an
 end-to-end resiliency measure; that producer boundary is in the

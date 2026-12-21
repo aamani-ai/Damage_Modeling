@@ -39,6 +39,9 @@ as a curve. The local producer view is the
 
 ## How a governed Damage response is built and served
 
+To build or change a curve, follow [the one current telling](docs/method/building_a_curve/README.md): eight questions,
+a contract for each step. The picture below shows the wider flow around it.
+
 One cell is one hazard × asset pair, such as hail × solar. Each physical failure unit gets its own response;
 the package also declares the permitted value basis, selectors, conditioners, limitations and known-answer
 tests.
@@ -53,10 +56,10 @@ portfolio gap / new evidence / consumer correction
                     work in proposed/
                          │
                          v
-        scope -> failure units -> axis -> curve form
+        scope -> failure units -> axis -> sources, graded
                          │
                          v
-        evidence -> parameter map -> value crosswalk
+        curve form -> parameter map -> value crosswalk
                          │
                          v
        curve artifact + capability + KATs + audit trail

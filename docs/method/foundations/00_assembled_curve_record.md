@@ -89,6 +89,9 @@ provenance-carrying record with each field filled from a governed source. The su
 
 ## 4 · The fill order (the build checklist)
 
+> The order of work is [the current telling](../building_a_curve/README.md). This section shows how a finished record's
+> fields depend on each other.
+
 Fill the record in dependency order — each step needs the previous. This is the runbook for actually
 *producing* a curve from the discussions:
 

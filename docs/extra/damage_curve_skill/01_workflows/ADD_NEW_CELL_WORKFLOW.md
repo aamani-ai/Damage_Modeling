@@ -2,6 +2,10 @@
 
 Use for a new hazard × asset pair. A new physical profile alone does not automatically create a new cell.
 
+> This is the checklist for [the current telling](../../../method/building_a_curve/README.md), whose eight step
+> contracts say when each step may start and when it is done. Phase to step: 0–1 → 1 · 2 → 2 · 3 axis → 3 · **4
+> source register, then 3 form → 4** · 4 grades, map and pressure test → 5 · 5 and 5A → 6 · 6–7 → 7 · 8 → 8.
+
 ## Before Phase 0 — new-asset intake when needed
 
 For a new asset family or detailed twin, use
@@ -81,6 +85,9 @@ Use:
 ```
 
 Record alternatives and rejected options.
+
+**Fix the axis first. Then write and grade the source register (the first item of Phase 4) before choosing the
+form**, so the form's reason can cite only registered sources. Ruled 2026-12-21 (`DMT-D01`).
 
 ## Phase 4 — evidence and parameter tiers
 

@@ -1,5 +1,8 @@
 # Google Drive docs — *InfraSure Damage* foundation set
 
+> *Added 2026-12-21:* the order in the build methodology below is history. The current one is
+> [building a damage curve](../method/building_a_curve/README.md).
+
 Local `.docx` copies of the team's shared Google Drive folder **"InfraSure Damage"**
 (`Shared with me › Modeling › Docs › InfraSure Damage`). They're kept in-repo so the reference
 material is available offline and to agents working in this repo.

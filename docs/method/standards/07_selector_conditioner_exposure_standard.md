@@ -1,5 +1,8 @@
 # 07 · Selector, Conditioner, Exposure, and Value-Modifier Standard
 
+> **Contract** · called by [step 6](../building_a_curve/step_contracts.md#step-6) of the current telling.
+> **Enter when** something besides the hazard's strength changes the damage or the value touched. **Takes** the fixed trait, the event-time state, or the share touched. **Gives** its one place: selector, conditioner or exposure, with its default and its source. **Stop when** each condition sits in one place only, and an unknown one never becomes full credit or a share of one. **No answer:** an unknown state is *waiting* until the consumer gives an explicit scenario value. Where the curve has its own stated response for "unknown", the number is *default applied*, with its flag. Damage never invents a probability.
+
 This document defines the metadata categories that every damage code should declare. These categories specify
 the Damage interface; they do not make Damage the owner of the resiliency measure or scenario that supplies
 an input. See the [`Resiliency handoff`](../../contracts/resiliency_handoff/README.md).

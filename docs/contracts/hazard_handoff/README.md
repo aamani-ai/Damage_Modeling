@@ -4,6 +4,7 @@ These notes are the implementation-side contract for external M2/M3 notebooks. T
 
 | File | External action |
 |---|---|
+| [`no_answer_states.md`](no_answer_states.md) | **Proposed, for every cell.** Treat a missing damage number as one of five named states, never as zero; carry the withheld share into totals, averages and ranks. |
 | `hail_solar_m3_canonicalization.md` | Replace any legacy capex-weighted hail asset curve in M3 with the canonical failure-unit JSON artifact. |
 | `wind_tornado_wind_m2_height_bridge.md` | Convert 10m gusts to hub-height gusts before evaluating the wind/tornado wind-farm damage curve. |
 | `wind_tornado_wind_model_v2_0_hazard_migration_proposal.md` | Shadow-test the proposed pathway-aware model v2 contract; repair event, height/profile, turbine exposure, value, frequency, hardcoded-curve, and rollback seams before any cutover. Model v1 remains canonical. |

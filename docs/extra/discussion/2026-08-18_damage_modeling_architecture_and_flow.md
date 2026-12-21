@@ -300,6 +300,8 @@ The plan's numbered decisions:
 
 ### The phases
 
+> *Added 2026-12-21:* the order of work is now [the current telling](../../method/building_a_curve/README.md).
+
 ```mermaid
 flowchart TB
     A["0–1 · Scope<br/>name the cell · what's in v1 · what's deferred"] --> B["2–3 · Structure<br/>failure units · hazard axis · curve form"]

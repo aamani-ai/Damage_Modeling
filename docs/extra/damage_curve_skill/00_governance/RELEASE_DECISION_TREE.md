@@ -1,5 +1,8 @@
 # Release decision tree
 
+> **Contract** · called by [step 8](../../../method/building_a_curve/step_contracts.md#step-8) of the current telling.
+> **Enter when** the validation report and the three answers about rightness are written. Gate E is read after it, on the versions it sets. **Takes** the change class; the three answers about rightness. **Gives** the version changes and the release label. **Stop when** each question below has an answer. It gives a *proposed* label; Gate E and the owner's release follow, in step 8.
+
 Use this after classifying the change.
 
 ```text

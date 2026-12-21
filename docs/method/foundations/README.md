@@ -12,6 +12,9 @@ to the doc that governs it, with a fill-order runbook and a worked example. Read
 pieces compose into one output; read the question-docs for the reasoning behind each field. (The
 filled-in records are built separately, by running the discussions against this spec.)
 
+> To build a curve, follow [the current telling](../building_a_curve/README.md). These documents are the reasoning behind
+> it; the order below is for reading.
+
 ## Questions (the foundational decisions)
 
 | # | Doc | Decides | Status |

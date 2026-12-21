@@ -1,5 +1,10 @@
 # Seven-step audit — <cell_id>
 
+> **Contract** · called by [step 6](../../../method/building_a_curve/step_contracts.md#step-6) of the current telling.
+> **Enter when** every failing part has a curve, or a reason it has none. **Takes** the coverage table, the value rows, the site conditions. **Gives** the audit table below, each of its seven steps pass, partial or withheld. **Stop when** the rows reconcile to the stated total and each dollar is counted once. It is a check on the work already done, not seven more steps of building. **No answer:** a part or pathway blocked at the audit's own step 7 ends as `NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT`, and the supported ones stand.
+>
+> Delete this block in a filled audit.
+
 ## Governing y-axis and loss contract
 
 Define the failure-unit numerator, denominator, conditioning state, exclusions, and once-only support allocation.

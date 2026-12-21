@@ -4,6 +4,20 @@ The folder name remains stable: `damage_curve_skill/`.
 
 Skill changes are tracked here rather than in the folder name. When uploaded to an OpenAI skill environment, the platform may assign skill versions; that upload version is separate from damage-library package versions.
 
+## 2026-12-21 — Carry the one current telling
+
+- Owner-directed `SKILL_REVISION` (`DMT-D01`): the skill now points to
+  `docs/method/building_a_curve/` for the order of work instead of holding one.
+- New-cell workflow: phases mapped to the eight steps; the source register is written and
+  graded before the curve form is chosen.
+- A short contract at the top of five parts kept here: evidence grades, the seven-step audit,
+  the review gates, known-answer tests, the release decision tree. The guides'
+  own rules are unchanged; what the contracts add is listed in `step_contracts.md`; the owner accepted all nine rules that day (`DMT-D07`).
+- The design guides' reading order is marked as a reading list, not an order of work.
+- No cell, model, cell-docs revision, schema, artifact, package release or consumer pin changed.
+  An export of this folder outside the repository must take `docs/method/building_a_curve/`
+  and `docs/contracts/hazard_handoff/no_answer_states.md` with it.
+
 ## 2026-10-18 — Interpret test evidence before fitting economic response
 
 - Focused `SKILL_REVISION`: the evidence-pressure-test guide now distinguishes

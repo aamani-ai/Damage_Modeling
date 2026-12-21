@@ -121,6 +121,9 @@ SUBSYSTEM / COMPONENT
 
 ## Recommended read order
 
+To build or change a curve, start at [the current telling](../building_a_curve/README.md); the list below is for
+reading the standards themselves.
+
 ```text
 00_index.md
 ../../cells/VERSION_REGISTRY.md

@@ -1,5 +1,8 @@
 # Review gates
 
+> **Contract** · called by [steps 1 to 8](../../../method/building_a_curve/README.md#the-eight-questions-in-order) of the current telling.
+> **Enter when** a step says it is done. **Takes** the files that step left. **Gives** pass, or the unchecked lines with the step each sends the work back to. **Stop when** every line is ticked or answered "does not apply", with why. A line is read at the first step whose files can answer it: Gate C's lines on axes at step 3, its other lines at step 7; Gate B's lines on sources at step 4, its other lines at step 5. **No answer:** a gate that cannot be read is not passed.
+
 ## Gate A — scope
 
 ```text

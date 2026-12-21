@@ -40,6 +40,18 @@ For a human or agent opening this skill for the first time, read `FIRST_TIME_REA
 
 If the user is asking how to use or install the skill, or if the operator is unfamiliar with this project, read `FIRST_TIME_READER_GUIDE.md` before executing a workflow. For Codex or other coding-agent use, also read `CODEX_AGENT_GUIDE.md`.
 
+## The order of work
+
+The one current telling of how a curve is built is
+[Building a damage curve](../../method/building_a_curve/README.md): eight questions, a contract for each step, what
+is fixed and what is free. This skill carries it into a run. The operating sequence below governs the *change* around a
+curve; it is not a second order for building one. Outside the repository, take that folder with the package.
+
+- Building or changing a curve: follow the eight step contracts; use the workflow files as their checklists.
+- When a part has no number: [the five states of "no answer"](../../contracts/hazard_handoff/no_answer_states.md).
+- Once the scope is accepted: send one independent checker
+  [the checker's brief](../../method/building_a_curve/checker_brief.md) and nothing else.
+
 ## Required operating sequence
 
 1. **Choose the operating mode.** If working inside `damage_modeling`, edit canonical repo folders directly. If working outside the repo, use the latest package/folder as task input and bring the output back through `docs/source_drops/`.

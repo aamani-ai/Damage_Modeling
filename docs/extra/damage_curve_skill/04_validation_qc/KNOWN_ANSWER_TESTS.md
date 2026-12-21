@@ -1,5 +1,8 @@
 # Known-answer tests
 
+> **Contract** · called by [step 8](../../../method/building_a_curve/step_contracts.md#step-8) of the current telling.
+> **Enter when** a runtime file exists, or a file that declares it has no curve. **Takes** the file; inputs with answers worked out beforehand. **Gives** each test pass or fail, withheld cases included. **Stop when** every test passes. A pass shows the file computes the curve as written, not that the curve is right. **No answer:** a failure is *failed*: nothing consumes the file, and the work goes back to step 7.
+
 Every runtime curve artifact should have known-answer tests. A scaffold with no runtime curve needs withholding known-answer tests instead of synthetic curve values.
 
 ## Test record

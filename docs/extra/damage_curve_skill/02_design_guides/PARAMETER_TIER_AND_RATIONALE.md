@@ -1,5 +1,10 @@
 # Parameter tier table and derivation rationale
 
+> **Contract** · called by [steps 4 and 5](../../../method/building_a_curve/step_contracts.md#step-4) of the current telling.
+> **Enter when** a source or a number is about to be relied on. **Takes** the claim being made with it, not the paper as a whole. **Gives** a grade T1 to T4 for that claim, its reason and what would change it. **Stop when** every load-bearing number and rule has a grade, and a part's shape grade, and its cost grade, is its weakest load-bearing number. **No answer:** a T4 number is always shown as one. Whether a placeholder may be used, or the part is *withheld* until the owner rules, is [open](../../../method/building_a_curve/step_contracts.md#step-5).
+>
+> Three rulings of December 2026 bind this grade and are not yet written into the guide below: the four kinds of T4 (bounded, form only, placeholder, owner rule), the weakest-number rule, and grading a copied curve by its publisher's evidence ([evidence tier review §8](../../discussion/evidence_tier_review/README.md)).
+
 Every load-bearing parameter should be auditable.
 
 ## Required parameter tier table

@@ -88,6 +88,7 @@ are not curves).
 | `docs/method/` | Durable foundations, value-basis support, and global method standards. |
 | `docs/evidence/` | Cross-cell evidence-ingestion protocol/register. |
 | `docs/source_drops/` | Raw ZIP/source-drop landing zone: raw ZIPs, optional local extracted mirrors, manifests, and source context. |
+| `docs/method/building_a_curve/` | **How a curve is built: the one current telling** — eight questions, a contract per step, the checker's brief. |
 | `docs/method/foundations/` | Principles (P1–P3) + the 6 question-docs + the assembled-curve-record spec. |
 | `docs/method/standards/` | Global method standards from the v2.5 deliverable. |
 | `docs/contracts/standards/` | Hazard-facing interface, artifact, capability, and versioning standards. |

@@ -10,6 +10,9 @@ sharing: tracked current learning package
 
 # How to run the Damage Core lifecycle
 
+> For the order in which a curve is built, follow [the current telling](../../../method/building_a_curve/README.md). This
+> page covers the wider lifecycle around it: publication, registration and consumption.
+
 This is the operator view. Every section is a run card with an outcome, required inputs, owner, ordered actions, pass and stop gates, handoff, and a request that can be copied to another agent. The linked Damage workflow or standard remains authoritative if a detail changes.
 
 Before any step:

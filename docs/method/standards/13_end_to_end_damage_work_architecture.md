@@ -390,6 +390,9 @@ Do not assume the same physics, curve form, or metadata pattern applies to every
 
 ## 8. Step-by-step build flow
 
+> **Order superseded 2026-12-21.** The order of work is [the current telling](../building_a_curve/README.md). The
+> steps below stay as worked explanations of what each decision involves.
+
 ### Step 1 — Choose the hazard × asset cell
 
 A cell is the work package.

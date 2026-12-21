@@ -32,6 +32,9 @@ main branch only and other things need to be on that to be shown" (spelling corr
 
 ## 1 · The framework, in one picture
 
+> *Added 2026-12-21:* these eight questions are now the current telling of the method, with step contracts, at
+> [`docs/method/building_a_curve/`](../../../method/building_a_curve/README.md). This section stays as the reasoning.
+
 *"What is the framework for the damage curve curation process?"*
 
 A **cell** is one hazard on one kind of asset, such as hail × solar farm. Curating its curve means answering

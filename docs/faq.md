@@ -181,7 +181,7 @@ and released. Each answer leaves a file, and a review gate checks it before the 
 **Example.** Hail × solar farm: hail is measured by its diameter; public hail tests give the sizes that break module
 glass; an S-curve is fitted through them; the loss is a share of the modules' value.
 
-Read more: [the add-a-new-cell workflow](extra/damage_curve_skill/01_workflows/ADD_NEW_CELL_WORKFLOW.md)
+Read more: [building a damage curve, the current telling](method/building_a_curve/README.md)
 
 ### Where do the files live, and how do I propose a change?
 
