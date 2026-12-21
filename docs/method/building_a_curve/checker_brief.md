@@ -18,6 +18,7 @@ look for their answer, or for how they work.** If you come across either, say so
 | Hazard | |
 | Asset, and what is inside its boundary | |
 | The decision this serves | |
+| If it compares two states of the asset (now, and after a change), both of them | |
 | How the hazard is reported: its unit, and the height or point it is measured from | |
 | What replacement value includes: equipment only, or labour and site costs too | |
 | The range that matters | |
@@ -41,7 +42,7 @@ look for their answer, or for how they work.** If you come across either, say so
 | T1 | Claims or field losses it was fitted to |
 | T2 | Public laboratory tests, a standard, or physics |
 | T3 | An engineering stand-in, or data from something close |
-| T4 | Judgment or a placeholder. Say which, and what would replace it |
+| T4 | Judgment or a placeholder. Say which, and what would replace it. A published expert panel is judgment, however official its publisher |
 
 A part's answer is as sure as its weakest number.
 

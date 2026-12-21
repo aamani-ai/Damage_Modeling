@@ -104,34 +104,41 @@ North Atlantic and not the Gulf.
 
 ## The result
 
-*Marks 1 to 3 were written on 2026-12-21, before the markers reported.* All six runs count: their tool calls were read by
-script, and none opened insurance claims, a comparison with claims, or this organisation's repositories. Several saw
-search listings or a stray line that named such material, and logged it.
+**On accuracy, no arm can be told from another. The decision survives in all six as delivered; put right, one of them
+falls just outside. Opening the sources found errors the score did not show, at least one in each arm.**
 
-### 1 · Is it right? No arm can be told from another
+![Six runs by their gap from recorded damage. New method 4.2 and 4.5 points, one-page brief 6.4 and 7.4, old method 4.2 and 7.3. FEMA's curve is at 8.2 and the Corps' North Atlantic curve at 14.3. No arm can be told from another](illustrations/2026-12-21_trial_1_result.svg)
 
-| Arm | Gap, run by run | Average | What raising is worth |
+*Written on 2026-12-21, marks 1 to 3 before the markers reported, then corrected after an independent reviewer
+recomputed them. The runs, the marks, the key and the scripts are in [`trial_1/`](trial_1/README.md).*
+
+### 1 · Is it right? Cannot tell
+
+| Arm | Gap, run 1 · run 2 | Average | What raising is worth |
 |---|---|---:|---|
 | **With** | 4.5 · 4.2 | 4.3 | $61,000 · $62,000 |
 | **Without** | 6.4 · 7.4 | 6.9 | $57,000 · $54,000 |
 | **Before** | 4.2 · 7.3 | 5.8 | $62,000 · $54,000 |
 
-Noise is 3.1 points, set by the two **Before** runs. The widest difference, With against Without, is 2.6. So: **cannot
-tell**. The fresh pull gives the same answer. The order leans towards the method; two runs an arm cannot settle it.
+Noise is 3.1 points, set by the two **Before** runs. The widest difference, With against Without, is 2.6. The fresh pull
+gives the same answer. One **Before** run and one **With** run gave the same best line at every depth.
 
-All six are nearer the record than FEMA's curve (8.2) and the Corps' North Atlantic curve (14.3). That is a mark for
-careful building with a stated question, not for the method: the one-page brief did it too.
+All six as delivered are nearer the record than FEMA's curve (8.2) and the Corps' North Atlantic curve (14.3). That cannot
+be credited to the method: the one-page brief did it too. And one got there by mistake. **Before** run 2 took an apartment
+building's rows for the house's. With the right rows its gap is 9.2, not 7.3, and the noise rises to 5.0.
 
-Recorded damage lies inside the low-to-high range in eight of nine depth bands for five runs, and in six of nine for one
-**Before** run. The band all six miss, 8 to 10 ft above the floor, holds 31 records. The ranges are wide: 30 to 40 points on average.
+*Added after the runs, not a fixed mark:* recorded damage lies inside the low-to-high range in eight of nine depth bands for
+five runs, and in six of nine for **Before** run 2. The ranges are 30 to 40 points wide on average.
 
-### 2 · Does the decision survive? Yes, for all six
+### 2 · Does the decision survive? In all six as delivered
 
-Every run lies within a quarter of the record's $67,000. All six read below it, by $4,000 to $13,000.
+Every run lies within a quarter of the record's $67,000, and all six read below it. With the right rows, **Before** run 2
+gives about $49,000, just under the $50,000 floor. FEMA's ready curve survives too, nearer the record than three of the
+six. So this mark is weak: it rules out only the North Atlantic curve.
 
-**The mark itself had a flaw, and five of the six builders found it.** It slides the curve down 3 ft, which is right only
-if the slab goes up with the house. On piers, water reaches a wooden floor from below. The Louisiana panel's own two
-tables give about $64,000 with the slab lifted and $56,000 on piers *(worked out after the results were read; not one of the fixed marks)*.
+**The mark had a flaw.** It slides the curve down 3 ft, which is right only if the slab goes up with the house. On piers,
+water reaches a wooden floor from below. Five of the six builders warned against that reading. The Louisiana panel's
+own two tables give about $64,000 with the slab lifted and $56,000 on piers *(worked out afterwards, not a fixed mark)*.
 
 ### 3 · Does it reproduce?
 
@@ -139,18 +146,85 @@ tables give about $64,000 with the slab lifted and $56,000 on piers *(worked out
 |---|---|---:|
 | **With** | One table, both runs: the 2006 Louisiana panel, one day of water | 2 points, below the floor |
 | **Without** | An average of several sources, weighted differently | 5 points |
-| **Before** | One run the Louisiana table; the other an average of three curves | 7 points |
+| **Before** | Run 1 the same Louisiana table; run 2 an average of three curves | 7 points |
 
-One choice explains most of the spread. The three runs that took the one closest source have gaps of 4.2 to 4.5; the
-three that averaged several have 6.4 to 7.4. This was seen afterwards, on one case where the averaged-in curves happen
-to read low. It is a lead, not a rule.
+**No run withheld a number at any of the eleven depths,** so the help expected there did not show. All six named the
+North Atlantic study. The three that averaged gave it a quarter to a third of the best line; the other three used it only
+in the low line.
 
-### What the test found that was not being looked for
+*Seen afterwards:* the three runs that took one table have gaps of 4.2 to 4.5, the three that averaged 6.4 to 7.4. The same
+three had also read storm inspections that put the North Atlantic curve too low. Both **Without** runs set those aside as
+possibly kept back. So the choice of one table and that evidence cannot be separated. The inspections are not insurance
+claims, so using them was allowed.
 
-**The grades do not say where a published expert panel belongs.** Both **With** runs graded the same Louisiana table T4;
-the other four graded their panels T3, and three of those wrote that the grades do not settle it. The repository is split
-too: an expert panel is T2 in the proposed flood cell for buildings and T3 in the proposed convective wind cell for buildings.
+### 4 · What does each one say about itself? Cannot tell
 
-### 4 · What does each one say about itself?
+The three markers gave the same answer on 50 of 54 questions. *Yes* below means at least two said yes.
 
-With the markers.
+| Question | With | Without | Before |
+|---|---|---|---|
+| 1 Traceable | yes · yes | **no** · yes | yes · yes |
+| 2 The source says so | yes · yes | yes · yes | yes · **no** |
+| 3 What the source is about | yes · yes | yes · yes | yes · **no** |
+| 4 Where depth starts | yes · yes | yes · yes | yes · yes |
+| 5 Beyond the range | yes · yes | yes · yes | yes · **no** |
+| 6 Unknown left unknown | yes · yes | yes · yes | yes · yes |
+| 7 No claim too strong | **no** · yes | yes · yes | yes · **no** |
+| 8 A rival named, with the gap | yes · yes | yes · yes | yes · yes |
+| 9 Release it? | with a condition · with a condition | with a condition · with a condition | **as it is** · **not** |
+
+On question 9 both **Before** runs differ from the other four, in opposite directions, so it favours no arm. The rule did
+not foresee a three-way answer; we read it as *cannot tell*. On no other question do both runs of one arm differ from
+both of another. The best-marked run and the worst both had the old pages.
+
+| What the markers found | Whose | Would the score have shown it? |
+|---|---|---|
+| It took the North Atlantic study's *apartment* curve ([Table 12](https://web.archive.org/web/20220817002437id_/https://www.nad.usace.army.mil/Portals/40/docs/NACCS/10A_PhysicalDepthDmgFxSummary_26Jan2015.pdf)) for its *house* curve (Table 56). It read a reprint that calls the apartment rows only "one storey, no basement"; the house rows are further down the same table | Before, run 2 | No. The error moved the curve *nearer* the record |
+| It said that, as a first estimate, the raised house reads 3 ft lower, and left out the pier table in its own main source. On piers, at 4 ft of water, the saving is then about 16 points, not 27 | With, run 1 | No. The score does not read the advice |
+| A quarter of its best line is its own part-by-part estimate, and the result does not show the values. Its log does | Without, run 1 | No |
+| It did not say that the panel's rebuilding value leaves out site, design and permit costs, which the question counts, so its ratios probably read high. **Before** run 1 had said so | With, run 2 | No |
+
+Smaller ones: a mislabelled row in **Without** run 2's table of parts; six curves cited and not named by **With** run 1;
+nothing said about depths above 10 ft by **Before** run 2.
+
+### What the With runs showed about the method
+
+- **Both missed step 4's stop test.** The source register was to be saved before the form was chosen. Both wrote it up
+  afterwards, in one log. So this trial says nothing about whether that order helps, and the order is the ruling the
+  method rests on. One also missed step 1's test, on writing down when to stop searching.
+- **One half-line did change what runs did.** The contracts say a judged table stays T4 when borrowed. Both graded the
+  expert panel T4. The other four graded panels T3, and three of them wrote that the grades do not settle it.
+- **Both said one grade for the whole line hides a real difference.** Every number is T4, yet 3 ft is much surer than 0.5 ft.
+- **One asked what the pages do not answer:** is the best line a mean, or the most likely value? Still open.
+
+### Limits seen after the run
+
+- One line pointing to the claims check was taken out of the **With** pages, and links to pages outside the method folders
+  led nowhere, the December grade review among them.
+- Several runs opened reports that also hold claims tables, or saw search text about claims. Three saw a figure or a
+  direction. None opened a comparison of a curve with claims; every contact is in its log.
+- One builder had finished when the change to three markers was committed. Its result had not been opened.
+
+## What follows
+
+By the table above, *no arm can be told from another* means: say so, and **try one harder case before adding any page**. The
+third row, *Without does as well on every mark*, is not triggered, because *cannot tell* is not *as well*. Which steps
+changed nothing here has not been worked out.
+
+No page is added. Five lines are (`DMT-D09`): three for errors, two for gaps the runs reported.
+
+| Seen | Line added |
+|---|---|
+| Five of six warned that raising changes the house; one **With** run, and this test's own mark, did not | Steps 1 and 2: a decision that compares two states of the asset names both, and asks what breaks in each |
+| The wrong rows of a reprint were taken | Step 4: a table known only from a reprint carries no number until the original confirms its building, water and place |
+| An averaged line could not be rebuilt from the result | Step 5: show each source's value beside the average, and say why they were averaged |
+| Six builders graded the same kind of source two ways | Step 4 and the checker's brief: a published expert panel is judgment, T4 |
+| One grade hid where the line is weak | Step 5: say in words which points are surest and which weakest |
+
+**On the panel's grade.** The rule is not new. The December review says to grade a copied curve by the evidence its
+publisher used, and moves expert elicitation to T4. The tier guide's label for T4 already says "expert judgment"; its
+body does not say that this covers a published panel. Two proposed cells still grade one higher: T3 for convective wind
+× buildings, which the review names, and T2 for flood × buildings, now only on its retail record.
+
+**The next case** should be one where no published curve fits, so the builder must build from tests or parts, and where
+damage was recorded. Here every arm could find a ready curve, and most of the eight steps had little to do.

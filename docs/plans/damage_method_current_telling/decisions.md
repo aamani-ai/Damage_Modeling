@@ -83,3 +83,16 @@ other. On 16 December, 42 of 79 judgment numbers were counted this way
 ([the review](../../extra/discussion/evidence_tier_review/README.md)). **Against it:** more parts without a curve until
 the owner answers, and more questions for the owner. **What would reopen it:** the owner strikes it, or the first new
 cell built under it cannot be finished because the questions wait.
+
+## DMT-D09 — Five lines added after trial 1
+
+**Decision (agent, under the owner's delegation of 2026-12-21; open to the owner's veto, line by line):** the step
+contracts gain five lines after [the trial](trial_coastal_house.md#what-follows). Three are for errors seen: name both
+states when a decision compares two, and ask what breaks in each; let a reprint carry no number until the original
+confirms what it is about; show the parts of an average and why it was averaged. Two are for gaps the runs reported:
+grade a published expert panel T4; say which points of a one-grade line are surest and weakest. The checker's brief
+gains the two states and the panel's grade. No page is added and no cell changes.
+
+**Reason:** each error reached a finished result, and the accuracy score showed none of them. **Against it:** one case,
+six runs, and the lines are fitted to what was seen. **What would reopen it:** a second case where a line changes
+nothing, or costs more than it catches; then it is cut.

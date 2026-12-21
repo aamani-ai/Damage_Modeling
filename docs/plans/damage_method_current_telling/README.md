@@ -75,8 +75,12 @@ docs/contracts/hazard_handoff/no_answer_states.md      five states; Hazard's hal
 
 - [x] [The trial's own sheet](trial_coastal_house.md): which curve, the marks and what counts as a difference, committed
   before the first run
-- [ ] A builder with these pages; a checker with the brief only; the owner marks which one changed a decision
-- [ ] Gate: the result is written as three separate answers — does it reproduce, is it right, does the decision survive
+- [x] Six builders, two in each of three arms, and three markers who did not know the arms (2026-12-21)
+- [x] Gate: the result is written as separate answers: is it right (*cannot tell*), does the decision survive (*in all six
+  as delivered, one of them only through a misread table*), does it reproduce (*most closely with these pages, though an
+  old-pages run matched one of them exactly*), and [what each says about itself](trial_coastal_house.md#4--what-does-each-one-say-about-itself)
+- [ ] The owner marks the unlabelled results, and says which would have changed a decision
+- [ ] One harder case, where no published curve fits, before any page is added
 
 ## Validation gates
 
@@ -134,7 +138,8 @@ a shape resting on judgment; how many of those rest on a pure placeholder is not
 | `AXIS_OUTSIDE_VALID_RANGE` is used both for a bad request and for a depth or speed beyond the curve | Each evaluator's owner |
 | The flood × buildings pages say "paid claims"; the field compared is a damage amount, not a payment ([the November review](../../extra/discussion/curve_evidence_review_2026-11/flood_x_real_estate_review.md) already asks for this) | The cell's owner |
 | The skill's README still says `skill_revision: 0.6` | The skill's next revision |
-| The three failing publisher tests expect an older hail × solar release than the index now names | The publisher's owner |
+| Two proposed cells grade an expert panel above T4: convective wind × buildings (T3), which the December review names, and flood × buildings (T2, now only on its retail record), which falls under the same rule | Each cell's owner, at its next revision |
+| An earlier version of this table said three publisher tests fail on `main`. They pass; the shared environment had loaded another checkout | Corrected 2026-12-21 |
 
 ## Connected work
 

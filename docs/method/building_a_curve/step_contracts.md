@@ -14,7 +14,8 @@ are explained in [the README](README.md#words).
 **How to read a stop test.** Each line can be answered yes or no from the files the step leaves. A step ends **done**,
 **sent back** (to the named step), or **stopped** with a reason. Where a step gives nothing for a part, it hands on
 one of [the states of "no answer"](../../contracts/hazard_handoff/no_answer_states.md), never a blank and never zero.
-A line marked ◆ is new here ([the list](#what-this-page-adds)).
+A line marked ◆ is new here ([the list](#what-this-page-adds)); one marked ◇ was added after
+[the first trial](#added-after-the-first-trial).
 
 **Running example.** Hail on a solar farm, in *italics*. The cell's own files hold the numbers:
 [`hail_solar`](../../cells/hail_solar/README.md).
@@ -29,8 +30,8 @@ A line marked ◆ is new here ([the list](#what-this-page-adds)).
 | **Enter when** | The whole method's entry condition holds ([README](README.md#the-contract-for-the-method-as-a-whole)) |
 | **Takes** | The request; the consumer's use; the catalogue, for anything already built |
 | **Calls** | [Review gates](../../extra/damage_curve_skill/00_governance/REVIEW_GATES.md) (A) · for a hazard with several mechanisms, [pathway splitting](../standards/18_hazard_pathway_scope_splitting_standard.md) · for a new kind of asset, [intake and reuse](../../extra/damage_curve_skill/02_design_guides/ILLUSTRATIVE_ASSET_INTAKE_AND_REUSE.md) |
-| **Gives** | A scope note: the cell's name; the damage it measures and does not; each mechanism marked in, deferred or out; pathway IDs if more than one; the use it must serve; the asset's boundary and what its replacement value includes; **the hazard range the consumer uses, a few points in it to compare answers at, and what Hazard reports, with its unit and reference height** ◆; when the search for sources stops to be reviewed |
-| **Stop when** | Gate A passes: every mechanism has one of the three marks, and no yearly or financial figure is in the scope · the consumer's range is written · the point at which searching stops is written · **the owner has accepted the scope** ◆ |
+| **Gives** | A scope note: the cell's name; the damage it measures and does not; each mechanism marked in, deferred or out; pathway IDs if more than one; the use it must serve; the asset's boundary and what its replacement value includes; **the hazard range the consumer uses, a few points in it to compare answers at, and what Hazard reports, with its unit and reference height** ◆; **where the decision compares two states of the asset (as it stands, and after a change), both states** ◇; when the search for sources stops to be reviewed |
+| **Stop when** | Gate A passes: every mechanism has one of the three marks, and no yearly or financial figure is in the scope · the consumer's range is written · the point at which searching stops is written · where two states are compared, both are written ◇ · **the owner has accepted the scope** ◆ |
 | **Sent back or stopped** | Stopped if a qualified response already answers the whole request: point to that cell |
 | **Hands on** | The scope note, to step 2 and to the checker (step 8). Until the owner accepts it, the step is not done |
 
@@ -45,7 +46,7 @@ A line marked ◆ is new here ([the list](#what-this-page-adds)).
 | **Takes** | The scope note; the part list, in the repository's own part names. For solar and wind it is in [the substrate decomposition](../../source_drops/context/v2_5/substrate_decomposition.md); [substrate mapping](../../extra/damage_curve_skill/02_design_guides/ENGINEERING_SUBSTRATE_MAPPING.md) says how to use it. For any other asset, step 1's intake makes it |
 | **Calls** | [Coverage roles](../standards/14_coverage_role_taxonomy.md) · [shared components](../standards/20_shared_component_substrate_standard.md) |
 | **Gives** | A table: every part with one role in this cell and a reason. For each **failing part** (primary, or secondary): how it fails, what counts as fully damaged, and **any existing curve for the same equipment and mechanism**, in another cell or in [shared components](../shared_components/README.md), to weigh at step 4 ◆ |
-| **Stop when** | Gate A still holds for the parts found · every part on the list appears once · every role has a reason · no part has a curve only because it exists · each failing part has a line saying where an existing curve was looked for · a whole-asset response is used only where the source itself is at that grain, with its repair denominator |
+| **Stop when** | Gate A still holds for the parts found · every part on the list appears once · every role has a reason · no part has a curve only because it exists · each failing part has a line saying where an existing curve was looked for · **where the scope names two states, each has its own list, or a line saying nothing new breaks** ◇ · a whole-asset response is used only where the source itself is at that grain, with its repair denominator |
 | **Sent back or stopped** | To step 1, if a part fails by a mechanism the scope left out |
 | **Hands on** | Every failing part, primary and secondary, to step 3. Each ends with a curve or *withheld* ◆. **Near zero** is an answer, and only where the part was judged undamaged or too small to matter; "we found no source" is *withheld* ◆ |
 
@@ -83,8 +84,8 @@ wildfire cells use the flame-length class. Ask the owner which holds before star
 | **Enter when** | Axes are set, so a source can be judged by whether it speaks to this part on this measure |
 | **Takes** | The failing parts, their axes, and any existing curves found at step 2; candidate sources |
 | **Calls** | [Reference ingestion](../standards/16_reference_ingestion_and_curve_update_protocol.md) (§2 intake, §3 what each class supports, §5 axis fit) · [evidence grades](../../extra/damage_curve_skill/02_design_guides/PARAMETER_TIER_AND_RATIONALE.md) · [curve form](../standards/06_curve_form_and_adjustment_standard.md) · [the form rule](../foundations/questions/04_curation_derivation.md) |
-| **Gives** | **(a) The source register**, in [its template](../../extra/damage_curve_skill/templates/TEMPLATE_SOURCE_REGISTER.csv): each source with its ID, exact locator, role (the template's words), grade for that role, what it cannot support, and its decision. An existing curve for the same part is one of the sources, and brings its own grade: a judged table stays T4 when borrowed. **(b) The form** for each part: the one chosen, the alternatives set aside and why, and the ranges where no source pins the curve, so the shape alone decides |
-| **Stop when** | Every source has a locator and a grade · the register is dated, or committed, before the form decision ◆ · Gate B's lines on the register, on the chosen spine and on rejected sources pass · each form is the **simplest its registered sources support**, or says what evidence earned a richer one · at least one alternative has a written reason · the unpinned ranges are named |
+| **Gives** | **(a) The source register**, in [its template](../../extra/damage_curve_skill/templates/TEMPLATE_SOURCE_REGISTER.csv): each source with its ID, exact locator, role (the template's words), grade for that role, what it cannot support, and its decision. An existing curve for the same part is one of the sources, and brings its own grade: a judged table stays T4 when borrowed, and **a published expert panel is judgment, so T4, however official its publisher** ◇; say whether it is bounded or a placeholder, as for any T4. **Each table is read in the original.** One known only from a reprint is marked so, and carries no number until its building, hazard and place are confirmed from the original ◇. **(b) The form** for each part: the one chosen, the alternatives set aside and why, and the ranges where no source pins the curve, so the shape alone decides |
+| **Stop when** | Every source has a locator and a grade · the register is dated, or committed, before the form decision ◆ · every table is marked original or reprint ◇ · Gate B's lines on the register, on the chosen spine and on rejected sources pass · each form is the **simplest its registered sources support**, or says what evidence earned a richer one · at least one alternative has a written reason · the unpinned ranges are named |
 | **Sent back or stopped** | To step 3, if the evidence is all on another measure and no bridge holds. To step 2, if it speaks only to a larger assembly. Stopped for that part, if nothing can carry a shape: *withheld*, `NO_RUNTIME_CURVE_FOR_PATHWAY_UNIT` |
 | **Hands on** | The register and the form, to step 5 |
 
@@ -103,8 +104,8 @@ damage states give states.
 | **Enter when** | A form is chosen, so the list of numbers it needs is known |
 | **Takes** | The source register; the form; the consumer's range |
 | **Calls** | [Evidence grades](../../extra/damage_curve_skill/02_design_guides/PARAMETER_TIER_AND_RATIONALE.md) · [reference ingestion](../standards/16_reference_ingestion_and_curve_update_protocol.md) (§4 the map, §9 conflicts) · [the evidence pressure test](../../extra/damage_curve_skill/02_design_guides/EVIDENCE_PRESSURE_TEST_AND_FAIL_CLOSED_CHECKLIST.md) |
-| **Gives** | **The source-to-parameter map:** each load-bearing number and each rule (a cut-off, a default, a cap) with its value, role, source IDs, grade, reason and what would change it · for each curve, the range it is valid over and its one behaviour beyond it: withhold, reject, or give a number with a flag · how each conflict between sources was settled · where another form fits the same points, how far apart the two read over the consumer's range ◆ |
-| **Stop when** | The rest of Gate B passes · no number and no rule lacks a row · every equation, table and repair-or-replace category taken from a source was reproduced · every T4 number says which kind it is: bounded, form only, placeholder or owner rule · a part's shape grade, and its cost grade, is its weakest load-bearing number |
+| **Gives** | **The source-to-parameter map:** each load-bearing number and each rule (a cut-off, a default, a cap) with its value, role, source IDs, grade, reason and what would change it · for each curve, the range it is valid over and its one behaviour beyond it: withhold, reject, or give a number with a flag · how each conflict between sources was settled · where another form fits the same points, how far apart the two read over the consumer's range ◆ · **where a number is an average of several sources, or includes the builder's own estimate, each one's value beside it at the brief's points, and why they were averaged** ◇ · where every number has the same grade, which points are surest and which weakest, in words ◇ |
+| **Stop when** | The rest of Gate B passes · no number and no rule lacks a row · every equation, table and repair-or-replace category taken from a source was reproduced · every T4 number says which kind it is: bounded, form only, placeholder or owner rule · every averaged number shows its parts ◇ · a part's shape grade, and its cost grade, is its weakest load-bearing number |
 | **Sent back or stopped** | To step 4, if the numbers will not hold the form, or a new source changes what is pinned |
 | **Hands on** | The map, to step 6 |
 
@@ -203,6 +204,20 @@ These ◆ were not in a standard, gate or guide before 2026-12-21. The owner acc
 7. Where two forms fit the same points, the gap between them is written down (step 5).
 8. Every coverage figure says whether support cost is in it (step 6).
 9. Three separate answers about rightness, and a checker who has not seen the method (step 8).
+
+### Added after the first trial
+
+These ◇ were added on 2026-12-21 after [trial 1](../../plans/damage_method_current_telling/trial_coastal_house.md): the
+first three for errors seen, the last two for gaps the runs reported. The agent decided them under the owner's
+delegation, and they are open to the owner's veto (`DMT-D09`):
+
+1. A decision that compares two states of the asset names both, and asks what breaks in each (steps 1 and 2). *A house
+   raised on piers does not flood like the same house lifted on its slab.*
+2. A table known only from a reprint carries no number until the original confirms what it is about (step 4). *One run took
+   an apartment building's rows for a house's.*
+3. An average shows its parts, and why it was averaged (step 5).
+4. A published expert panel is judgment, T4 (step 4). This spells out the December review's rule on copied curves.
+5. Where every number has one grade, the surest and weakest points are named (step 5).
 
 ## Which skill phase is which step
 

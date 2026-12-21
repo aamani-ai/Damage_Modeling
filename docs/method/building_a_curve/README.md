@@ -119,8 +119,13 @@ that leaves the usual route says so and why.
 
 ## What this does not know
 
-- **Whether following it gives better curves.** Recorded losses have been set against a curve three times, and none
-  settles it:
+- **Whether following it gives better curves. Tried once, on 2026-12-21: cannot tell.** Six agents each built a curve for
+  one house flooded by the sea, two with these pages, two with the checker's brief only, two with the older pages. No
+  arm was nearer to recorded damage by more than the noise ([trial 1](../../plans/damage_method_current_telling/trial_coastal_house.md)).
+  The two runs with these pages agreed with each other most closely, but one run with the older pages gave the same best
+  line as one of them. Every arm could find a ready curve; a case that must be built from tests has not been tried.
+
+  Recorded losses had been set against a curve three times before that, and none settles it:
 
   | Cell | Compared with | Why it does not settle it |
   |---|---|---|
@@ -132,5 +137,8 @@ that leaves the usual route says so and why.
   outcomes.
 - **Whether these contracts help an agent.** Two agents have followed them cold, on paper (2026-12-21): the first draft for
   flood × solar, the corrected pages for wildfire × battery. Both found the order sound, and both found places where two
-  careful readers would have built different curves. Those are fixed here; the last fixes have not been run.
+  careful readers would have built different curves. Those are fixed here. In trial 1 both runs
+  with these pages missed a stop test: they wrote the source register up after choosing the curve. One gave advice that
+  its own source contradicts for a house raised on piers. [Five lines](step_contracts.md#added-after-the-first-trial) were
+  added afterwards, and have not been run.
 - **Whether a checker who has not seen the method catches more** than one who has. Never tried here.
