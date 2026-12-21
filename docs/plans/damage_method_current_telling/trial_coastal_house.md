@@ -104,4 +104,53 @@ North Atlantic and not the Gulf.
 
 ## The result
 
-Not run yet.
+*Marks 1 to 3 were written on 2026-12-21, before the markers reported.* All six runs count: their tool calls were read by
+script, and none opened insurance claims, a comparison with claims, or this organisation's repositories. Several saw
+search listings or a stray line that named such material, and logged it.
+
+### 1 · Is it right? No arm can be told from another
+
+| Arm | Gap, run by run | Average | What raising is worth |
+|---|---|---:|---|
+| **With** | 4.5 · 4.2 | 4.3 | $61,000 · $62,000 |
+| **Without** | 6.4 · 7.4 | 6.9 | $57,000 · $54,000 |
+| **Before** | 4.2 · 7.3 | 5.8 | $62,000 · $54,000 |
+
+Noise is 3.1 points, set by the two **Before** runs. The widest difference, With against Without, is 2.6. So: **cannot
+tell**. The fresh pull gives the same answer. The order leans towards the method; two runs an arm cannot settle it.
+
+All six are nearer the record than FEMA's curve (8.2) and the Corps' North Atlantic curve (14.3). That is a mark for
+careful building with a stated question, not for the method: the one-page brief did it too.
+
+Recorded damage lies inside the low-to-high range in eight of nine depth bands for five runs, and in six of nine for one
+**Before** run. The band all six miss, 8 to 10 ft above the floor, holds 31 records. The ranges are wide: 30 to 40 points on average.
+
+### 2 · Does the decision survive? Yes, for all six
+
+Every run lies within a quarter of the record's $67,000. All six read below it, by $4,000 to $13,000.
+
+**The mark itself had a flaw, and five of the six builders found it.** It slides the curve down 3 ft, which is right only
+if the slab goes up with the house. On piers, water reaches a wooden floor from below. The Louisiana panel's own two
+tables give about $64,000 with the slab lifted and $56,000 on piers *(worked out after the results were read; not one of the fixed marks)*.
+
+### 3 · Does it reproduce?
+
+| Arm | Best line rests on | Largest gap between its two runs |
+|---|---|---:|
+| **With** | One table, both runs: the 2006 Louisiana panel, one day of water | 2 points, below the floor |
+| **Without** | An average of several sources, weighted differently | 5 points |
+| **Before** | One run the Louisiana table; the other an average of three curves | 7 points |
+
+One choice explains most of the spread. The three runs that took the one closest source have gaps of 4.2 to 4.5; the
+three that averaged several have 6.4 to 7.4. This was seen afterwards, on one case where the averaged-in curves happen
+to read low. It is a lead, not a rule.
+
+### What the test found that was not being looked for
+
+**The grades do not say where a published expert panel belongs.** Both **With** runs graded the same Louisiana table T4;
+the other four graded their panels T3, and three of those wrote that the grades do not settle it. The repository is split
+too: an expert panel is T2 in the proposed flood cell for buildings and T3 in the proposed convective wind cell for buildings.
+
+### 4 · What does each one say about itself?
+
+With the markers.
