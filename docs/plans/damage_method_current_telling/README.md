@@ -73,7 +73,8 @@ docs/contracts/hazard_handoff/no_answer_states.md      five states; Hazard's hal
 
 ### Phase 3 · Try it on one real curve
 
-- [ ] The trial's own sheet: which curve, what counts as a difference, what the owner marks
+- [x] [The trial's own sheet](trial_coastal_house.md): which curve, the marks and what counts as a difference, committed
+  before the first run
 - [ ] A builder with these pages; a checker with the brief only; the owner marks which one changed a decision
 - [ ] Gate: the result is written as three separate answers — does it reproduce, is it right, does the decision survive
 
