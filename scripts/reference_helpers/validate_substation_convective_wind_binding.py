@@ -9,7 +9,7 @@ def validate():
     root=Path(__file__).resolve().parents[2]
     folder=root/'docs/contracts/hazard_handoff/substation_convective_wind_screening_v1'
     binding=json.loads((folder/'binding.json').read_bytes())
-    source=next((root/'docs/cells/tropical_cyclone_wind_solar/current').glob('*model_v2_1*docs_r2*curve_artifact.json'))
+    source=next((root/'docs/cells/tropical_cyclone_wind_solar/archive/model_v2_1__docs_r2').glob('*model_v2_1*docs_r2*curve_artifact.json'))
     sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     artifact=json.loads(source.read_bytes())
     assert sha(source)==binding['source_pin']['artifact_sha256'] and artifact['canonical_runtime_artifact']

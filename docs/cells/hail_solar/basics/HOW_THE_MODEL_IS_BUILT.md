@@ -135,12 +135,14 @@ source-native facts
     `-- no matched claims population -----------> no curve-intrinsic spread
 ```
 
-The default curve uses two interpreted anchors:
+**Before r10:** The model v1.0/docs r7 default curve used two interpreted anchors:
 
 | Diameter | Replacement/breakage proxy | Evidence role |
 |---:|---:|---|
 | 25 mm | 0.01 | IEC baseline treated as a near-zero replacement anchor |
 | 50 mm | 0.39 | PVEL public glass/backsheet aggregate breakage anchor |
+
+The current model v1.1/docs r10 default instead uses the IEC pass and Kiwa PVEL 2023–2026 data in a binomial maximum-likelihood fit, as described in the [dossier](../current/hail_solar_curve_derivation_dossier_v1_3.md#7-default-32-mm-glassbacksheet-curve-derivation). The two-anchor explanation and its later worked values on this page are historical.
 
 The fragile curve uses five public aggregate points in logit-space. The hardened curve uses only a 25 mm
 near-zero assumption and a 45 mm / 0.07 public result, so its tail is explicitly lower-confidence.

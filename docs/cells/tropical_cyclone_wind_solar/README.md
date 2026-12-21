@@ -1,32 +1,41 @@
 # Tropical-cyclone wind × solar
 
+- [Sources to curves](SOURCES_TO_CURVES.md): which source gives which number on which curve, in plain words; the dashboard links to it above the Sources list.
+
 ## Current release
 
 ```yaml
 cell_id: tropical_cyclone_wind_solar
 pathway_id: tropical_cyclone_wind
-documentation_lead: current model v2.1 / docs r2
-damage_code_id: TROPICAL_CYCLONE_WIND_SOLAR_SCREENING_COMPLETE_V2_1
-semantic_damage_model_version: model v2.1
-documentation_revision: docs r2
-lifecycle_state: released_v2_1
+documentation_lead: current model v2.2 / docs r1
+damage_code_id: TROPICAL_CYCLONE_WIND_SOLAR_SCREENING_COMPLETE_V2_2
+semantic_damage_model_version: model v2.2
+documentation_revision: docs r1
+lifecycle_state: released_v2_2
 promotion_status: released
 model_grade: screening_engineering_proxy_T4_coverage_complete
 canonical_runtime_artifact: true
 package_release: repository_current_not_in_portable_package
-artifact_index_entry: model_v2_1_docs_r2_bundle_v3_exact_sha
+artifact_index_entry: model_v2_2_docs_r1_bundle_v3_exact_sha
 current_pointer: current/
 full_plant_physical_dr: supported_in_screening_mode
 scenario_physical_loss: supported_with_named_value_profile
 annual_and_tail_metrics: downstream_consumer_owned
+above_approved_range_x_gt_2: fixed_tilt_and_site_facility_held_at_dr2_flagged_interim; tracker_withheld
 ```
 
-Model v2.1 is current because it produces the requested end-to-end screening result. It retains the v2.0
+Model v2.2 is current (2026-12-16). It is model v2.1 with one rule changed: demand above the approved range,
+x > 2, on the fixed-tilt array axis and the site-facility axis is counted and held at DR(2) with the flag
+`ABOVE_APPROVED_RANGE_HELD_AT_DR2`, where model v2.1 withheld it. Results that include held events are a
+"lower bound under the approved curve". The rule is interim; row `TCWS2-P002` lists what reopens it. Every
+curve, parameter, value and every output at or below x = 2 is unchanged.
+
+Model v2.1 produced the requested end-to-end screening result, and v2.2 keeps it. It retains the v2.0
 array curves, adds numeric foundation, power/collection, GSU, SCADA, and civil curves, and assembles 100% of
 a named physical replacement-value profile into plant physical DR and scenario loss.
 
 It remains explicit Tier 4 where calibration is unavailable. The limitation is output grade—not output
-absence. Promotion followed the owner-accepted Everglades M0→M4 experiment and exact dual-read parity.
+absence. Promotion of model v2.1 followed the owner-accepted Everglades M0→M4 experiment and exact dual-read parity.
 
 ## Delivered calculation
 
@@ -53,28 +62,31 @@ view with a named denominator; it is not an untraceable whole-asset curve.
 
 ## Use it
 
-Start with the [v2.1 request guide](../../extra/guides/tropical_cyclone_wind_solar_v2_1_curve_request_guide.md).
+Start with the [request guide](../../extra/guides/tropical_cyclone_wind_solar_v2_2_curve_request_guide.md).
 The runnable evaluator is
-[`tropical_cyclone_wind_solar_v2_1_curve_eval.py`](../../../scripts/reference_helpers/tropical_cyclone_wind_solar_v2_1_curve_eval.py).
+[`tropical_cyclone_wind_solar_v2_2_curve_eval.py`](../../../scripts/reference_helpers/tropical_cyclone_wind_solar_v2_2_curve_eval.py),
+which calls the v2.1 evaluator and changes only the rule above x = 2.
 
 Key package files:
 
 - [current package](current/README.md)
-- [overview](current/README_tropical_cyclone_wind_solar__model_v2_1__docs_r2.md)
-- [derivation dossier](current/tropical_cyclone_wind_solar_curve_derivation_dossier__model_v2_1__docs_r2.md)
-- [metadata contract](current/tropical_cyclone_wind_solar_damage_code_metadata_spec__model_v2_1__docs_r2.md)
-- [curve artifact](current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json)
-- [capability](current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__capability.json)
-- [known-answer tests](current/known_answer_tests_tropical_cyclone_wind_solar__model_v2_1__docs_r2.json)
-- [full-plant curve table](current/FULL_PLANT_SCREENING_CURVE_TABLE_tropical_cyclone_wind_solar__model_v2_1__docs_r2.csv)
-- [workbook](current/damage_curve_records_tropical_cyclone_wind_solar__model_v2_1__docs_r2.xlsx)
-- [validation report](current/VALIDATION_REPORT_tropical_cyclone_wind_solar__model_v2_1__docs_r2.md)
-- [release decision](current/RELEASE_DECISION_tropical_cyclone_wind_solar__model_v2_1__docs_r2.md)
+- [overview](current/README_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md)
+- [derivation dossier](current/tropical_cyclone_wind_solar_curve_derivation_dossier__model_v2_2__docs_r1.md)
+- [metadata contract](current/tropical_cyclone_wind_solar_damage_code_metadata_spec__model_v2_2__docs_r1.md)
+- [curve artifact](current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json)
+- [capability](current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__capability.json)
+- [known-answer tests](current/known_answer_tests_tropical_cyclone_wind_solar__model_v2_2__docs_r1.json)
+- [full-plant curve table](current/FULL_PLANT_SCREENING_CURVE_TABLE_tropical_cyclone_wind_solar__model_v2_2__docs_r1.csv)
+- [workbook](current/damage_curve_records_tropical_cyclone_wind_solar__model_v2_2__docs_r1.xlsx)
+- [validation report](current/VALIDATION_REPORT_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md)
+- [release decision and release note](current/RELEASE_DECISION_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md)
+- [decision log](current/DECISION_LOG_tropical_cyclone_wind_solar__model_v2_2__docs_r1.md) (decision 8: the rule above x = 2)
+- [Hazard migration note](../../contracts/hazard_handoff/tropical_cyclone_wind_solar_model_v2_2_hazard_migration.md)
 - [Hazard handoff](../../contracts/hazard_handoff/tropical_cyclone_wind_solar_model_v2_1_screening_proposal.md)
 
 ## Scope boundary
 
-V2.1 delivers tropical-cyclone **wind-only physical damage**. Rain ingress, debris, surge/flood, and tornado
+The cell delivers tropical-cyclone **wind-only physical damage**. Rain ingress, debris, surge/flood, and tornado
 loss remain separately governed pathways. Frequency, EAL, PML, VaR, and TVaR remain Hazard-tier calculations;
 BI and downtime remain a separate disruption stage.
 
@@ -82,13 +94,14 @@ BI and downtime remain a separate disruption stage.
 
 | Version | Role | Plant screening output | Status |
 |---|---|---|---|
-| model v2.1/docs r2 | coverage-complete screening release | numeric failure-unit DR, plant DR, loss per kWdc, optional dollars | current; canonical screening |
+| model v2.2/docs r1 | coverage-complete screening release; above x = 2 counted and held at DR(2), flagged (interim) | numeric failure-unit DR, plant DR, loss per kWdc, optional dollars | current; canonical screening |
+| model v2.1/docs r2 | coverage-complete screening release; above x = 2 withheld | the same numbers at or below x = 2 | superseded by model v2.2; [archived](archive/README.md), still pinned by Hazard until it adopts v2.2 |
 | model v2.1/docs r1 | first immutable promotion | same numerical output; stale noncanonical KAT status label | superseded by docs r2 |
 | model v2.0/docs r1 | partial component research baseline | array component DR only; plant/value outputs withheld | preserved audit baseline |
 | model v1.0/docs r2 human, r1 runtime | narrow Perry source-cohort alternative | one visible-module material proxy | noncanonical |
 | model v0.1/docs r1 | strict evidence-only alternative | no runtime curve | fail closed |
 
-V2.1 is canonical at screening grade after explicit owner acceptance, Hazard exact-pin integration checks,
+V2.1 became canonical at screening grade after explicit owner acceptance, Hazard exact-pin integration checks,
 and proposal-to-current dual-read/rollback coverage. These gates do not turn Tier-4 proxies into calibrated
 physics or expand the wind-only scope.
 
@@ -100,3 +113,4 @@ physics or expand the wind-only scope.
 - [physical idea](basics/README.md)
 - [how the model is built](basics/HOW_THE_MODEL_IS_BUILT.md)
 - [model reference](basics/MODEL_REFERENCE.md)
+Model v2.2 was decided by the damage-curve owner (JL) on 2026-12-16; no Hazard run has used it yet.

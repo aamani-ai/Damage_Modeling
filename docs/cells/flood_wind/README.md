@@ -1,5 +1,7 @@
 # Flood × onshore wind
 
+- [Sources to curves](SOURCES_TO_CURVES.md): which source gives which number on which curve, in plain words; the dashboard links to it above the Sources list.
+
 ## Cell identity
 
 ```yaml
@@ -121,6 +123,19 @@ The following are prohibited:
 - the legacy 9% substation share;
 - repeating one facility GSU by turbine count;
 - charging one hybrid-site/shared solar-wind substation twice.
+- the flood × substation reference station value as a wind farm substation's value.
+
+**Reference station value is not a wind farm substation value (decided by JL, 16 Dec 2026; FSS-10 in Hazard's 2 Dec 2026 review).**
+Hazard asked whether flood × wind farm may use the reference station value until site values exist. It may
+not. That value, $27,353,236.37, is for one 345/138 kV transmission substation priced from the MISO MTEP24
+tables ([flood × substation](../flood_substation/current/README.md)). A wind farm's collector or GSU substation
+is a different kind of station, with different equipment and cost, so the reference value is not its value.
+
+- Wind farm substation flood losses **stay withheld** until a site substation value exists (Hazard's wind-farm
+  profiles carry none today).
+- The reference value may be shown only as a **clearly labelled sensitivity**, never as the wind farm's loss
+  and never in a total.
+- Nothing in the curve, the artifact or the yearly-metric withholding of this cell changes.
 
 ## Evidence grade and current-Hazus warning
 

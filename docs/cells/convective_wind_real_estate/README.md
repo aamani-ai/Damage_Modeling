@@ -12,3 +12,5 @@ Current source response is **model v1.0 / docs r2**, a screening admission of Ju
 The [retained source dossier](proposed/convective_wind_real_estate_curve_derivation_dossier__model_v0_1__docs_r1.md) owns the evidence, seven-step audit, EF-to-cost derivation, T4 straight-line transfer, alternatives and limitations. Proposed files remain unchanged research evidence. The [admission record](current/admission.md) owns the canonical/runtime distinction. Neither source fidelity nor canonical DR status establishes claims calibration or completes Hazard annual qualification.
 
 Future improvements: [Damage register](../../extra/discussion/real_estate_conus/future_work.md).
+
+- [Sources to curves](SOURCES_TO_CURVES.md): which source gives which number on which curve, in plain words; the dashboard links to it above the Sources list.

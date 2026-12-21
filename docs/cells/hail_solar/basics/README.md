@@ -1,5 +1,7 @@
 # Hail × Solar Basics
 
+**Before r10 reference:** This basics set records model v1.0/docs r7–r8. Its default-curve numbers and worked examples are historical. The current model v1.1/docs r10 default is a smooth binomial maximum-likelihood logistic (`D50 = 51.5653 mm`, `k = 0.303422/mm`); see the [cell README](../README.md) and [current source map](../SOURCES_TO_CURVES.md).
+
 **Start here.** This page explains the hail × solar model in plain language: what hail intensity is measured,
 why the curve applies to the PV-module glass/cell failure unit rather than the whole plant, how module
 construction selects a curve, how tracker stow conditions an event, and how exposure and value turn the

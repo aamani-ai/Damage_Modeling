@@ -1,5 +1,7 @@
 # Hail × Solar Model Reference
 
+**Before r10 reference:** The parameters, ordinates, SHA, and worked examples below are for the still-published model v1.0/docs r7 artifact. The repository-current model v1.1/docs r10 default curve is the smooth binomial maximum-likelihood fit (`D50 = 51.5653 mm`, `k = 0.303422/mm`). Use the [cell README](../README.md) for its pin and the [r10 artifact](../current/hail_solar__model_v1_1__docs_r10__curve_artifact.json) for runtime values.
+
 **Use this page for exact lookup.** It collects the canonical runtime identity, failure-unit grain, logistic
 parameters, known-answer ordinates, fields, value profiles, evidence tiers, capabilities, validation status,
 and a complete illustrative event assembly.

@@ -3,10 +3,10 @@
   "kind": "cell",
   "asset": "Real estate",
   "hazard": "Hurricane wind",
-  "artifact": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate__model_v0_2__docs_r1__curve_artifact.json",
-  "artifact_sha256": "99487ff5812e6b1017eeaaeea14d469bcb15ae2265e9d6cf107ce5ca41c85753",
-  "reviewed_on": "2026-10-19",
-  "read_by": "Agent-drafted, from the cell's own tier table and decision log",
+  "artifact": "docs/cells/tropical_cyclone_wind_real_estate/current/tropical_cyclone_wind_real_estate__model_v1_0__docs_r1__curve_artifact.json",
+  "artifact_sha256": "dfee46103b6239b962085be77c6dd0f4a82634d93774acc57c1de43583582998",
+  "reviewed_on": "2026-12-21",
+  "read_by": "Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose twenty curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule",
   "input": "Peak 3-second gust at 10 m in open terrain (mph), 50 to 250 mph; the building's terrain class picks the curve",
   "not_covered": [],
   "out_of_scope": [
@@ -22,9 +22,9 @@
   "how_to_use": {
     "share_of": "Structure replacement cost new of the same building",
     "outputs": {
-      "single_event": "conditional: proposal, not in the runtime index; building and terrain class required",
-      "scenario_dollars": "withheld until the building value is qualified",
-      "yearly_loss": "withheld before promotion (computed by the consumer afterwards)"
+      "single_event": "conditional: released for screening; building and terrain class required",
+      "scenario_dollars": "conditional: warehouse, office and house only, on the fixed building values in the bindings; retail has no value binding",
+      "yearly_loss": "conditional: Hazard must qualify the wind source, the gust conversion, missing tail mass, the building cap and the financial readback"
     },
     "conditions": [
       "hazus_terrain_class is required (open, light suburban, suburban, light trees, trees); never defaulted and never also applied to the gust",
@@ -49,6 +49,7 @@
   ],
   "checks": [],
   "open_items": [
+    "Released for screening only (DP's admission, 26 Oct 2026): open, suburban and trees are three reference terrain conditions, not mapped local terrain; retail stays in the curve file with no value binding",
     "A building-code or design-wind zone per cell would let the house use code-built connections (19.0% instead of 31.3% at 120 mph, open terrain)",
     "Hazus commercial rows read higher in light-suburban than open terrain (office 17.4% vs 14.0% at 120 mph; kept as published)",
     "No outside loss check yet (no claims or NRI comparison)"
@@ -59,6 +60,11 @@
     "validation": "docs/cells/tropical_cyclone_wind_real_estate/proposed/VALIDATION_REPORT_tropical_cyclone_wind_real_estate__model_v0_2__docs_r1.md",
     "notebooks": "notebooks/tropical_cyclone_wind/real_estate/"
   },
+  "bindings": [
+    "docs/contracts/hazard_handoff/real_estate_hurricane_screening_v1/warehouse/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_hurricane_screening_v1/office/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_hurricane_screening_v1/house/binding.json"
+  ],
   "rows": [
     {
       "part": "House",

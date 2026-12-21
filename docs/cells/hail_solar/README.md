@@ -1,11 +1,11 @@
 # hail_solar
 
-Current cell: **hail x solar**, semantic damage-model `model v1.0`, human documentation revision `docs r8`.
-The canonical runtime artifact remains pinned at `docs r7`; docs r8 adds the cell-owned basics set without
-changing the logistic curves, contract, or failure-unit DRs.
+Current cell: **hail x solar**, semantic damage-model `model v1.1`, human documentation revision `docs r10`.
+The default 3.2 mm glass-on-backsheet curve is the smooth logistic refit (`D50 = 51.5653 mm`, `k = 0.303422/mm`); the fragile and hardened parameters remain as published. The older model v1.0/docs r7 artifact remains available for consumers that still pin it.
 
 ## Start here
 
+- [Sources to curves](SOURCES_TO_CURVES.md): which source gives which number on which curve, in plain words; the dashboard links to it above the Sources list.
 - [`basics/README.md`](basics/README.md) — first-reader hail/MESH terminology, physical picture, logistic
   intuition, and a complete stow/exposure/value example.
 - [`basics/HOW_THE_MODEL_IS_BUILT.md`](basics/HOW_THE_MODEL_IS_BUILT.md) — the seven-stage reasoning chain
@@ -20,12 +20,19 @@ changing the logistic curves, contract, or failure-unit DRs.
 - Failure-unit grain: `PV_MODULE_GLASS_CELL`
 - Curve form: logistic module-archetype curves
 - Canonical JSON:
-  [`hail_solar__model_v1_0__docs_r7__curve_artifact.json`](current/hail_solar__model_v1_0__docs_r7__curve_artifact.json)
+  [`hail_solar__model_v1_1__docs_r10__curve_artifact.json`](current/hail_solar__model_v1_1__docs_r10__curve_artifact.json)
+  (24 Nov 2026: the standard 3.2 mm curve refit as a smooth logistic, D50 51.5653 mm, k 0.303422; see the
+  [changelog](CHANGELOG.json))
 - Known-answer tests:
-  [`known_answer_tests_hail_solar__model_v1_0__docs_r7.json`](current/known_answer_tests_hail_solar__model_v1_0__docs_r7.json)
-- Canonical runtime pin: `hail_solar@model_v1_0__docs_r7`
+  [`known_answer_tests_hail_solar__model_v1_1__docs_r10.json`](current/known_answer_tests_hail_solar__model_v1_1__docs_r10.json)
+- Canonical runtime pin: `hail_solar@model_v1_1__docs_r10`. The previous pin `hail_solar@model_v1_0__docs_r7`
+  ([artifact](current/hail_solar__model_v1_0__docs_r7__curve_artifact.json)) stays published and active for Hazard
+  Deep Versions 1–1.5 and the CONUS grid until their own versioned rerun
+
 - Pollable cell changelog:
   [`CHANGELOG.json`](CHANGELOG.json)
+
+**For the next docs revision:** The immutable r10 artifact's parameter tier table still describes the default as a two-anchor IEC/PVEL 2023 fit, while its derivation rationale describes the multi-year maximum-likelihood refit. The rationale also says it replaces "docs r9"; that was an unpublished Hazard-side candidate, not a published revision of this cell. These artifact strings must be corrected only in a newly published revision with new pins.
 
 ## Current package docs
 

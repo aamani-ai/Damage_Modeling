@@ -14,8 +14,8 @@ Read in this order:
 3. damage_code_metadata_spec_hail_solar_v1_3.md
 4. damage_curve_method_guide_v1_3_hail_solar_consolidated.md
 5. damage_curve_records_v1_3_hail_solar_derivation_audit.xlsx
-6. hail_solar__model_v1_0__docs_r7__curve_artifact.json
-7. known_answer_tests_hail_solar__model_v1_0__docs_r7.json
+6. hail_solar__model_v1_1__docs_r10__curve_artifact.json
+7. known_answer_tests_hail_solar__model_v1_1__docs_r10.json
 ```
 
 ---
@@ -116,14 +116,12 @@ The core sheets for proof are:
 Canonical machine-readable curve artifact:
 
 ```text
-hail_solar__model_v1_0__docs_r7__curve_artifact.json
+hail_solar__model_v1_1__docs_r10__curve_artifact.json
 ```
 
 Use the JSON artifact plus
-`known_answer_tests_hail_solar__model_v1_0__docs_r7.json` for runtime/M3 integration. Use the workbook for
+`known_answer_tests_hail_solar__model_v1_1__docs_r10.json` for runtime/M3 integration. Use the workbook for
 derivation audit and dashboard review; its older 0.8 at-risk scenario is not the repository-current value
 contract.
 
-The docs r6 wind-driven hail memo remains evidence/proof-trail only. Docs r7 publishes strict payload, value,
-KAT, path, polling, and capability semantics. Neither revision changes `hail_solar model v1.0` failure-unit
-DR behavior.
+Docs r10 refits the default curve to the IEC pass and Kiwa PVEL 2023–2026 results by binomial maximum likelihood (`D50 = 51.5653 mm`, `k = 0.303422/mm`), without a 1.75-inch threshold. The fragile and hardened curves retain their parameters. The docs r6 wind-driven hail memo remains evidence/proof-trail only; the older model v1.0/docs r7 artifact remains published for existing pins.

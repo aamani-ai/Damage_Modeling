@@ -35,6 +35,17 @@ band midpoint gust). The EF speeds are 3-second gusts "estimated at the point of
 exposure" (CWRE-S002); Damage applies no bridge and flags the difference (D-CWRE-05). An EF rating is never evaluated
 as a speed (D-CWRE-15). No terrain class: the EF scale has none (D-CWRE-11).
 
+**Exposure the EF speeds stand for (added 2026-12-16; CWRE-3 in Hazard's 2 Dec 2026 review).** Hazard asked Damage
+to "state the exposure the EF gusts stand for". The EF-scale authors state it: the 2006 degree-of-damage speeds
+are 3-second gusts at 10 m in open terrain (Marshall, Brown-Giammanco, Krautwurst and de Toledo, "On the Current Revision of the Enhanced Fujita (EF) Scale", 30th AMS Conference on Severe Local Storms, 2022, paper 11.1A, section 2.2:
+"a three-second gust, at 10 m above ground, in open, unobstructed terrain";
+[manuscript](https://ams.confex.com/ams/30SLS/mediafile/Manuscript/Paper407207/AMS-EFscale-FINAL%20%284%29.pdf)). This is the same basis as Hazard's ASCE 7-22 Exposure C gust at 10 m. The 2006 WSEC report
+itself (CWRE-S001) states only the 3-second averaging; the height and terrain come from the authors' later
+paper, which is a conference paper, not a standard. So the open-terrain gust Hazard delivers matches the
+reference the EF speeds were set to, and no height or averaging bridge is needed. A building in suburban or
+wooded terrain sees a lower gust than either number; that terrain condition is still not modelled (D-CWRE-11)
+and is the joint item in CWRE-3. No curve, ordinate or parameter changes with this note.
+
 ## 4. Source register summary
 
 | ID | Source | Role |

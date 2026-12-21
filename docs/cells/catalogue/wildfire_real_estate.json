@@ -3,10 +3,10 @@
   "kind": "cell",
   "asset": "Real estate",
   "hazard": "Wildfire",
-  "artifact": "docs/cells/wildfire_real_estate/proposed/wildfire_real_estate__model_v0_1__docs_r1__curve_artifact.json",
-  "artifact_sha256": "6b7c771d88b46d60e2c0b1339009ab06753f93f6376e8c8f30e40c91f31474ee",
-  "reviewed_on": "2026-10-19",
-  "read_by": "Agent-drafted, from the cell's own tier table and decision log",
+  "artifact": "docs/cells/wildfire_real_estate/current/wildfire_real_estate__model_v1_0__docs_r1__curve_artifact.json",
+  "artifact_sha256": "0ffdd7cd0645d56e8d4c942a4a65e0a2cc4c6e3dbc09408df20d4b09d3e01b7f",
+  "reviewed_on": "2026-12-21",
+  "read_by": "Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose three curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule",
   "input": "FSim conditional flame-length class state, exact integer 0 to 6 (0 = no event); nothing between classes",
   "not_covered": [],
   "out_of_scope": [
@@ -20,9 +20,9 @@
   "how_to_use": {
     "share_of": "Structure replacement cost new of the same building",
     "outputs": {
-      "single_event": "conditional: proposal, not in the runtime index; building and FSim product required",
-      "scenario_dollars": "withheld until the building value is qualified",
-      "yearly_loss": "withheld before promotion (computed by the consumer afterwards)"
+      "single_event": "conditional: released for screening of a potential structure; building and FSim product required",
+      "scenario_dollars": "conditional: on the fixed building values in the bindings; a potential structure at the landscape pixel, not an observed building",
+      "yearly_loss": "conditional: Hazard must qualify the rate and class coupling, the burn-probability convention, the building cap and the readback"
     },
     "conditions": [
       "source_wildfire_product_id must be USFS_RDS_2016_0034_3_270M",
@@ -59,6 +59,7 @@
     }
   ],
   "open_items": [
+    "Released for screening only (DP's admission, 26 Oct 2026): a hypothetical unmitigated structure under direct landscape-pixel exposure, not a calibrated loss model",
     "Hazard's fire rate is the wildland rate, not where buildings sit (East reads higher against NRI)",
     "Hazard's generic loader accepts a fractional class and a burn probability (two loader gaps)"
   ],
@@ -68,6 +69,11 @@
     "validation": "docs/cells/wildfire_real_estate/proposed/VALIDATION_REPORT_wildfire_real_estate__model_v0_1__docs_r1.md",
     "notebooks": "notebooks/wildfire/real_estate/"
   },
+  "bindings": [
+    "docs/contracts/hazard_handoff/real_estate_wildfire_screening_v1/warehouse/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_wildfire_screening_v1/office/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_wildfire_screening_v1/house/binding.json"
+  ],
   "rows": [
     {
       "part": "House",

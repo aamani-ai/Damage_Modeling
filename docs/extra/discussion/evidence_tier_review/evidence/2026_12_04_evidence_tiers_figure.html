@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Damage curves by evidence tier, 4 December 2026</title><style>:root{--radius:8px;--font-mono:ui-monospace, SFMono-Regular, Menlo, monospace;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;--text-primary:#1f1e1d;--text-secondary:#5F5E5A;--text-muted:#888780;--text-accent:#185FA5;--text-warning:#854F0B;--text-danger:#A32D2D;--text-success:#3B6D11;--bg-neutral:#F1EFE8;--bg-accent:#E6F1FB;--bg-warning:#FAEEDA;--bg-danger:#FCEBEB;--bg-success:#EAF3DE;--surface-1:#ffffff;--surface-2:#f7f6f2;--border:rgba(31,30,29,0.14);--border-accent:#378ADD;--page:#ffffff}
+@media (prefers-color-scheme: dark){:root{--radius:8px;--font-mono:ui-monospace, SFMono-Regular, Menlo, monospace;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;--text-primary:#ecebe6;--text-secondary:#B4B2A9;--text-muted:#888780;--text-accent:#85B7EB;--text-warning:#FAC775;--text-danger:#F09595;--text-success:#97C459;--bg-neutral:#2C2C2A;--bg-accent:#042C53;--bg-warning:#412402;--bg-danger:#501313;--bg-success:#173404;--surface-1:#1f1f1d;--surface-2:#2a2a27;--border:rgba(236,235,230,0.16);--border-accent:#378ADD;--page:#191918}}
+text{font-family:var(--font-sans)}
+text.t,text.th{font-size:14px;fill:var(--text-primary)}
+text.th{font-weight:500}
+text.ts{font-size:12px;fill:var(--text-secondary)}
+.arr{color:var(--text-secondary)}
+.c-purple rect,rect.c-purple,.c-purple circle,circle.c-purple,.c-purple ellipse,ellipse.c-purple,.c-purple polygon,polygon.c-purple{fill:#EEEDFE;stroke:#534AB7}
+.c-purple text.t,.c-purple text.th{fill:#3C3489} .c-purple text.ts{fill:#534AB7}
+@media (prefers-color-scheme: dark){.c-purple rect,rect.c-purple,.c-purple circle,circle.c-purple,.c-purple ellipse,ellipse.c-purple,.c-purple polygon,polygon.c-purple{fill:#3C3489;stroke:#AFA9EC} .c-purple text.t,.c-purple text.th{fill:#CECBF6} .c-purple text.ts{fill:#AFA9EC}}
+.c-teal rect,rect.c-teal,.c-teal circle,circle.c-teal,.c-teal ellipse,ellipse.c-teal,.c-teal polygon,polygon.c-teal{fill:#E1F5EE;stroke:#0F6E56}
+.c-teal text.t,.c-teal text.th{fill:#085041} .c-teal text.ts{fill:#0F6E56}
+@media (prefers-color-scheme: dark){.c-teal rect,rect.c-teal,.c-teal circle,circle.c-teal,.c-teal ellipse,ellipse.c-teal,.c-teal polygon,polygon.c-teal{fill:#085041;stroke:#5DCAA5} .c-teal text.t,.c-teal text.th{fill:#9FE1CB} .c-teal text.ts{fill:#5DCAA5}}
+.c-coral rect,rect.c-coral,.c-coral circle,circle.c-coral,.c-coral ellipse,ellipse.c-coral,.c-coral polygon,polygon.c-coral{fill:#FAECE7;stroke:#993C1D}
+.c-coral text.t,.c-coral text.th{fill:#712B13} .c-coral text.ts{fill:#993C1D}
+@media (prefers-color-scheme: dark){.c-coral rect,rect.c-coral,.c-coral circle,circle.c-coral,.c-coral ellipse,ellipse.c-coral,.c-coral polygon,polygon.c-coral{fill:#712B13;stroke:#F0997B} .c-coral text.t,.c-coral text.th{fill:#F5C4B3} .c-coral text.ts{fill:#F0997B}}
+.c-pink rect,rect.c-pink,.c-pink circle,circle.c-pink,.c-pink ellipse,ellipse.c-pink,.c-pink polygon,polygon.c-pink{fill:#FBEAF0;stroke:#993556}
+.c-pink text.t,.c-pink text.th{fill:#72243E} .c-pink text.ts{fill:#993556}
+@media (prefers-color-scheme: dark){.c-pink rect,rect.c-pink,.c-pink circle,circle.c-pink,.c-pink ellipse,ellipse.c-pink,.c-pink polygon,polygon.c-pink{fill:#72243E;stroke:#ED93B1} .c-pink text.t,.c-pink text.th{fill:#F4C0D1} .c-pink text.ts{fill:#ED93B1}}
+.c-gray rect,rect.c-gray,.c-gray circle,circle.c-gray,.c-gray ellipse,ellipse.c-gray,.c-gray polygon,polygon.c-gray{fill:#F1EFE8;stroke:#5F5E5A}
+.c-gray text.t,.c-gray text.th{fill:#444441} .c-gray text.ts{fill:#5F5E5A}
+@media (prefers-color-scheme: dark){.c-gray rect,rect.c-gray,.c-gray circle,circle.c-gray,.c-gray ellipse,ellipse.c-gray,.c-gray polygon,polygon.c-gray{fill:#444441;stroke:#B4B2A9} .c-gray text.t,.c-gray text.th{fill:#D3D1C7} .c-gray text.ts{fill:#B4B2A9}}
+.c-blue rect,rect.c-blue,.c-blue circle,circle.c-blue,.c-blue ellipse,ellipse.c-blue,.c-blue polygon,polygon.c-blue{fill:#E6F1FB;stroke:#185FA5}
+.c-blue text.t,.c-blue text.th{fill:#0C447C} .c-blue text.ts{fill:#185FA5}
+@media (prefers-color-scheme: dark){.c-blue rect,rect.c-blue,.c-blue circle,circle.c-blue,.c-blue ellipse,ellipse.c-blue,.c-blue polygon,polygon.c-blue{fill:#0C447C;stroke:#85B7EB} .c-blue text.t,.c-blue text.th{fill:#B5D4F4} .c-blue text.ts{fill:#85B7EB}}
+.c-green rect,rect.c-green,.c-green circle,circle.c-green,.c-green ellipse,ellipse.c-green,.c-green polygon,polygon.c-green{fill:#EAF3DE;stroke:#3B6D11}
+.c-green text.t,.c-green text.th{fill:#27500A} .c-green text.ts{fill:#3B6D11}
+@media (prefers-color-scheme: dark){.c-green rect,rect.c-green,.c-green circle,circle.c-green,.c-green ellipse,ellipse.c-green,.c-green polygon,polygon.c-green{fill:#27500A;stroke:#97C459} .c-green text.t,.c-green text.th{fill:#C0DD97} .c-green text.ts{fill:#97C459}}
+.c-amber rect,rect.c-amber,.c-amber circle,circle.c-amber,.c-amber ellipse,ellipse.c-amber,.c-amber polygon,polygon.c-amber{fill:#FAEEDA;stroke:#854F0B}
+.c-amber text.t,.c-amber text.th{fill:#633806} .c-amber text.ts{fill:#854F0B}
+@media (prefers-color-scheme: dark){.c-amber rect,rect.c-amber,.c-amber circle,circle.c-amber,.c-amber ellipse,ellipse.c-amber,.c-amber polygon,polygon.c-amber{fill:#633806;stroke:#EF9F27} .c-amber text.t,.c-amber text.th{fill:#FAC775} .c-amber text.ts{fill:#EF9F27}}
+.c-red rect,rect.c-red,.c-red circle,circle.c-red,.c-red ellipse,ellipse.c-red,.c-red polygon,polygon.c-red{fill:#FCEBEB;stroke:#A32D2D}
+.c-red text.t,.c-red text.th{fill:#791F1F} .c-red text.ts{fill:#A32D2D}
+@media (prefers-color-scheme: dark){.c-red rect,rect.c-red,.c-red circle,circle.c-red,.c-red ellipse,ellipse.c-red,.c-red polygon,polygon.c-red{fill:#791F1F;stroke:#F09595} .c-red text.t,.c-red text.th{fill:#F7C1C1} .c-red text.ts{fill:#F09595}}
+body{margin:0 auto;max-width:760px;padding:24px 16px;background:var(--page);color:var(--text-primary);font-family:var(--font-sans);font-size:14px;line-height:1.45}}#kept{font-size:12px;color:var(--text-muted);margin-top:24px}</style><script>window.sendPrompt=function(t){alert("In the chat this sends:\n\n"+t)};window.openLink=function(u){window.open(u,"_blank")}</script></head><body>
+<div style="padding:0.5rem 0 0">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.25rem">
+<div style="background:var(--bg-neutral);border-radius:var(--radius);padding:1rem"><div style="font-size:13px;color:var(--text-secondary)">Live or reused curve parts</div><div style="font-size:24px;font-weight:500">51</div></div>
+<div style="background:var(--bg-neutral);border-radius:var(--radius);padding:1rem"><div style="font-size:13px;color:var(--text-secondary)">Shape T1 field-calibrated</div><div style="font-size:24px;font-weight:500">0</div></div>
+<div style="background:var(--bg-neutral);border-radius:var(--radius);padding:1rem"><div style="font-size:13px;color:var(--text-secondary)">Shape T2 published</div><div style="font-size:24px;font-weight:500">1</div></div>
+<div style="background:var(--bg-neutral);border-radius:var(--radius);padding:1rem"><div style="font-size:13px;color:var(--text-secondary)">Shape T4 our judgment</div><div style="font-size:24px;font-weight:500">38</div></div>
+</div>
+<div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">Repository tier → dashboard word → platform tag (proposed) · live parts by shape tier</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,2fr);gap:6px 12px;font-size:13px;align-items:center;margin-bottom:1.5rem">
+<div style="font-family:var(--font-mono)">T1</div><div>field-calibrated</div><div>[S] sourced</div><div style="display:flex;align-items:center;gap:8px"><div style="height:12px;width:2px;background:var(--border)"></div><span style="color:var(--text-secondary)">0</span></div>
+<div style="font-family:var(--font-mono)">T2</div><div>published</div><div>[S] sourced</div><div style="display:flex;align-items:center;gap:8px"><div style="height:12px;width:2%;background:#1D9E75;border-radius:2px"></div><span style="color:var(--text-secondary)">1</span></div>
+<div style="font-family:var(--font-mono)">T3</div><div>borrowed (proxy)</div><div>[D] derived</div><div style="display:flex;align-items:center;gap:8px"><div style="height:12px;width:27%;background:#BA7517;border-radius:2px"></div><span style="color:var(--text-secondary)">12</span></div>
+<div style="font-family:var(--font-mono)">T4</div><div>our judgment</div><div>[A] assumption</div><div style="display:flex;align-items:center;gap:8px"><div style="height:12px;width:85%;background:#D85A30;border-radius:2px"></div><span style="color:var(--text-secondary)">38</span></div>
+</div>
+<div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">Solar farm: share of plant value by the weaker of shape and cost tier</div>
+<div style="display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;font-size:13px;align-items:center">
+<div>Hail</div><div style="display:flex;height:18px;border-radius:3px;overflow:hidden"><div style="width:33%;background:#1D9E75"></div><div style="width:41%;background:#888780"></div><div style="width:26%;background:var(--bg-neutral)"></div></div>
+<div>Flood</div><div style="display:flex;height:18px;border-radius:3px;overflow:hidden"><div style="width:62%;background:#BA7517"></div><div style="width:4%;background:#D85A30"></div><div style="width:22%;background:#888780"></div><div style="width:12%;background:var(--bg-neutral)"></div></div>
+<div>Hurricane wind</div><div style="display:flex;height:18px;border-radius:3px;overflow:hidden"><div style="width:88%;background:#D85A30"></div><div style="width:12%;background:var(--bg-neutral)"></div></div>
+<div>Convective wind</div><div style="display:flex;height:18px;border-radius:3px;overflow:hidden"><div style="width:54%;background:#D85A30"></div><div style="width:46%;background:var(--bg-neutral)"></div></div>
+<div>Wildfire</div><div style="display:flex;height:18px;border-radius:3px;overflow:hidden"><div style="width:88%;background:#D85A30"></div><div style="width:12%;background:#888780"></div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--text-secondary);margin-top:12px">
+<span><span style="display:inline-block;width:10px;height:10px;background:#1D9E75;border-radius:2px;margin-right:5px"></span>T2 published</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:#BA7517;border-radius:2px;margin-right:5px"></span>T3 borrowed</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:#D85A30;border-radius:2px;margin-right:5px"></span>T4 our judgment</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:#888780;border-radius:2px;margin-right:5px"></span>named, no curve yet</span>
+<span><span style="display:inline-block;width:10px;height:10px;background:var(--bg-neutral);border:0.5px solid var(--text-muted);border-radius:2px;margin-right:5px"></span>not named or takes others' damage</span>
+</div></div>
+
+<p id="kept">Kept 2026-12-04 with visual-recap/scripts/keep_illustration.py. Built by 2026_12_04_figure.py from 2026_12_04_tier_measure.json</p></body></html>

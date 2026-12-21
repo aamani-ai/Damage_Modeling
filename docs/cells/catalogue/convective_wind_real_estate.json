@@ -3,10 +3,10 @@
   "kind": "cell",
   "asset": "Real estate",
   "hazard": "Convective wind",
-  "artifact": "docs/cells/convective_wind_real_estate/proposed/convective_wind_real_estate__model_v0_1__docs_r1__curve_artifact.json",
-  "artifact_sha256": "e676fb077ca3fb96a1d0efce7b1e408c2a82265ec97ea2eb4ebbef7e5aeeef3d",
-  "reviewed_on": "2026-10-19",
-  "read_by": "Agent-drafted, from the cell's own tier table and decision log",
+  "artifact": "docs/cells/convective_wind_real_estate/current/convective_wind_real_estate__model_v1_0__docs_r2__curve_artifact.json",
+  "artifact_sha256": "891114053febb90a3c69968f87e5834732b9902e0b80feeaf76436863bd09ba3",
+  "reviewed_on": "2026-12-21",
+  "read_by": "Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r2, whose six curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule",
   "input": "3-second gust at 10 m (mph), 0 to 255 mph; separate fields for storm wind and tornado (tornado: Hazard's EF band midpoint gust)",
   "not_covered": [],
   "out_of_scope": [
@@ -19,9 +19,9 @@
   "how_to_use": {
     "share_of": "Structure replacement cost new of the same building",
     "outputs": {
-      "single_event": "conditional: proposal, not in the runtime index; pathway and building required",
-      "scenario_dollars": "withheld until the building value is qualified",
-      "yearly_loss": "withheld before promotion (computed by the consumer afterwards)"
+      "single_event": "conditional: released for screening on the three reference buildings; pathway and building required",
+      "scenario_dollars": "conditional: on the fixed building values in the bindings (a T4 scope transfer)",
+      "yearly_loss": "conditional: Hazard must qualify location support, annual count, cap, mass and tail tests and the national reconciliation"
     },
     "conditions": [
       "Each pathway reads only its own gust field; an EF rating is never accepted as a speed",
@@ -56,6 +56,7 @@
     }
   ],
   "open_items": [
+    "Released for screening only (DP's admission, 26 Oct 2026): straight-line frequency, tornado path geometry and coastal overlap with hurricane wind remain stated limits",
     "Storm-wind yearly loss reads well above the NRI level (largely Hazard's storm frequency)",
     "Alternative route for the reviewer: reuse the hurricane building curves"
   ],
@@ -65,6 +66,11 @@
     "validation": "docs/cells/convective_wind_real_estate/proposed/VALIDATION_REPORT_convective_wind_real_estate__model_v0_1__docs_r1.md",
     "notebooks": "notebooks/convective_wind/real_estate/"
   },
+  "bindings": [
+    "docs/contracts/hazard_handoff/real_estate_convective_wind_screening_v1/warehouse/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_convective_wind_screening_v1/office/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_convective_wind_screening_v1/house/binding.json"
+  ],
   "rows": [
     {
       "part": "House",

@@ -784,13 +784,24 @@ def validate_docs_r2_state() -> tuple[int, int]:
     # Model v2.1 is now the canonical lead. Historical model-v1 validation
     # must keep checking its own docs-r2 evidence package without requiring the
     # cell entrypoint to masquerade as the current v1 lead.
-    require(
-        fenced_yaml_value(root_readme, "semantic_damage_model_version") == "model v2.1",
-        "cell entrypoint does not identify the later model-v2.1 lead",
+    # Retargeted 2026-12-16: the lead is whichever later release the artifact index names (model v2.2 now),
+    # never model v1.0.
+    lead = next(
+        entry
+        for entry in json.loads(
+            (ROOT / "docs/contracts/machine_readable_artifact_index.json").read_text()
+        )["artifacts"]
+        if entry["cell_id"] == "tropical_cyclone_wind_solar"
     )
     require(
-        fenced_yaml_value(root_readme, "documentation_revision") == "docs r2",
-        "cell entrypoint model-v2.1 docs revision stale",
+        fenced_yaml_value(root_readme, "semantic_damage_model_version")
+        == lead["semantic_damage_model_version"]
+        != "model v1.0",
+        "cell entrypoint does not identify the later canonical lead",
+    )
+    require(
+        fenced_yaml_value(root_readme, "documentation_revision") == lead["documentation_revision"],
+        "cell entrypoint lead docs revision stale",
     )
     require(
         "model v1.0/docs r2 human, r1 runtime" in root_readme,
