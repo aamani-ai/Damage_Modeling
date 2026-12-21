@@ -89,6 +89,8 @@ SHORT_WORDS = [
     (r"debris and velocity load is a candidate mechanism", "Debris and fast water not modeled yet."),
     (r"treated as protection state", "Protects the site; not a damaged part."),
     (r"takes another part's damage ratio", "Takes another part's damage."),
+    # wildfire × solar: the support share is priced, by a judgment rule (evidence-tier review, J1 coverage note, 16 Dec)
+    (r"allocated once at the aggregate.*\(T4 rule\)", "priced on expert judgment (T4 rule)"),
     (r"allocated once at the aggregate", "Cost is added once, after the other damage."),
     (r"workbook has no support or fieldwork row", "No support row in the cell's workbook."),
     (r"declares contents as their own failure unit", "Contents to be modeled separately."),

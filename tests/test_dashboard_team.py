@@ -78,6 +78,8 @@ def test_the_team_table_gives_the_no_curve_reason_in_a_few_words():
 def test_a_part_explained_in_the_cells_own_words_gets_a_few_words_too():
     from dashboard_build.plain_reasons import short_words
     assert short_words("Inverters, substation, foundations, civil works and drainage (treated as no direct hail damage by coverage decision; no curve)") == "Hail does no direct damage."
+    # wildfire × solar: the support share is priced by a judgment rule, so the row says so (evidence-tier review, J1 coverage note)
+    assert short_words("Replacement support and fieldwork: no own curve; allocated once at the aggregate direct-and-civil damage ratio (T4 rule)") == "priced on expert judgment (T4 rule)"
     assert short_words("Civil works: roads, access and fencing (reviewed in the write-up; no curve)") == "No reason given."
     assert short_words("PV modules") is None
 

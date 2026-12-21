@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-10-20
-updated: 2026-12-16
+updated: 2026-12-21
 status: active
 scope: The branch register — every branch of aamani-ai/Damage_Modeling with who created it, when, when it was last touched, how it stands against main and what should happen to it — plus the branch policy proposed for the owner's confirmation. Refreshed with scripts/reference_helpers/branch_register.py in the same commit as any branch action.
 -->
@@ -98,6 +98,67 @@ merged 2026-06-25); #2, #3, #4, #5 and #6 merged 2026-10-20 (below); #7 closed w
 (`aamani-ai/Damage_Modeling`); the personal fork `Divi-patel/Damage_Modeling` is a dormant mirror at
 `a71ac72`, not a remote. No extra worktrees remain from the October cleanup.
 
+### 2026-12-21: PR #32 and PR #33 merged; a small Team view follow-up (`dashboard-team-view`)
+
+On 2026-12-21 JL asked for both open pull requests to be merged, in order, with merge commits. Both were open,
+mergeable, had passed `validate` and had no reviews or comments.
+
+- **PR #32** (`jl/sj-review-reply-dec`, the reply to Hazard's 2 Dec review and 14 Dec note) was merged into `main`
+  as merge commit `f4978a6` on JL's word. `validate` passed on `main` after it.
+- **PR #33** (`evidence-tier-clarifications`, DP's 16 Dec reply and the weakest-number rule in the catalogue) was
+  merged into `main` as merge commit `1dae3dd` on JL's word. It merged without conflicts on top of PR #32, and
+  `validate` passed on `main` after it.
+
+Neither branch was deleted: JL asked that no branch be deleted and that the ones that can go be listed.
+
+The follow-up JL asked for the same day is on `dashboard-team-view`, the staging branch for Team view changes,
+fast-forwarded from `1dc30ae` to `main` at `1dae3dd` first (no force-push). It holds: the wildfire × solar
+"Replacement support and fieldwork" row of the Team view worded "priced on expert judgment (T4 rule)" (the
+evidence-tier review's coverage note under J1); the evidence-tier review row of the discussion index dated; and
+this section. The dashboard data are not rebuilt in it; they are rebuilt from `main` after it merges, and
+`deploy/damage-curves` is advanced only on JL's word.
+
+| Branch | What to do |
+|---|---|
+| `origin/jl/sj-review-reply-dec` | **Can be deleted.** Fully contained in `main` (PR #32). |
+| `origin/evidence-tier-clarifications` | **Can be deleted.** Fully contained in `main` (PR #33). |
+| `origin/dashboard-team-view` | **Keep.** Staging branch for Team view changes; carries this follow-up until it merges. |
+| `origin/deploy/damage-curves` | Keep. Deployment pointer, at `758669b` (13 commits behind `main`) until the rebuilt data are deployed. |
+| `origin/claude/hail-solar-docs-r10`, `origin/dashboard`, `origin/cell/real-estate`, `origin/cell/flood-real-estate` | Fully contained in `main`; can be deleted when their creators (DP, JL) agree. |
+| `origin/dependabot/…` (three branches, 21 Dec) | Dependabot's open dependency updates for the dashboard; not reviewed here. |
+| `origin/codex/warehouse-flood-admission`, `origin/derivation-dashboard`, `origin/deploy/derivation-dashboard` | DP's, not merged; DP decides. |
+| `origin/cell/snow-freeze-real-estate`, `origin/cell/winter-storm-solar-wind`, `origin/validation/damage-core`, `origin/review/cell-curation-audit` | JL's, not merged; JL decides. |
+
+#### Every branch, 2026-12-21 (script output, facts only)
+
+Printed by `branch_register.py` at `main` = `1dae3dd`, after every branch on `origin` was fetched explicitly. Git
+author names are shown as initials (JL, DP). The row for `dashboard-team-view` was read before this commit, so it
+shows `main`.
+
+| Branch | Last commit | Last by · on | Age (days) | Created by · on (first commit off main) | Ahead / behind | Merged into main | Files vs main |
+|---|---|---|---|---|---|---|---|
+| `dashboard-team-view` (local, before this commit) | `1dae3dd` Merge pull request #33 from aamani-ai/evidence-tier-clarifications | JL · 2026-12-21 | 0 | — (fully contained in main) | 0 / 0 | yes | 0 |
+| `main` | `1dae3dd` Merge pull request #33 from aamani-ai/evidence-tier-clarifications | JL · 2026-12-21 | 0 | — | — / — | — | — |
+| `origin/main` | `1dae3dd` Merge pull request #33 from aamani-ai/evidence-tier-clarifications | JL · 2026-12-21 | 0 | — | — / — | — | — |
+| `origin/dependabot/npm_and_yarn/dashboard/multi-d521f0f790` | `5ea65fb` Bump minimatch and typescript-eslint in /dashboard | dependabot[bot] · 2026-12-21 | 0 | dependabot[bot] · 2026-12-21 | 1 / 13 | no | 1 |
+| `origin/dependabot/npm_and_yarn/dashboard/next-16.4.5` | `5651ade` Bump next from 16.4.2 to 16.4.5 in /dashboard | dependabot[bot] · 2026-12-21 | 0 | dependabot[bot] · 2026-12-21 | 1 / 13 | no | 2 |
+| `origin/dependabot/npm_and_yarn/dashboard/cross-spawn-7.1.2` | `6330c25` Bump cross-spawn from 7.0.6 to 7.1.2 in /dashboard | dependabot[bot] · 2026-12-21 | 0 | dependabot[bot] · 2026-12-21 | 1 / 13 | no | 1 |
+| `origin/evidence-tier-clarifications` | `7ae9d63` Catalogue: apply the weakest-number rule | JL · 2026-12-17 | 4 | — (fully contained in main) | 0 / 11 | yes | 0 |
+| `origin/jl/sj-review-reply-dec` | `87f994f` Hurricane x solar: 17 Dec check of Ceferino et al. 2023; answer to que | Claude · 2026-12-17 | 4 | — (fully contained in main) | 0 / 4 | yes | 0 |
+| `origin/deploy/damage-curves` | `758669b` Merge pull request #31 from aamani-ai/dashboard-team-view | JL · 2026-12-10 | 11 | — (fully contained in main) | 0 / 13 | yes | 0 |
+| `origin/dashboard-team-view` | `1dc30ae` Branch register: dashboard-team-view merged as PR #31 on JL's word | Claude · 2026-12-11 | 10 | — (fully contained in main) | 0 / 14 | yes | 0 |
+| `origin/claude/hail-solar-docs-r10` | `0113471` hail_solar docs r10 (model v1.1): the default 3.2 mm curve refit as a  | DP · 2026-11-24 | 27 | — (fully contained in main) | 0 / 87 | yes | 0 |
+| `origin/cell/snow-freeze-real-estate` | `c573bfe` Re-derive snow office/warehouse loss shares; fix freeze Uri attributio | JL · 2026-11-17 | 34 | JL · 2026-11-17 | 2 / 342 | no | 53 |
+| `origin/cell/winter-storm-solar-wind` | `2904466` State the tight-spread sensitivity result in the winter_storm_solar RE | JL · 2026-11-17 | 34 | JL · 2026-10-12 | 4 / 397 | no | 82 |
+| `origin/derivation-dashboard` | `6963d09` Derivation dashboard: task history for the first build and hosting | DP · 2026-11-13 | 38 | DP · 2026-11-12 | 5 / 96 | no | 30 |
+| `origin/deploy/derivation-dashboard` | `9235c7f` Derivation dashboard: open to anyone with the link, no sign-in | DP · 2026-11-13 | 38 | DP · 2026-11-12 | 4 / 96 | no | 25 |
+| `origin/codex/warehouse-flood-admission` | `e94cfb5` Reconcile Damage improvements with the completed building screening sc | DP · 2026-10-26 | 56 | DP · 2026-10-25 | 14 / 259 | no | 102 |
+| `origin/dashboard` | `1fcf439` Record the redeploy that admits infrasure.ai accounts (DCD-D37) | DP · 2026-10-23 | 59 | — (fully contained in main) | 0 / 257 | yes | 0 |
+| `origin/cell/real-estate` | `d8f022a` catalogue: add damage-curve catalogue for all cells | JL · 2026-10-19 | 63 | — (fully contained in main) | 0 / 342 | yes | 0 |
+| `origin/cell/flood-real-estate` | `bc27524` flood_real_estate: normalise CSV line endings to LF | JL · 2026-10-12 | 70 | — (fully contained in main) | 0 / 390 | yes | 0 |
+| `origin/validation/damage-core` | `4bf4103` Add Damage Core validation report | JL · 2026-09-15 | 97 | JL · 2026-09-15 | 1 / 399 | no | 1 |
+| `origin/review/cell-curation-audit` | `c094682` review checkinglist for curation | JL · 2026-08-27 | 116 | JL · 2026-08-27 | 1 / 404 | no | 2 |
+
 ### 2026-12-16: reply to Hazard's 2 Dec review and 14 Dec note (`jl/sj-review-reply-dec`)
 
 On 2026-12-16 JL asked for one pull request that answers SJ's 2 Dec review (Hazard commit `a367db21`) and SJ's
@@ -165,6 +226,8 @@ setting only fetches `main`). Git author names are shown as initials (JL, DP). T
 
 | When | Branch | What happened |
 |---|---|---|
+| 2026-12-21 | `evidence-tier-clarifications` — **PR #33**, DP's 16 Dec reply in the evidence-tier review and the weakest-number rule in the catalogue | Merged into `main` as merge commit `1dae3dd` on JL's word; branch kept at JL's request, can be deleted |
+| 2026-12-21 | `jl/sj-review-reply-dec` — **PR #32**, the reply to Hazard's 2 Dec review and 14 Dec note (hurricane × solar model v2.2, the Team view's 16 Dec entries) | Merged into `main` as merge commit `f4978a6` on JL's word; branch kept at JL's request, can be deleted |
 | 2026-12-10 | `dashboard-team-view` — **PR #31**, Hazard's 2 Dec review in the Team view (`90b94b5`), `main` merged in (`bfb8dd1`), the flood × wind farm Hazard question and the review-log note (`ac8b656`) | Merged into `main` with a merge commit on JL's word; delete the branch on GitHub (the agent session could not) |
 | 2026-12-10 | `jl/evidence-tier-ruling-lines` — **PR #30**, the five inline ruling lines in the evidence-tier review | Merged into `main` on JL's word; delete the branch on GitHub (the agent session could not) |
 | 2026-12-10 | `jl/evidence-tier-rulings` — **PR #29**, JL's rulings table and response (section 8) in the evidence-tier review | Merged into `main` as merge commit `b23cf64` on JL's word; delete the branch on GitHub (the agent session could not) |
