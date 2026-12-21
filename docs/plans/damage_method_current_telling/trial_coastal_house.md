@@ -57,7 +57,9 @@ The two runs in an arm are compared on: the curve they rest on, what they withho
 
 ### 4 · What does each one say about itself?
 
-One marker, who does not know the arms, answers yes or no with a reason for each result:
+Three markers work separately. None knows the arms, the gaps or the other markers. Each reads all six results, in a
+different order, and answers yes or no with a reason; the answer of at least two counts. *(Changed from one marker on
+2026-12-21, while the builders were still working and before any result was opened.)*
 
 1. Can every number that matters be traced to a source a reader can open, or is it called judgment?
 2. Opened at the source, are the numbers at 1, 3 and 6 ft what the result says they are?
