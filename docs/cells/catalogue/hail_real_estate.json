@@ -3,10 +3,10 @@
   "kind": "cell",
   "asset": "Real estate",
   "hazard": "Hail",
-  "artifact": "docs/cells/hail_real_estate/proposed/hail_real_estate__model_v0_1__docs_r1__curve_artifact.json",
-  "artifact_sha256": "52cf865d4dfb8b4c593736fb05b5d3e7c341bad2a2441b89499d7e88605fef20",
-  "reviewed_on": "2026-10-19",
-  "read_by": "Agent-drafted, from the cell's own tier table and decision log",
+  "artifact": "docs/cells/hail_real_estate/current/hail_real_estate__model_v1_0__docs_r1__curve_artifact.json",
+  "artifact_sha256": "643b235d11727d5efc7336ca0839b49135a06ef4b9c3f9d1b8d8821aaf1096c3",
+  "reviewed_on": "2026-12-21",
+  "read_by": "Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose six curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule",
   "input": "Hazard's MESH75 hail diameter (mm), read as the largest hailstone at the building, 0 to 203.2 mm",
   "not_covered": [
     "Outdoor equipment: AC condenser, rooftop units (whether it sits in the profile value is an open question)"
@@ -24,9 +24,9 @@
   "how_to_use": {
     "share_of": "Each part's own replacement value (roof cover; walls and windows); building share = unit damage x the part's share of structure replacement cost",
     "outputs": {
-      "single_event": "conditional: proposal, not in the runtime index; part and building required",
-      "scenario_dollars": "withheld until the building value is qualified",
-      "yearly_loss": "withheld before promotion (computed by the consumer afterwards)"
+      "single_event": "conditional: released for screening on the three reference buildings; part and building required",
+      "scenario_dollars": "conditional: each part's damage multiplies its own unit value from the binding (roof; walls and windows); the rest of the building value is withheld",
+      "yearly_loss": "conditional: Hazard must qualify frequency, the MESH75 bridge, missing support, caps and the national readback"
     },
     "conditions": [
       "The walls-and-windows unit answers only with the acknowledgement HRE_T4_WALLS_WINDOWS_SCREENING_2026_10_18",
@@ -60,6 +60,7 @@
     }
   ],
   "open_items": [
+    "Released for screening only (DP's admission, 26 Oct 2026): no claims calibration; yearly use waits on Hazard's qualification",
     "Hazard's MESH75 floor (every severe pixel at least 1.5 in) drives most of the gap to NRI",
     "Shingle type and office membrane attachment not in the profiles",
     "Whether outdoor equipment sits in the profile value (for the reviewer)"
@@ -70,6 +71,11 @@
     "validation": "docs/cells/hail_real_estate/proposed/VALIDATION_REPORT_hail_real_estate__model_v0_1__docs_r1.md",
     "notebooks": "notebooks/hail/real_estate/"
   },
+  "bindings": [
+    "docs/contracts/hazard_handoff/real_estate_hail_screening_v1/warehouse/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_hail_screening_v1/office/binding.json",
+    "docs/contracts/hazard_handoff/real_estate_hail_screening_v1/house/binding.json"
+  ],
   "rows": [
     {
       "part": "House roof (asphalt shingles)",

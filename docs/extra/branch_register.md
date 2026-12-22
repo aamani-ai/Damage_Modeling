@@ -98,6 +98,49 @@ merged 2026-06-25); #2, #3, #4, #5 and #6 merged 2026-10-20 (below); #7 closed w
 (`aamani-ai/Damage_Modeling`); the personal fork `Divi-patel/Damage_Modeling` is a dormant mirror at
 `a71ac72`, not a remote. No extra worktrees remain from the October cleanup.
 
+### 2026-12-21: DP's real estate branch brought up to date with `main` (`codex/warehouse-flood-admission`, PR #12)
+
+On 2026-12-21 DP asked JL to resolve the conflicts and merge `codex/warehouse-flood-admission` (**PR #12**, a draft
+since 26 Oct) into `main` once the checks pass, keeping both published flood versions available and leaving retail
+flood as proposed. `main` at `26d8373` (PRs #32, #33 and #37) was merged into the branch with a merge commit; no
+rebase and no force-push, so DP's 14 commits are unchanged. The merge into `main` waits for JL's word.
+
+Six files conflicted:
+
+| File | How it was resolved |
+|---|---|
+| `docs/cells/convective_wind_real_estate/README.md`, `docs/cells/hail_real_estate/README.md`, `docs/cells/tropical_cyclone_wind_real_estate/README.md`, `docs/cells/wildfire_real_estate/README.md` | DP's rewritten README kept; the one line `main` had added, the "Sources to curves" link, added at the end |
+| `docs/cells/VERSION_REGISTRY.md` | Both kept: DP's `flood_real_estate` model v1.1 row and `main`'s `flood_substation` row (human docs r2, 16 Dec) |
+| `docs/cells/CATALOGUE.md` | Rebuilt from the catalogue entries with `build_damage_curve_catalogue.py`, which carries both sides (flood × real estate live; the hurricane × wind farm tower T4 from PR #33) and sets the date |
+
+Three fixes were needed for the checks to pass:
+
+- **Catalogue entries.** The entries for convective wind, hail, hurricane and wildfire × real estate still pointed at
+  the v0.1 (hurricane: v0.2) proposals. They now point at DP's admitted model v1.0 artifacts, with their SHA, the three
+  value bindings and the "how to use" lines. The curve records are unchanged, so the rows and tiers are untouched.
+- **A broken link.** `docs/cells/convective_wind_real_estate/archive/model_v1_0__docs_r1/admission.md`, line 18,
+  was one folder short of `docs/extra/discussion/real_estate_conus/future_work.md`.
+- **The wildfire v0.1 validator** still required that the cell have no current package. It now checks that the
+  v0.1 proposal itself is not released, as DP's branch already does for the other real estate v0.1 validators.
+
+Checked: flood × real estate model v1.0 (warehouse only, in `archive/model_v1_0__docs_r1/`) and model v1.1
+(warehouse, office and house, in `current/`) both keep their published SHA, receipt and binding; retail is only in
+the proposed v0.1 and v0.2 files and is not in the artifact index.
+
+**Follow-up, not done here (JL, 21 Dec):** the real estate catalogue rows are not regraded under the weakest-number
+rule that PR #33 put in the catalogue. That is a separate change.
+
+Also on 21 Dec: **PR #37** (`dashboard-team-view`, the Team view wording for the wildfire × solar support row, the
+dated index row and the register entries for PRs #32 and #33) was merged into `main` as merge commit `26d8373` on
+JL's word. The dashboard data are not rebuilt yet: one rebuild from `main` follows this merge, and
+`deploy/damage-curves` (still at `758669b`) is advanced only on JL's word.
+
+| Branch | What to do |
+|---|---|
+| `origin/codex/warehouse-flood-admission` | Merge into `main` as PR #12 on JL's word; after that it can be deleted when DP agrees. |
+| `origin/dashboard-team-view` | **Keep.** Staging branch for Team view changes; fully contained in `main` (PR #37). |
+| `origin/jl/sj-review-reply-dec`, `origin/evidence-tier-clarifications` | Can be deleted. Fully contained in `main` (PRs #32, #33). |
+
 ### 2026-12-21: PR #32 and PR #33 merged; a small Team view follow-up (`dashboard-team-view`)
 
 On 2026-12-21 JL asked for both open pull requests to be merged, in order, with merge commits. Both were open,
@@ -226,6 +269,7 @@ setting only fetches `main`). Git author names are shown as initials (JL, DP). T
 
 | When | Branch | What happened |
 |---|---|---|
+| 2026-12-21 | `dashboard-team-view` — **PR #37**, the Team view wording for the wildfire × solar support row, the dated evidence-tier row in the discussion index, the register entries for PRs #32 and #33 | Merged into `main` as merge commit `26d8373` on JL's word; branch kept as the Team view staging branch |
 | 2026-12-21 | `evidence-tier-clarifications` — **PR #33**, DP's 16 Dec reply in the evidence-tier review and the weakest-number rule in the catalogue | Merged into `main` as merge commit `1dae3dd` on JL's word; branch kept at JL's request, can be deleted |
 | 2026-12-21 | `jl/sj-review-reply-dec` — **PR #32**, the reply to Hazard's 2 Dec review and 14 Dec note (hurricane × solar model v2.2, the Team view's 16 Dec entries) | Merged into `main` as merge commit `f4978a6` on JL's word; branch kept at JL's request, can be deleted |
 | 2026-12-10 | `dashboard-team-view` — **PR #31**, Hazard's 2 Dec review in the Team view (`90b94b5`), `main` merged in (`bfb8dd1`), the flood × wind farm Hazard question and the review-log note (`ac8b656`) | Merged into `main` with a merge commit on JL's word; delete the branch on GitHub (the agent session could not) |
