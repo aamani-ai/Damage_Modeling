@@ -13,7 +13,7 @@
   "label": "one 345/138 kV station · $27.7M reference budget (Hazard, MISO MTEP24 rates)",
   "source": "Hazard_modeling/docs/plans/_cross_cutting/substation_conus/reference_budget.csv",
   "total_usd": 27650054.37,
-  "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/57f8d69e0dca9324e1d57af68d17ad63e427113b/docs/plans/_cross_cutting/substation_conus/reference_budget.csv",
+  "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/1f9eec57f3f969456ec94a443f0633bfebac0760/docs/plans/_cross_cutting/substation_conus/reference_budget.csv",
   "note": "the bindings price the fenced station at $27.4M; the budget also carries the external access road outside the fence"
  },
  "hazards": [
@@ -1079,7 +1079,7 @@
       "title": "Substation: which existing curves could be reused (16 Oct 2026)",
       "finding": "Only the curves already in this repository were checked; no outside search was run. \"No station response found in this reviewed current/proposed inventory. Missing evidence is not proof of zero station damage.\"",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
       "where": "in this repository"
      },
      {
@@ -1088,7 +1088,7 @@
       "title": "Substation damage plan: decision SD-D12",
       "finding": "Hail is a recorded gap: missing coverage is never zero.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/plans/substation_damage/decisions.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/plans/substation_damage/decisions.md",
       "where": "in this repository"
      },
      {
@@ -1106,7 +1106,7 @@
       "title": "Hazard's substation reference profile: the hail research lead",
       "finding": "Hail is flagged as a bounded research lead (\"do not infer zero risk or borrow PV fragility\"); that research has not been done.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/57f8d69e0dca9324e1d57af68d17ad63e427113b/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
+      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/1f9eec57f3f969456ec94a443f0633bfebac0760/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
       "where": "on Hazard's main"
      }
     ]
@@ -1228,11 +1228,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -1243,12 +1243,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -1319,11 +1319,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -1334,12 +1334,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/real-estate-conus, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/bess-study-storage-20261214, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -1531,7 +1531,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -1540,7 +1540,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -1599,7 +1599,7 @@
       "title": "Substation: which existing curves could be reused (16 Oct 2026)",
       "finding": "Only the curves already in this repository were checked; no outside search was run. \"No station response found in this reviewed current/proposed inventory. Missing evidence is not proof of zero station damage.\"",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
       "where": "in this repository"
      },
      {
@@ -1608,7 +1608,7 @@
       "title": "Substation damage plan: decision SD-D12",
       "finding": "Hail is a recorded gap: missing coverage is never zero.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/plans/substation_damage/decisions.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/plans/substation_damage/decisions.md",
       "where": "in this repository"
      },
      {
@@ -1626,7 +1626,7 @@
       "title": "Hazard's substation reference profile: the hail research lead",
       "finding": "Hail is flagged as a bounded research lead (\"do not infer zero risk or borrow PV fragility\"); that research has not been done.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/57f8d69e0dca9324e1d57af68d17ad63e427113b/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
+      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/1f9eec57f3f969456ec94a443f0633bfebac0760/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
       "where": "on Hazard's main"
      }
     ]
@@ -1748,11 +1748,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -1763,12 +1763,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -1839,11 +1839,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -1854,12 +1854,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/real-estate-conus, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/bess-study-storage-20261214, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -2051,7 +2051,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -2060,7 +2060,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -2119,7 +2119,7 @@
       "title": "Substation: which existing curves could be reused (16 Oct 2026)",
       "finding": "Only the curves already in this repository were checked; no outside search was run. \"No station response found in this reviewed current/proposed inventory. Missing evidence is not proof of zero station damage.\"",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
       "where": "in this repository"
      },
      {
@@ -2128,7 +2128,7 @@
       "title": "Substation damage plan: decision SD-D12",
       "finding": "Hail is a recorded gap: missing coverage is never zero.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/plans/substation_damage/decisions.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/plans/substation_damage/decisions.md",
       "where": "in this repository"
      },
      {
@@ -2146,7 +2146,7 @@
       "title": "Hazard's substation reference profile: the hail research lead",
       "finding": "Hail is flagged as a bounded research lead (\"do not infer zero risk or borrow PV fragility\"); that research has not been done.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/57f8d69e0dca9324e1d57af68d17ad63e427113b/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
+      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/1f9eec57f3f969456ec94a443f0633bfebac0760/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
       "where": "on Hazard's main"
      }
     ]
@@ -2268,11 +2268,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -2283,12 +2283,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -2359,11 +2359,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -2374,12 +2374,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/real-estate-conus, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/bess-study-storage-20261214, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -2571,7 +2571,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -2580,7 +2580,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -2639,7 +2639,7 @@
       "title": "Substation: which existing curves could be reused (16 Oct 2026)",
       "finding": "Only the curves already in this repository were checked; no outside search was run. \"No station response found in this reviewed current/proposed inventory. Missing evidence is not proof of zero station damage.\"",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
       "where": "in this repository"
      },
      {
@@ -2648,7 +2648,7 @@
       "title": "Substation damage plan: decision SD-D12",
       "finding": "Hail is a recorded gap: missing coverage is never zero.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/plans/substation_damage/decisions.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/plans/substation_damage/decisions.md",
       "where": "in this repository"
      },
      {
@@ -2666,7 +2666,7 @@
       "title": "Hazard's substation reference profile: the hail research lead",
       "finding": "Hail is flagged as a bounded research lead (\"do not infer zero risk or borrow PV fragility\"); that research has not been done.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/57f8d69e0dca9324e1d57af68d17ad63e427113b/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
+      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/1f9eec57f3f969456ec94a443f0633bfebac0760/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
       "where": "on Hazard's main"
      }
     ]
@@ -2788,11 +2788,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -2803,12 +2803,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -2879,11 +2879,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -2894,12 +2894,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/real-estate-conus, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/bess-study-storage-20261214, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -3089,7 +3089,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -3098,7 +3098,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]
@@ -3157,7 +3157,7 @@
       "title": "Substation: which existing curves could be reused (16 Oct 2026)",
       "finding": "Only the curves already in this repository were checked; no outside search was run. \"No station response found in this reviewed current/proposed inventory. Missing evidence is not proof of zero station damage.\"",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/substation_damage/05_cross_hazard_reuse_inventory.md",
       "where": "in this repository"
      },
      {
@@ -3166,7 +3166,7 @@
       "title": "Substation damage plan: decision SD-D12",
       "finding": "Hail is a recorded gap: missing coverage is never zero.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/plans/substation_damage/decisions.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/plans/substation_damage/decisions.md",
       "where": "in this repository"
      },
      {
@@ -3184,7 +3184,7 @@
       "title": "Hazard's substation reference profile: the hail research lead",
       "finding": "Hail is flagged as a bounded research lead (\"do not infer zero risk or borrow PV fragility\"); that research has not been done.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/57f8d69e0dca9324e1d57af68d17ad63e427113b/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
+      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/1f9eec57f3f969456ec94a443f0633bfebac0760/docs/plans/_cross_cutting/substation_conus/01_reference_profile_and_binding.md",
       "where": "on Hazard's main"
      }
     ]
@@ -3306,11 +3306,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -3321,12 +3321,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/hurricane/src/hurricane/resources/substation_screening/binding.json on branch claude/policy-preview-hosted, codex/bess-conus, codex/bess-release-integration, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -3397,11 +3397,11 @@
    "construction": [
     {
      "curve_id": "TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES",
-     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_1__docs_r2.json",
+     "data_path": "curves/tropical_cyclone_wind_solar/TCWS21_GSU_SUBSTATION_SCREENING_T4_ORDERED_STATES@model_v2_2__docs_r1.json",
      "curve_type": "ordered damage state lognormal",
      "curve_form": "ordered_damage_state_lognormal",
      "formula": "P(state ≥ i | x) = Φ(ln(x / median_i) / beta_ln); D(x) = Σ_i P(exactly state i | x) × cost_ratio_i",
-     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_1__docs_r2__curve_artifact.json",
+     "artifact": "docs/cells/tropical_cyclone_wind_solar/current/tropical_cyclone_wind_solar__model_v2_2__docs_r1__curve_artifact.json",
      "parameter_count": 8,
      "source_ids": [
       "GOVERNANCE_CONTRACT",
@@ -3412,12 +3412,12 @@
      ],
      "production_use": {
       "state": "runtime_indexed",
-      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_1__docs_r2",
+      "consumer_pin": "tropical_cyclone_wind_solar@model_v2_2__docs_r1",
       "hazard": {
        "state": "not_on",
        "sentences": [
         "No layer on Hazard's dashboard uses this binding yet. The source cell's layer is a different run, of the asset that cell prices.",
-        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/real-estate-conus, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2, the release this page shows.",
+        "Hazard runs it from perils/convective_wind/src/convective_wind/resources/substation_screening/binding.json on branch codex/bess-conus, codex/bess-release-integration, codex/bess-study-storage-20261214, not on Hazard's main; that binding pins tropical_cyclone_wind_solar model v2.1, docs r2; this page shows model v2.2, docs r1.",
         "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
        ],
        "differences": [],
@@ -3607,7 +3607,7 @@
       "title": "Damage's scope: a damage curve prices physical destruction only",
       "finding": "Heat is treated as changing how an asset performs (derating, ageing), which sits outside a damage curve; disruption and derating are a separate stage.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/scope/SCOPE_AND_STORY.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/scope/SCOPE_AND_STORY.md",
       "where": "in this repository"
      },
      {
@@ -3616,7 +3616,7 @@
       "title": "Does it happen? Leads from the battery's design (heat row, 19 Oct 2026)",
       "finding": "Heat is the strongest design lead (ageing doubles per +10 °C, chiller and converter derating) but works through performance: \"Performance, not damage — no curve.\" No field evidence was searched.",
       "found": true,
-      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/b947a6ad76940c41709275d608f1f9b85c0fe8bf/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
+      "link": "https://github.com/aamani-ai/Damage_Modeling/blob/24dfbfb61b745767988e973a3f23147567ef3e1a/docs/extra/discussion/damage_curve_dashboard/04_does_it_happen_evidence.md",
       "where": "in this repository"
      }
     ]

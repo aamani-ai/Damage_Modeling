@@ -1,0 +1,2007 @@
+{
+ "curve_id": "FRE_IND_HAZUS_DF341",
+ "entry_id": "flood_real_estate",
+ "damage_code_id": "FLOOD_REAL_ESTATE_THREE_PROFILES_HAZUS_SCREENING_V1_1",
+ "version_key": "model_v1_1__docs_r1",
+ "artifact_sha256": "01091c67570c156ae94afc0e34bb8e9675dd10e86bd032810219de89146857d0",
+ "failure_unit_id": "FRE_BUILDING_STRUCTURE",
+ "subsystem": "BUILDING",
+ "component": "BUILDING_STRUCTURE_ASSEMBLY",
+ "treatment": "primary_nonzero",
+ "part": "Warehouse",
+ "pathway_id": "flood_inundation_contact",
+ "curve_form": "piecewise_linear",
+ "x_axis_id": "flood_depth_above_first_floor_ft",
+ "y_axis": "failure_unit_damage_ratio",
+ "parameters": {
+  "points": [
+   [
+    -4.0,
+    0.0
+   ],
+   [
+    -3.0,
+    0.0
+   ],
+   [
+    -2.0,
+    0.0
+   ],
+   [
+    -1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.05
+   ],
+   [
+    2.0,
+    0.08
+   ],
+   [
+    3.0,
+    0.11
+   ],
+   [
+    4.0,
+    0.13
+   ],
+   [
+    5.0,
+    0.16
+   ],
+   [
+    6.0,
+    0.19
+   ],
+   [
+    7.0,
+    0.22
+   ],
+   [
+    8.0,
+    0.25
+   ],
+   [
+    9.0,
+    0.29
+   ],
+   [
+    10.0,
+    0.32
+   ],
+   [
+    11.0,
+    0.37
+   ],
+   [
+    12.0,
+    0.41
+   ],
+   [
+    13.0,
+    0.45
+   ],
+   [
+    14.0,
+    0.49
+   ],
+   [
+    15.0,
+    0.52
+   ],
+   [
+    16.0,
+    0.55
+   ],
+   [
+    17.0,
+    0.58
+   ],
+   [
+    18.0,
+    0.61
+   ],
+   [
+    19.0,
+    0.63
+   ],
+   [
+    20.0,
+    0.66
+   ],
+   [
+    21.0,
+    0.68
+   ],
+   [
+    22.0,
+    0.7
+   ],
+   [
+    23.0,
+    0.71
+   ],
+   [
+    24.0,
+    0.73
+   ]
+  ]
+ },
+ "record_extra": {
+  "valid_range": [
+   -4.0,
+   24.0
+  ],
+  "interpolation_policy": "linear_between_source_knots",
+  "extrapolation_policy": "below -4 ft returns 0 (published zero region); above 24 ft withholds; no clamp",
+  "selector_match": {
+   "reference_building_id": "RE_IND_WAREHOUSE",
+   "flood_water_type": [
+    "freshwater_riverine_or_pluvial",
+    "coastal_surge_saline"
+   ],
+   "band": "point"
+  },
+  "source_parameter_refs": [
+   "FRE-S002#Table_5-2",
+   "FRE-S003#DF341",
+   "FRE-S010#DF341",
+   "FRE-S010#flBldgStructDmgFinal"
+  ],
+  "metadata_flags": [
+   "HAZUS_SOURCE_TABLE",
+   "HAZUS_CLASS_AVERAGE_OR_GENERIC_DEFAULT",
+   "SINGLE_USACE_DISTRICT_GALVESTON",
+   "COASTAL_STILL_WATER_USES_HAZUS_RIVERINE_CURVE"
+  ]
+ },
+ "axis": {
+  "id": "FLOOD_DEPTH_ABOVE_FIRST_FINISHED_FLOOR_FT",
+  "label": "explicit warehouse",
+  "unit": "ft",
+  "input_field": "flood_depth_above_first_floor_ft",
+  "valid_range": [
+   -4.0,
+   24.0
+  ],
+  "kind": "continuous",
+  "label_from_id": true
+ },
+ "domain": [
+  -4.0,
+  24.0
+ ],
+ "withheld_zones": [],
+ "knots": [
+  [
+   -4.0,
+   0.0
+  ],
+  [
+   -3.0,
+   0.0
+  ],
+  [
+   -2.0,
+   0.0
+  ],
+  [
+   -1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0
+  ],
+  [
+   1.0,
+   0.05
+  ],
+  [
+   2.0,
+   0.08
+  ],
+  [
+   3.0,
+   0.11
+  ],
+  [
+   4.0,
+   0.13
+  ],
+  [
+   5.0,
+   0.16
+  ],
+  [
+   6.0,
+   0.19
+  ],
+  [
+   7.0,
+   0.22
+  ],
+  [
+   8.0,
+   0.25
+  ],
+  [
+   9.0,
+   0.29
+  ],
+  [
+   10.0,
+   0.32
+  ],
+  [
+   11.0,
+   0.37
+  ],
+  [
+   12.0,
+   0.41
+  ],
+  [
+   13.0,
+   0.45
+  ],
+  [
+   14.0,
+   0.49
+  ],
+  [
+   15.0,
+   0.52
+  ],
+  [
+   16.0,
+   0.55
+  ],
+  [
+   17.0,
+   0.58
+  ],
+  [
+   18.0,
+   0.61
+  ],
+  [
+   19.0,
+   0.63
+  ],
+  [
+   20.0,
+   0.66
+  ],
+  [
+   21.0,
+   0.68
+  ],
+  [
+   22.0,
+   0.7
+  ],
+  [
+   23.0,
+   0.71
+  ],
+  [
+   24.0,
+   0.73
+  ]
+ ],
+ "series": [
+  {
+   "label": "Warehouse",
+   "kind": "line",
+   "points": [
+    [
+     -4.0,
+     0.0
+    ],
+    [
+     -3.825,
+     0.0
+    ],
+    [
+     -3.65,
+     0.0
+    ],
+    [
+     -3.475,
+     0.0
+    ],
+    [
+     -3.3,
+     0.0
+    ],
+    [
+     -3.125,
+     0.0
+    ],
+    [
+     -3.0,
+     0.0
+    ],
+    [
+     -2.95,
+     0.0
+    ],
+    [
+     -2.775,
+     0.0
+    ],
+    [
+     -2.6,
+     0.0
+    ],
+    [
+     -2.425,
+     0.0
+    ],
+    [
+     -2.25,
+     0.0
+    ],
+    [
+     -2.075,
+     0.0
+    ],
+    [
+     -2.0,
+     0.0
+    ],
+    [
+     -1.9,
+     0.0
+    ],
+    [
+     -1.725,
+     0.0
+    ],
+    [
+     -1.55,
+     0.0
+    ],
+    [
+     -1.375,
+     0.0
+    ],
+    [
+     -1.2,
+     0.0
+    ],
+    [
+     -1.025,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0
+    ],
+    [
+     -0.85,
+     0.0
+    ],
+    [
+     -0.675,
+     0.0
+    ],
+    [
+     -0.5,
+     0.0
+    ],
+    [
+     -0.325,
+     0.0
+    ],
+    [
+     -0.15,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.025,
+     0.0012500000000000002
+    ],
+    [
+     0.2,
+     0.010000000000000002
+    ],
+    [
+     0.375,
+     0.018750000000000003
+    ],
+    [
+     0.55,
+     0.027500000000000004
+    ],
+    [
+     0.725,
+     0.03625
+    ],
+    [
+     0.9,
+     0.045000000000000005
+    ],
+    [
+     1.0,
+     0.05
+    ],
+    [
+     1.075,
+     0.052250000000000005
+    ],
+    [
+     1.25,
+     0.0575
+    ],
+    [
+     1.425,
+     0.06275
+    ],
+    [
+     1.6,
+     0.068
+    ],
+    [
+     1.775,
+     0.07325
+    ],
+    [
+     1.95,
+     0.0785
+    ],
+    [
+     2.0,
+     0.08
+    ],
+    [
+     2.125,
+     0.08375
+    ],
+    [
+     2.3,
+     0.089
+    ],
+    [
+     2.475,
+     0.09425
+    ],
+    [
+     2.65,
+     0.0995
+    ],
+    [
+     2.825,
+     0.10475000000000001
+    ],
+    [
+     3.0,
+     0.11
+    ],
+    [
+     3.175,
+     0.1135
+    ],
+    [
+     3.35,
+     0.117
+    ],
+    [
+     3.525,
+     0.1205
+    ],
+    [
+     3.7,
+     0.124
+    ],
+    [
+     3.875,
+     0.1275
+    ],
+    [
+     4.0,
+     0.13
+    ],
+    [
+     4.05,
+     0.1315
+    ],
+    [
+     4.225,
+     0.13674999999999998
+    ],
+    [
+     4.4,
+     0.14200000000000002
+    ],
+    [
+     4.575,
+     0.14725000000000002
+    ],
+    [
+     4.75,
+     0.1525
+    ],
+    [
+     4.925,
+     0.15775
+    ],
+    [
+     5.0,
+     0.16
+    ],
+    [
+     5.1,
+     0.163
+    ],
+    [
+     5.275,
+     0.16825
+    ],
+    [
+     5.45,
+     0.17350000000000002
+    ],
+    [
+     5.625,
+     0.17875
+    ],
+    [
+     5.8,
+     0.184
+    ],
+    [
+     5.975,
+     0.18925
+    ],
+    [
+     6.0,
+     0.19
+    ],
+    [
+     6.15,
+     0.1945
+    ],
+    [
+     6.325,
+     0.19975
+    ],
+    [
+     6.5,
+     0.20500000000000002
+    ],
+    [
+     6.675,
+     0.21025
+    ],
+    [
+     6.85,
+     0.2155
+    ],
+    [
+     7.0,
+     0.22
+    ],
+    [
+     7.025,
+     0.22075
+    ],
+    [
+     7.2,
+     0.226
+    ],
+    [
+     7.375,
+     0.23125
+    ],
+    [
+     7.55,
+     0.2365
+    ],
+    [
+     7.725,
+     0.24175
+    ],
+    [
+     7.9,
+     0.247
+    ],
+    [
+     8.0,
+     0.25
+    ],
+    [
+     8.075,
+     0.25299999999999995
+    ],
+    [
+     8.25,
+     0.26
+    ],
+    [
+     8.425,
+     0.267
+    ],
+    [
+     8.6,
+     0.27399999999999997
+    ],
+    [
+     8.775,
+     0.281
+    ],
+    [
+     8.95,
+     0.2879999999999999
+    ],
+    [
+     9.0,
+     0.29
+    ],
+    [
+     9.125,
+     0.29374999999999996
+    ],
+    [
+     9.3,
+     0.299
+    ],
+    [
+     9.475,
+     0.30424999999999996
+    ],
+    [
+     9.65,
+     0.3095
+    ],
+    [
+     9.825,
+     0.31475
+    ],
+    [
+     10.0,
+     0.32
+    ],
+    [
+     10.175,
+     0.32875000000000004
+    ],
+    [
+     10.35,
+     0.33749999999999997
+    ],
+    [
+     10.525,
+     0.34625
+    ],
+    [
+     10.7,
+     0.355
+    ],
+    [
+     10.875,
+     0.36375
+    ],
+    [
+     11.0,
+     0.37
+    ],
+    [
+     11.05,
+     0.372
+    ],
+    [
+     11.225,
+     0.379
+    ],
+    [
+     11.4,
+     0.386
+    ],
+    [
+     11.575,
+     0.39299999999999996
+    ],
+    [
+     11.75,
+     0.39999999999999997
+    ],
+    [
+     11.925,
+     0.40700000000000003
+    ],
+    [
+     12.0,
+     0.41
+    ],
+    [
+     12.1,
+     0.414
+    ],
+    [
+     12.275,
+     0.421
+    ],
+    [
+     12.45,
+     0.42799999999999994
+    ],
+    [
+     12.625,
+     0.435
+    ],
+    [
+     12.8,
+     0.44200000000000006
+    ],
+    [
+     12.975,
+     0.449
+    ],
+    [
+     13.0,
+     0.45
+    ],
+    [
+     13.15,
+     0.456
+    ],
+    [
+     13.325,
+     0.46299999999999997
+    ],
+    [
+     13.5,
+     0.47
+    ],
+    [
+     13.675,
+     0.47700000000000004
+    ],
+    [
+     13.85,
+     0.484
+    ],
+    [
+     14.0,
+     0.49
+    ],
+    [
+     14.025,
+     0.49075
+    ],
+    [
+     14.2,
+     0.496
+    ],
+    [
+     14.375,
+     0.50125
+    ],
+    [
+     14.55,
+     0.5065000000000001
+    ],
+    [
+     14.725,
+     0.51175
+    ],
+    [
+     14.9,
+     0.517
+    ],
+    [
+     15.0,
+     0.52
+    ],
+    [
+     15.075,
+     0.52225
+    ],
+    [
+     15.25,
+     0.5275000000000001
+    ],
+    [
+     15.425,
+     0.5327500000000001
+    ],
+    [
+     15.6,
+     0.538
+    ],
+    [
+     15.775,
+     0.54325
+    ],
+    [
+     15.95,
+     0.5485
+    ],
+    [
+     16.0,
+     0.55
+    ],
+    [
+     16.125,
+     0.5537500000000001
+    ],
+    [
+     16.3,
+     0.559
+    ],
+    [
+     16.475,
+     0.56425
+    ],
+    [
+     16.65,
+     0.5694999999999999
+    ],
+    [
+     16.825,
+     0.57475
+    ],
+    [
+     17.0,
+     0.58
+    ],
+    [
+     17.175,
+     0.5852499999999999
+    ],
+    [
+     17.35,
+     0.5905
+    ],
+    [
+     17.525,
+     0.5957499999999999
+    ],
+    [
+     17.7,
+     0.601
+    ],
+    [
+     17.875,
+     0.60625
+    ],
+    [
+     18.0,
+     0.61
+    ],
+    [
+     18.05,
+     0.611
+    ],
+    [
+     18.225,
+     0.6145
+    ],
+    [
+     18.4,
+     0.618
+    ],
+    [
+     18.575,
+     0.6214999999999999
+    ],
+    [
+     18.75,
+     0.625
+    ],
+    [
+     18.925,
+     0.6285000000000001
+    ],
+    [
+     19.0,
+     0.63
+    ],
+    [
+     19.1,
+     0.633
+    ],
+    [
+     19.275,
+     0.63825
+    ],
+    [
+     19.45,
+     0.6435
+    ],
+    [
+     19.625,
+     0.64875
+    ],
+    [
+     19.8,
+     0.654
+    ],
+    [
+     19.975,
+     0.6592500000000001
+    ],
+    [
+     20.0,
+     0.66
+    ],
+    [
+     20.15,
+     0.663
+    ],
+    [
+     20.325,
+     0.6665
+    ],
+    [
+     20.5,
+     0.67
+    ],
+    [
+     20.675,
+     0.6735000000000001
+    ],
+    [
+     20.85,
+     0.677
+    ],
+    [
+     21.0,
+     0.68
+    ],
+    [
+     21.025,
+     0.6805
+    ],
+    [
+     21.2,
+     0.684
+    ],
+    [
+     21.375,
+     0.6875
+    ],
+    [
+     21.55,
+     0.6910000000000001
+    ],
+    [
+     21.725,
+     0.6945
+    ],
+    [
+     21.9,
+     0.698
+    ],
+    [
+     22.0,
+     0.7
+    ],
+    [
+     22.075,
+     0.70075
+    ],
+    [
+     22.25,
+     0.7024999999999999
+    ],
+    [
+     22.425,
+     0.7042499999999999
+    ],
+    [
+     22.6,
+     0.706
+    ],
+    [
+     22.775,
+     0.70775
+    ],
+    [
+     22.95,
+     0.7094999999999999
+    ],
+    [
+     23.0,
+     0.71
+    ],
+    [
+     23.125,
+     0.7124999999999999
+    ],
+    [
+     23.3,
+     0.716
+    ],
+    [
+     23.475,
+     0.7195
+    ],
+    [
+     23.65,
+     0.723
+    ],
+    [
+     23.825,
+     0.7264999999999999
+    ],
+    [
+     24.0,
+     0.73
+    ]
+   ]
+  }
+ ],
+ "envelope": null,
+ "scenario_note": null,
+ "known_answers": [
+  {
+   "x": -4.0,
+   "y": 0.0,
+   "test": "warehouse_freshwater_riverine_or_pluvial_-4.0"
+  },
+  {
+   "x": -3.0,
+   "y": 0.0,
+   "test": "warehouse_freshwater_riverine_or_pluvial_-3.0"
+  },
+  {
+   "x": -2.0,
+   "y": 0.0,
+   "test": "warehouse_freshwater_riverine_or_pluvial_-2.0"
+  },
+  {
+   "x": -1.0,
+   "y": 0.0,
+   "test": "warehouse_freshwater_riverine_or_pluvial_-1.0"
+  },
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "test": "warehouse_freshwater_riverine_or_pluvial_0.0"
+  },
+  {
+   "x": 1.0,
+   "y": 0.05,
+   "test": "warehouse_freshwater_riverine_or_pluvial_1.0"
+  },
+  {
+   "x": 2.0,
+   "y": 0.08,
+   "test": "warehouse_freshwater_riverine_or_pluvial_2.0"
+  },
+  {
+   "x": 3.0,
+   "y": 0.11,
+   "test": "warehouse_freshwater_riverine_or_pluvial_3.0"
+  },
+  {
+   "x": 4.0,
+   "y": 0.13,
+   "test": "warehouse_freshwater_riverine_or_pluvial_4.0"
+  },
+  {
+   "x": 5.0,
+   "y": 0.16,
+   "test": "warehouse_freshwater_riverine_or_pluvial_5.0"
+  },
+  {
+   "x": 6.0,
+   "y": 0.19,
+   "test": "warehouse_freshwater_riverine_or_pluvial_6.0"
+  },
+  {
+   "x": 7.0,
+   "y": 0.22,
+   "test": "warehouse_freshwater_riverine_or_pluvial_7.0"
+  },
+  {
+   "x": 8.0,
+   "y": 0.25,
+   "test": "warehouse_freshwater_riverine_or_pluvial_8.0"
+  },
+  {
+   "x": 9.0,
+   "y": 0.29,
+   "test": "warehouse_freshwater_riverine_or_pluvial_9.0"
+  },
+  {
+   "x": 10.0,
+   "y": 0.32,
+   "test": "warehouse_freshwater_riverine_or_pluvial_10.0"
+  },
+  {
+   "x": 11.0,
+   "y": 0.37,
+   "test": "warehouse_freshwater_riverine_or_pluvial_11.0"
+  },
+  {
+   "x": 12.0,
+   "y": 0.41,
+   "test": "warehouse_freshwater_riverine_or_pluvial_12.0"
+  },
+  {
+   "x": 13.0,
+   "y": 0.45,
+   "test": "warehouse_freshwater_riverine_or_pluvial_13.0"
+  },
+  {
+   "x": 14.0,
+   "y": 0.49,
+   "test": "warehouse_freshwater_riverine_or_pluvial_14.0"
+  },
+  {
+   "x": 15.0,
+   "y": 0.52,
+   "test": "warehouse_freshwater_riverine_or_pluvial_15.0"
+  },
+  {
+   "x": 16.0,
+   "y": 0.55,
+   "test": "warehouse_freshwater_riverine_or_pluvial_16.0"
+  },
+  {
+   "x": 17.0,
+   "y": 0.58,
+   "test": "warehouse_freshwater_riverine_or_pluvial_17.0"
+  },
+  {
+   "x": 18.0,
+   "y": 0.61,
+   "test": "warehouse_freshwater_riverine_or_pluvial_18.0"
+  },
+  {
+   "x": 19.0,
+   "y": 0.63,
+   "test": "warehouse_freshwater_riverine_or_pluvial_19.0"
+  },
+  {
+   "x": 20.0,
+   "y": 0.66,
+   "test": "warehouse_freshwater_riverine_or_pluvial_20.0"
+  },
+  {
+   "x": 21.0,
+   "y": 0.68,
+   "test": "warehouse_freshwater_riverine_or_pluvial_21.0"
+  },
+  {
+   "x": 22.0,
+   "y": 0.7,
+   "test": "warehouse_freshwater_riverine_or_pluvial_22.0"
+  },
+  {
+   "x": 23.0,
+   "y": 0.71,
+   "test": "warehouse_freshwater_riverine_or_pluvial_23.0"
+  },
+  {
+   "x": 24.0,
+   "y": 0.73,
+   "test": "warehouse_freshwater_riverine_or_pluvial_24.0"
+  },
+  {
+   "x": -4.0,
+   "y": 0.0,
+   "test": "warehouse_coastal_surge_saline_-4.0"
+  },
+  {
+   "x": -3.0,
+   "y": 0.0,
+   "test": "warehouse_coastal_surge_saline_-3.0"
+  },
+  {
+   "x": -2.0,
+   "y": 0.0,
+   "test": "warehouse_coastal_surge_saline_-2.0"
+  },
+  {
+   "x": -1.0,
+   "y": 0.0,
+   "test": "warehouse_coastal_surge_saline_-1.0"
+  },
+  {
+   "x": 0.0,
+   "y": 0.0,
+   "test": "warehouse_coastal_surge_saline_0.0"
+  },
+  {
+   "x": 1.0,
+   "y": 0.05,
+   "test": "warehouse_coastal_surge_saline_1.0"
+  },
+  {
+   "x": 2.0,
+   "y": 0.08,
+   "test": "warehouse_coastal_surge_saline_2.0"
+  },
+  {
+   "x": 3.0,
+   "y": 0.11,
+   "test": "warehouse_coastal_surge_saline_3.0"
+  },
+  {
+   "x": 4.0,
+   "y": 0.13,
+   "test": "warehouse_coastal_surge_saline_4.0"
+  },
+  {
+   "x": 5.0,
+   "y": 0.16,
+   "test": "warehouse_coastal_surge_saline_5.0"
+  },
+  {
+   "x": 6.0,
+   "y": 0.19,
+   "test": "warehouse_coastal_surge_saline_6.0"
+  },
+  {
+   "x": 7.0,
+   "y": 0.22,
+   "test": "warehouse_coastal_surge_saline_7.0"
+  },
+  {
+   "x": 8.0,
+   "y": 0.25,
+   "test": "warehouse_coastal_surge_saline_8.0"
+  },
+  {
+   "x": 9.0,
+   "y": 0.29,
+   "test": "warehouse_coastal_surge_saline_9.0"
+  },
+  {
+   "x": 10.0,
+   "y": 0.32,
+   "test": "warehouse_coastal_surge_saline_10.0"
+  },
+  {
+   "x": 11.0,
+   "y": 0.37,
+   "test": "warehouse_coastal_surge_saline_11.0"
+  },
+  {
+   "x": 12.0,
+   "y": 0.41,
+   "test": "warehouse_coastal_surge_saline_12.0"
+  },
+  {
+   "x": 13.0,
+   "y": 0.45,
+   "test": "warehouse_coastal_surge_saline_13.0"
+  },
+  {
+   "x": 14.0,
+   "y": 0.49,
+   "test": "warehouse_coastal_surge_saline_14.0"
+  },
+  {
+   "x": 15.0,
+   "y": 0.52,
+   "test": "warehouse_coastal_surge_saline_15.0"
+  },
+  {
+   "x": 16.0,
+   "y": 0.55,
+   "test": "warehouse_coastal_surge_saline_16.0"
+  },
+  {
+   "x": 17.0,
+   "y": 0.58,
+   "test": "warehouse_coastal_surge_saline_17.0"
+  },
+  {
+   "x": 18.0,
+   "y": 0.61,
+   "test": "warehouse_coastal_surge_saline_18.0"
+  },
+  {
+   "x": 19.0,
+   "y": 0.63,
+   "test": "warehouse_coastal_surge_saline_19.0"
+  },
+  {
+   "x": 20.0,
+   "y": 0.66,
+   "test": "warehouse_coastal_surge_saline_20.0"
+  },
+  {
+   "x": 21.0,
+   "y": 0.68,
+   "test": "warehouse_coastal_surge_saline_21.0"
+  },
+  {
+   "x": 22.0,
+   "y": 0.7,
+   "test": "warehouse_coastal_surge_saline_22.0"
+  },
+  {
+   "x": 23.0,
+   "y": 0.71,
+   "test": "warehouse_coastal_surge_saline_23.0"
+  },
+  {
+   "x": 24.0,
+   "y": 0.73,
+   "test": "warehouse_coastal_surge_saline_24.0"
+  }
+ ],
+ "source_points": [],
+ "drawn": true,
+ "no_evaluator_sentence": null,
+ "evaluator": {
+  "module": "scripts/reference_helpers/flood_real_estate_curve_eval.py",
+  "function": "evaluate_damage_call",
+  "note": "request template from the cell's known-answer tests; the hazard axis field varied over the record's valid range"
+ },
+ "tiers": {
+  "shape": "T2",
+  "shape_basis": "Hazus DF 341 points",
+  "cost": "T2",
+  "cost_basis": "Hazus loss ratio of replacement value"
+ },
+ "row_notes": [
+  {
+   "type": "key_assumption",
+   "text": "$11M same-building RCN is an accepted judgment-based RLB-to-Hazus scope transfer; coastal still-water response remains a qualified proxy",
+   "raw": "$11M same-building RCN is an accepted T4 RLB-to-Hazus scope transfer; coastal still-water response remains a qualified proxy"
+  }
+ ],
+ "selected_by": [],
+ "variants": "water: river or coastal (same curve)",
+ "notes": [],
+ "caption": {
+  "what_it_says": "Warehouse: no loss until explicit warehouse reaches about 0.2 ft; damage then rises, passing half of its maximum near 11 ft, and reaches a damage ratio of 0.73 (73 % of the part's value) by 23.6 ft.",
+  "how_sure": {
+   "shape": {
+    "tier": "T2",
+    "word": "published",
+    "basis": "Hazus DF 341 points"
+   },
+   "cost": {
+    "tier": "T2",
+    "word": "published",
+    "basis": "Hazus loss ratio of replacement value"
+   },
+   "parameters": "7 parameters: 4 published, 1 borrowed and 2 our judgment",
+   "weakest": "T4",
+   "word": "published"
+  },
+  "seen_in_field": {
+   "sentence": "Not searched — nobody has looked for field reports yet.",
+   "state": "not_searched",
+   "href": null,
+   "words": "nobody has looked yet; no search log exists for this asset and hazard"
+  },
+  "main_references": [
+   {
+    "text": "FEMA, Hazus Flood Model Technical Manual 7.0 (2025), Table 5-2",
+    "ids": [
+     "FRE-S002"
+    ],
+    "title": "FEMA. Hazus Flood Model Technical Manual, Hazus 7.0 (June 2025), Table 5-2 Default Damage Functions for…",
+    "link": "https://www.fema.gov/sites/default/files/documents/fema_rsl_hazus-7-fltm_06272025_0.pdf",
+    "link_kind": "url",
+    "locator": "Hazus 7.0 Table 5-2 pp. 5-3 to 5-6; Table 5-3 pp. 5-7 to 5-8 incl. note; Table 5-4 pp. 5-8 to 5-9 incl. notes; section 5.4.1.1.2.1 p. 5-10. Same Table 5-2 rows in Hazus 5.1 (pp. 5-4 to 5-5) and 6.1.",
+    "no_link_sentence": null,
+    "source_id": "FRE-S002"
+   },
+   {
+    "text": "FEMA Hazus 6.1 flood damage-function extract",
+    "ids": [
+     "FRE-S010"
+    ],
+    "title": "FEMA Hazus team. Hazus 6.1 flood damage-function extract, HazusFloodDamageFunctions_Hazus61.xlsx…",
+    "link": "https://os-climate-physical-risk.s3.amazonaws.com/vulnerability/HazusFloodDamageFunctions_Hazus61.xlsx",
+    "link_kind": "url",
+    "locator": "sheets flBldgStrucDmgFn (892 structure curves, IDs 105-999) and flBldgStructDmgFinal (default curve per occupancy-stories-basement for riverine, coastal A, coastal V)",
+    "no_link_sentence": null,
+    "source_id": "FRE-S010"
+   },
+   {
+    "text": "USACE, North Atlantic Coast Comprehensive Study (2015), depth-damage functions",
+    "ids": [
+     "FRE-S004"
+    ],
+    "title": "U.S. Army Corps of Engineers (2015)",
+    "link": "https://www.nad.usace.army.mil/Portals/40/docs/NACCS/10A_PhysicalDepthDmgFxSummary_26Jan2015.pdf",
+    "link_kind": "url",
+    "locator": "Table 24 + Table 25 (pp. 61-62, Prototype 2 Commercial Engineered); Table 34 + Table 35 (pp. 67-68, Prototype 3 Commercial Non/Pre-Engineered); Table 55 + Table 56 (pp. 80-82, Prototype 5A Single-Story Residence No Basement); verification note pp. 80-81",
+    "no_link_sentence": null,
+    "source_id": "FRE-S004"
+   },
+   {
+    "text": "FEMA OpenFEMA NFIP redacted claims, v3 (check only)",
+    "ids": [
+     "FRE-S012"
+    ],
+    "title": "FEMA. OpenFEMA FIMA NFIP Redacted Claims, dataset NfipClaims version 3 (API).",
+    "link": "https://www.fema.gov/api/open/v3/NfipClaims",
+    "link_kind": "url",
+    "locator": "Three filtered pulls (one-floor slab buildings with exterior water depth > 0): single-family with damage (95,435), non-residential with damage (10,180), single-family with zero damage (1,006). Filters, record counts and sha256 of the cached pulls in NFIP_CLAIMS_PULL_MANIFEST_flood_real_estate__model_v0_1__docs_r1.json",
+    "no_link_sentence": null,
+    "source_id": "FRE-S012"
+   },
+   {
+    "text": "Hazard reference profiles r1",
+    "ids": [
+     "FRE-S013"
+    ],
+    "title": "Hazard_Modeling. Real-estate reference profiles r1 (reference_candidates.yml and generated profile views),…",
+    "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/8b0d61c88fbcf85daa1c098516cee22398cdb524/docs/plans/_cross_cutting/real_estate_conus/reference_candidates.yml",
+    "link_kind": "url",
+    "locator": "commit 8b0d61c88fbcf85daa1c098516cee22398cdb524; reference_candidates.yml git blob a74fb72b0a2edce593b5505e0fd8852f4c0253f8; profiles re_house_1s_wood_slab, re_warehouse_1s_steel_slab, re_office_3s_slab",
+    "no_link_sentence": null,
+    "source_id": "FRE-S013"
+   },
+   {
+    "text": "FEMA Hazus flood depth-damage function library, Hazus 5.1 (as distributed in the CRAN hazus R package,…",
+    "ids": [
+     "FRE-S003"
+    ],
+    "title": "FEMA Hazus flood depth-damage function library, Hazus 5.1 (as distributed in the CRAN hazus R package,…",
+    "link": "https://rdrr.io/cran/hazus/man/haz_fl_dept.html",
+    "link_kind": "url",
+    "locator": "DmgFnId 129, 217, 431, 341, 559 (structure, building)",
+    "no_link_sentence": null,
+    "source_id": "FRE-S003"
+   }
+  ],
+  "references_from": "the entry's key sources, then the parameters' own"
+ },
+ "title": "Flood × Real estate",
+ "asset": {
+  "slug": "real_estate",
+  "label": "Real estate"
+ },
+ "hazard": {
+  "slug": "flood",
+  "label": "Flood"
+ },
+ "status": "live",
+ "rail": {
+  "exists": {
+   "status": "live",
+   "mark": "■",
+   "label": "LIVE",
+   "qualifier": "screening"
+  },
+  "evidence": {
+   "shape": "T2",
+   "cost": "T2",
+   "occurrence": {
+    "mark": "?",
+    "label": "not searched"
+   }
+  },
+  "review": {
+   "entry_read_on": "2026-10-25",
+   "entry_read_by": "Divy accepted warehouse scope in DD-RE8 and office/house source, floor and value scope in DD-RE9/S1; source/consumer KAT review by Codex",
+   "entry_read_kind": "person",
+   "release_review": "Divy S1 2026 10 25 acceptance source and consumer gates",
+   "release_review_code": "Divy_S1_2026_10_25_acceptance_source_and_consumer_gates",
+   "review": null,
+   "tone": "neutral",
+   "label": "entry agent-read 2026-10-25 · release Divy S1 2026 10 25 acceptance source and consumer gates"
+  }
+ },
+ "parameters_rows": [],
+ "sources_for_curve": [],
+ "sources_resolved": [],
+ "plain_tiers": {
+  "shape": "published",
+  "cost": "published"
+ },
+ "occurrence": null,
+ "review": {
+  "entry_read_on": "2026-10-25",
+  "entry_read_by": "Divy accepted warehouse scope in DD-RE8 and office/house source, floor and value scope in DD-RE9/S1; source/consumer KAT review by Codex",
+  "entry_read_kind": "person",
+  "release_review": "Divy S1 2026 10 25 acceptance source and consumer gates",
+  "release_review_code": "Divy_S1_2026_10_25_acceptance_source_and_consumer_gates",
+  "review": null,
+  "tone": "neutral",
+  "label": "entry agent-read 2026-10-25 · release Divy S1 2026 10 25 acceptance source and consumer gates"
+ },
+ "summary": "Warehouse: a line through fixed points (piecewise linear), read against explicit warehouse; damage at each hazard level is published, the dollar value it is applied to published.",
+ "rail_plain": {
+  "exists": {
+   "words": "Live · a screening model",
+   "code": "LIVE · screening"
+  },
+  "evidence": {
+   "words": "Evidence: published",
+   "code": "Damage at each hazard level: published · the dollar value it is applied to: published",
+   "tiers": [
+    "T2"
+   ],
+   "codes": "shape T2 · cost T2"
+  },
+  "occurrence": {
+   "words": "Field reports: nobody has looked yet",
+   "code": "Field reports: nobody has looked yet"
+  },
+  "review": {
+   "words": "Not yet reviewed by a person",
+   "code": "entry agent-read 2026-10-25 · release Divy S1 2026 10 25 acceptance source and consumer gates"
+  }
+ },
+ "versions": [
+  {
+   "pin": "flood_real_estate@model_v1_1__docs_r1",
+   "model": "model v1.1",
+   "docs": "docs r1",
+   "published_on": "2026-10-25",
+   "change_class": null,
+   "summary": "DD-RE9/S1 admits unchanged DF431 office and DF129 house beside unchanged DF341 warehouse. Three explicit references; retail unadmitted. Office/house dry/wet discontinuity retained.",
+   "artifact_path": "docs/cells/flood_real_estate/current/flood_real_estate__model_v1_1__docs_r1__curve_artifact.json",
+   "source": "CHANGELOG.json"
+  },
+  {
+   "pin": "flood_real_estate@model_v1_0__docs_r1",
+   "model": "model v1.0",
+   "docs": "docs r1",
+   "published_on": "2026-10-25",
+   "change_class": null,
+   "summary": "First warehouse-only admission: exact Junga/Hazus DF341 source; accepted floor, building-value and still-water screening scope; conditional annual construction after consumer gates. House, office and retail remain unadmitted.",
+   "artifact_path": "docs/cells/flood_real_estate/archive/model_v1_0__docs_r1/flood_real_estate__model_v1_0__docs_r1__curve_artifact.json",
+   "source": "CHANGELOG.json"
+  }
+ ],
+ "data_path": "curves/flood_real_estate/FRE_IND_HAZUS_DF341@model_v1_1__docs_r1.json",
+ "construction_sources": [
+  {
+   "text": "FEMA, Hazus Flood Model Technical Manual 7.0 (2025), Table 5-2",
+   "ids": [
+    "FRE-S002"
+   ],
+   "title": "FEMA. Hazus Flood Model Technical Manual, Hazus 7.0 (June 2025), Table 5-2 Default Damage Functions for…",
+   "link": "https://www.fema.gov/sites/default/files/documents/fema_rsl_hazus-7-fltm_06272025_0.pdf",
+   "link_kind": "url",
+   "locator": "Hazus 7.0 Table 5-2 pp. 5-3 to 5-6; Table 5-3 pp. 5-7 to 5-8 incl. note; Table 5-4 pp. 5-8 to 5-9 incl. notes; section 5.4.1.1.2.1 p. 5-10. Same Table 5-2 rows in Hazus 5.1 (pp. 5-4 to 5-5) and 6.1.",
+   "no_link_sentence": null,
+   "source_id": "FRE-S002"
+  },
+  {
+   "text": "FEMA Hazus 6.1 flood damage-function extract",
+   "ids": [
+    "FRE-S010"
+   ],
+   "title": "FEMA Hazus team. Hazus 6.1 flood damage-function extract, HazusFloodDamageFunctions_Hazus61.xlsx…",
+   "link": "https://os-climate-physical-risk.s3.amazonaws.com/vulnerability/HazusFloodDamageFunctions_Hazus61.xlsx",
+   "link_kind": "url",
+   "locator": "sheets flBldgStrucDmgFn (892 structure curves, IDs 105-999) and flBldgStructDmgFinal (default curve per occupancy-stories-basement for riverine, coastal A, coastal V)",
+   "no_link_sentence": null,
+   "source_id": "FRE-S010"
+  },
+  {
+   "text": "USACE, North Atlantic Coast Comprehensive Study (2015), depth-damage functions",
+   "ids": [
+    "FRE-S004"
+   ],
+   "title": "U.S. Army Corps of Engineers (2015)",
+   "link": "https://www.nad.usace.army.mil/Portals/40/docs/NACCS/10A_PhysicalDepthDmgFxSummary_26Jan2015.pdf",
+   "link_kind": "url",
+   "locator": "Table 24 + Table 25 (pp. 61-62, Prototype 2 Commercial Engineered); Table 34 + Table 35 (pp. 67-68, Prototype 3 Commercial Non/Pre-Engineered); Table 55 + Table 56 (pp. 80-82, Prototype 5A Single-Story Residence No Basement); verification note pp. 80-81",
+   "no_link_sentence": null,
+   "source_id": "FRE-S004"
+  },
+  {
+   "text": "FEMA OpenFEMA NFIP redacted claims, v3 (check only)",
+   "ids": [
+    "FRE-S012"
+   ],
+   "title": "FEMA. OpenFEMA FIMA NFIP Redacted Claims, dataset NfipClaims version 3 (API).",
+   "link": "https://www.fema.gov/api/open/v3/NfipClaims",
+   "link_kind": "url",
+   "locator": "Three filtered pulls (one-floor slab buildings with exterior water depth > 0): single-family with damage (95,435), non-residential with damage (10,180), single-family with zero damage (1,006). Filters, record counts and sha256 of the cached pulls in NFIP_CLAIMS_PULL_MANIFEST_flood_real_estate__model_v0_1__docs_r1.json",
+   "no_link_sentence": null,
+   "source_id": "FRE-S012"
+  },
+  {
+   "text": "Hazard reference profiles r1",
+   "ids": [
+    "FRE-S013"
+   ],
+   "title": "Hazard_Modeling. Real-estate reference profiles r1 (reference_candidates.yml and generated profile views),…",
+   "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/8b0d61c88fbcf85daa1c098516cee22398cdb524/docs/plans/_cross_cutting/real_estate_conus/reference_candidates.yml",
+   "link_kind": "url",
+   "locator": "commit 8b0d61c88fbcf85daa1c098516cee22398cdb524; reference_candidates.yml git blob a74fb72b0a2edce593b5505e0fd8852f4c0253f8; profiles re_house_1s_wood_slab, re_warehouse_1s_steel_slab, re_office_3s_slab",
+   "no_link_sentence": null,
+   "source_id": "FRE-S013"
+  }
+ ],
+ "construction": {
+  "curve_type": "piecewise linear",
+  "curve_form": "piecewise_linear",
+  "formula": "D(x) is read off a straight line between neighbouring points (x_i, D_i); flat beyond the last point",
+  "formula_source": "scripts/reference_helpers/damage_curve_eval.py",
+  "variables": [
+   {
+    "symbol": "D(x)",
+    "meaning": "damage ratio at intensity x",
+    "parameter": null
+   },
+   {
+    "symbol": "(x_i, D_i)",
+    "meaning": "the listed points: intensity and damage ratio",
+    "parameter": "points"
+   },
+   {
+    "symbol": "O",
+    "meaning": "onset: the last intensity with zero damage before damage starts (read from the points)",
+    "parameter": null
+   },
+   {
+    "symbol": "F",
+    "meaning": "full: the first intensity at which damage reaches its highest value (read from the points)",
+    "parameter": null
+   },
+   {
+    "symbol": "D_max",
+    "meaning": "the highest damage ratio among the points",
+    "parameter": null
+   }
+  ],
+  "marks": {
+   "O": 0.0,
+   "F": 24.0,
+   "D_max": 0.73,
+   "O_note": null
+  },
+  "unkeyed_parameters": [],
+  "curve_tiers": {
+   "shape": {
+    "tier": "T2",
+    "word": "published"
+   },
+   "cost": {
+    "tier": "T2",
+    "word": "published"
+   }
+  },
+  "axis": {
+   "id": "FLOOD_DEPTH_ABOVE_FIRST_FINISHED_FLOOR_FT",
+   "label": "explicit warehouse",
+   "unit": "ft",
+   "input_field": "flood_depth_above_first_floor_ft",
+   "valid_range": [
+    -4.0,
+    24.0
+   ],
+   "kind": "continuous",
+   "label_from_id": true
+  },
+  "parameters": [
+   {
+    "name": "points",
+    "definition": "the listed points: intensity and damage ratio",
+    "value": [
+     [
+      -4.0,
+      0.0
+     ],
+     [
+      -3.0,
+      0.0
+     ],
+     [
+      -2.0,
+      0.0
+     ],
+     [
+      -1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ],
+     [
+      1.0,
+      0.05
+     ],
+     [
+      2.0,
+      0.08
+     ],
+     [
+      3.0,
+      0.11
+     ],
+     [
+      4.0,
+      0.13
+     ],
+     [
+      5.0,
+      0.16
+     ],
+     [
+      6.0,
+      0.19
+     ],
+     [
+      7.0,
+      0.22
+     ],
+     [
+      8.0,
+      0.25
+     ],
+     [
+      9.0,
+      0.29
+     ],
+     [
+      10.0,
+      0.32
+     ],
+     [
+      11.0,
+      0.37
+     ],
+     [
+      12.0,
+      0.41
+     ],
+     [
+      13.0,
+      0.45
+     ],
+     [
+      14.0,
+      0.49
+     ],
+     [
+      15.0,
+      0.52
+     ],
+     [
+      16.0,
+      0.55
+     ],
+     [
+      17.0,
+      0.58
+     ],
+     [
+      18.0,
+      0.61
+     ],
+     [
+      19.0,
+      0.63
+     ],
+     [
+      20.0,
+      0.66
+     ],
+     [
+      21.0,
+      0.68
+     ],
+     [
+      22.0,
+      0.7
+     ],
+     [
+      23.0,
+      0.71
+     ],
+     [
+      24.0,
+      0.73
+     ]
+    ],
+    "value_path": "docs/cells/flood_real_estate/current/flood_real_estate__model_v1_1__docs_r1__curve_artifact.json::curve_id=FRE_IND_HAZUS_DF341::parameters.points",
+    "tier": null,
+    "tier_word": null,
+    "reasoning": [],
+    "source_ids": [
+     "FRE-S002",
+     "FRE-S010",
+     "FRE-S004",
+     "FRE-S012",
+     "FRE-S013"
+    ],
+    "sources": [
+     {
+      "text": "FEMA, Hazus Flood Model Technical Manual 7.0 (2025), Table 5-2",
+      "ids": [
+       "FRE-S002"
+      ],
+      "title": "FEMA. Hazus Flood Model Technical Manual, Hazus 7.0 (June 2025), Table 5-2 Default Damage Functions for…",
+      "link": "https://www.fema.gov/sites/default/files/documents/fema_rsl_hazus-7-fltm_06272025_0.pdf",
+      "link_kind": "url",
+      "locator": "Hazus 7.0 Table 5-2 pp. 5-3 to 5-6; Table 5-3 pp. 5-7 to 5-8 incl. note; Table 5-4 pp. 5-8 to 5-9 incl. notes; section 5.4.1.1.2.1 p. 5-10. Same Table 5-2 rows in Hazus 5.1 (pp. 5-4 to 5-5) and 6.1.",
+      "no_link_sentence": null,
+      "source_id": "FRE-S002"
+     },
+     {
+      "text": "FEMA Hazus 6.1 flood damage-function extract",
+      "ids": [
+       "FRE-S010"
+      ],
+      "title": "FEMA Hazus team. Hazus 6.1 flood damage-function extract, HazusFloodDamageFunctions_Hazus61.xlsx…",
+      "link": "https://os-climate-physical-risk.s3.amazonaws.com/vulnerability/HazusFloodDamageFunctions_Hazus61.xlsx",
+      "link_kind": "url",
+      "locator": "sheets flBldgStrucDmgFn (892 structure curves, IDs 105-999) and flBldgStructDmgFinal (default curve per occupancy-stories-basement for riverine, coastal A, coastal V)",
+      "no_link_sentence": null,
+      "source_id": "FRE-S010"
+     },
+     {
+      "text": "USACE, North Atlantic Coast Comprehensive Study (2015), depth-damage functions",
+      "ids": [
+       "FRE-S004"
+      ],
+      "title": "U.S. Army Corps of Engineers (2015)",
+      "link": "https://www.nad.usace.army.mil/Portals/40/docs/NACCS/10A_PhysicalDepthDmgFxSummary_26Jan2015.pdf",
+      "link_kind": "url",
+      "locator": "Table 24 + Table 25 (pp. 61-62, Prototype 2 Commercial Engineered); Table 34 + Table 35 (pp. 67-68, Prototype 3 Commercial Non/Pre-Engineered); Table 55 + Table 56 (pp. 80-82, Prototype 5A Single-Story Residence No Basement); verification note pp. 80-81",
+      "no_link_sentence": null,
+      "source_id": "FRE-S004"
+     },
+     {
+      "text": "FEMA OpenFEMA NFIP redacted claims, v3 (check only)",
+      "ids": [
+       "FRE-S012"
+      ],
+      "title": "FEMA. OpenFEMA FIMA NFIP Redacted Claims, dataset NfipClaims version 3 (API).",
+      "link": "https://www.fema.gov/api/open/v3/NfipClaims",
+      "link_kind": "url",
+      "locator": "Three filtered pulls (one-floor slab buildings with exterior water depth > 0): single-family with damage (95,435), non-residential with damage (10,180), single-family with zero damage (1,006). Filters, record counts and sha256 of the cached pulls in NFIP_CLAIMS_PULL_MANIFEST_flood_real_estate__model_v0_1__docs_r1.json",
+      "no_link_sentence": null,
+      "source_id": "FRE-S012"
+     },
+     {
+      "text": "Hazard reference profiles r1",
+      "ids": [
+       "FRE-S013"
+      ],
+      "title": "Hazard_Modeling. Real-estate reference profiles r1 (reference_candidates.yml and generated profile views),…",
+      "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/8b0d61c88fbcf85daa1c098516cee22398cdb524/docs/plans/_cross_cutting/real_estate_conus/reference_candidates.yml",
+      "link_kind": "url",
+      "locator": "commit 8b0d61c88fbcf85daa1c098516cee22398cdb524; reference_candidates.yml git blob a74fb72b0a2edce593b5505e0fd8852f4c0253f8; profiles re_house_1s_wood_slab, re_warehouse_1s_steel_slab, re_office_3s_slab",
+      "no_link_sentence": null,
+      "source_id": "FRE-S013"
+     }
+    ],
+    "unresolved_source_ids": [],
+    "register_rows": [],
+    "source_scope": "curve",
+    "where_from": "curve_level",
+    "files": []
+   }
+  ],
+  "additional_parameter_rows": [],
+  "sources": [
+   {
+    "text": "FEMA, Hazus Flood Model Technical Manual 7.0 (2025), Table 5-2",
+    "ids": [
+     "FRE-S002"
+    ],
+    "title": "FEMA. Hazus Flood Model Technical Manual, Hazus 7.0 (June 2025), Table 5-2 Default Damage Functions for…",
+    "link": "https://www.fema.gov/sites/default/files/documents/fema_rsl_hazus-7-fltm_06272025_0.pdf",
+    "link_kind": "url",
+    "locator": "Hazus 7.0 Table 5-2 pp. 5-3 to 5-6; Table 5-3 pp. 5-7 to 5-8 incl. note; Table 5-4 pp. 5-8 to 5-9 incl. notes; section 5.4.1.1.2.1 p. 5-10. Same Table 5-2 rows in Hazus 5.1 (pp. 5-4 to 5-5) and 6.1.",
+    "no_link_sentence": null,
+    "source_id": "FRE-S002"
+   },
+   {
+    "text": "FEMA Hazus 6.1 flood damage-function extract",
+    "ids": [
+     "FRE-S010"
+    ],
+    "title": "FEMA Hazus team. Hazus 6.1 flood damage-function extract, HazusFloodDamageFunctions_Hazus61.xlsx…",
+    "link": "https://os-climate-physical-risk.s3.amazonaws.com/vulnerability/HazusFloodDamageFunctions_Hazus61.xlsx",
+    "link_kind": "url",
+    "locator": "sheets flBldgStrucDmgFn (892 structure curves, IDs 105-999) and flBldgStructDmgFinal (default curve per occupancy-stories-basement for riverine, coastal A, coastal V)",
+    "no_link_sentence": null,
+    "source_id": "FRE-S010"
+   },
+   {
+    "text": "USACE, North Atlantic Coast Comprehensive Study (2015), depth-damage functions",
+    "ids": [
+     "FRE-S004"
+    ],
+    "title": "U.S. Army Corps of Engineers (2015)",
+    "link": "https://www.nad.usace.army.mil/Portals/40/docs/NACCS/10A_PhysicalDepthDmgFxSummary_26Jan2015.pdf",
+    "link_kind": "url",
+    "locator": "Table 24 + Table 25 (pp. 61-62, Prototype 2 Commercial Engineered); Table 34 + Table 35 (pp. 67-68, Prototype 3 Commercial Non/Pre-Engineered); Table 55 + Table 56 (pp. 80-82, Prototype 5A Single-Story Residence No Basement); verification note pp. 80-81",
+    "no_link_sentence": null,
+    "source_id": "FRE-S004"
+   },
+   {
+    "text": "FEMA OpenFEMA NFIP redacted claims, v3 (check only)",
+    "ids": [
+     "FRE-S012"
+    ],
+    "title": "FEMA. OpenFEMA FIMA NFIP Redacted Claims, dataset NfipClaims version 3 (API).",
+    "link": "https://www.fema.gov/api/open/v3/NfipClaims",
+    "link_kind": "url",
+    "locator": "Three filtered pulls (one-floor slab buildings with exterior water depth > 0): single-family with damage (95,435), non-residential with damage (10,180), single-family with zero damage (1,006). Filters, record counts and sha256 of the cached pulls in NFIP_CLAIMS_PULL_MANIFEST_flood_real_estate__model_v0_1__docs_r1.json",
+    "no_link_sentence": null,
+    "source_id": "FRE-S012"
+   },
+   {
+    "text": "Hazard reference profiles r1",
+    "ids": [
+     "FRE-S013"
+    ],
+    "title": "Hazard_Modeling. Real-estate reference profiles r1 (reference_candidates.yml and generated profile views),…",
+    "link": "https://github.com/aamani-ai/Hazard_Modeling/blob/8b0d61c88fbcf85daa1c098516cee22398cdb524/docs/plans/_cross_cutting/real_estate_conus/reference_candidates.yml",
+    "link_kind": "url",
+    "locator": "commit 8b0d61c88fbcf85daa1c098516cee22398cdb524; reference_candidates.yml git blob a74fb72b0a2edce593b5505e0fd8852f4c0253f8; profiles re_house_1s_wood_slab, re_warehouse_1s_steel_slab, re_office_3s_slab",
+    "no_link_sentence": null,
+    "source_id": "FRE-S013"
+   }
+  ],
+  "source_ids": [
+   "FRE-S002",
+   "FRE-S010",
+   "FRE-S004",
+   "FRE-S012",
+   "FRE-S013"
+  ],
+  "artifact": "docs/cells/flood_real_estate/current/flood_real_estate__model_v1_1__docs_r1__curve_artifact.json",
+  "evaluator": {
+   "module": "scripts/reference_helpers/flood_real_estate_curve_eval.py",
+   "function": "evaluate_damage_call",
+   "note": "request template from the cell's known-answer tests; the hazard axis field varied over the record's valid range"
+  },
+  "constructing_files": [
+   {
+    "role": "write-up",
+    "path": "docs/cells/flood_real_estate/current/derivation.md"
+   },
+   {
+    "role": "build script",
+    "path": "scripts/reference_helpers/build_flood_real_estate_v0_1_package.py"
+   },
+   {
+    "role": "build script",
+    "path": "scripts/reference_helpers/build_flood_real_estate_v0_2_package.py"
+   },
+   {
+    "role": "decision record",
+    "path": "docs/cells/flood_real_estate/proposed/DECISION_LOG_flood_real_estate__model_v0_1__docs_r1.md"
+   }
+  ],
+  "scope_note": null,
+  "production_use": {
+   "state": "runtime_indexed",
+   "consumer_pin": "flood_real_estate@model_v1_1__docs_r1",
+   "hazard": {
+    "state": "differs",
+    "sentences": [
+     "Hazard's dashboard layers Warehouse · Flood, Office · Flood, Detached house · Flood use model v1.0, docs r1; this page shows model v1.1, docs r1. 1 of the 3 curves shown here is identical; Hazard's version drops 2 curves shown here (FRE_RES_HAZUS_DF129, FRE_OFF_HAZUS_DF431). Hazard's version is on Damage branch codex/warehouse-flood-admission, not on Damage's main.",
+     "Hazard's dashboard layers Warehouse · Flood, Office · Flood, Detached house · Flood use the file shown here (model v1.1, docs r1).",
+     "How this is known: the layer's own record names the artifact.",
+     "Checked against Hazard's internal dashboard (hazard-grid-resiliency-internal) on 2026-11-03."
+    ],
+    "differences": [
+     "Hazard's dashboard layers Warehouse · Flood, Office · Flood, Detached house · Flood use model v1.0, docs r1; this page shows model v1.1, docs r1. 1 of the 3 curves shown here is identical; Hazard's version drops 2 curves shown here (FRE_RES_HAZUS_DF129, FRE_OFF_HAZUS_DF431). Hazard's version is on Damage branch codex/warehouse-flood-admission, not on Damage's main."
+    ],
+    "values": [],
+    "value_mismatches": [],
+    "newer": null,
+    "excluded": {},
+    "excluded_curves": {}
+   },
+   "sentence": "Released for Hazard: Hazard's loss calculations may load this curve. Whether Hazard's maps already use it is shown under “Used by Hazard”."
+  }
+ }
+}
