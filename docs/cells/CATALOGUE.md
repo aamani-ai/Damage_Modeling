@@ -801,7 +801,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 **Open items**
 
-- Retail remains in the unadmitted research package
+- Retail: four draft curves exist (one freshwater, three coastal). They aren't released, and Hazard doesn't use a retail building type.
 - Source class/height and coastal transfer limitations; no claims calibration
 - Wave, velocity, salinity, contents and BI excluded; annual source/coupling/cap gates remain consumer-owned
 
