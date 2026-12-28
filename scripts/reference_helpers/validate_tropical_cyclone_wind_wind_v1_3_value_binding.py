@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify DD-G31 value binding against preserved responses and source bytes."""
 from copy import deepcopy
+import csv
 import hashlib
 import json
 import math
@@ -17,6 +18,71 @@ from tropical_cyclone_wind_wind_curve_eval import (
 from validate_tropical_cyclone_wind_wind_v1_2_tower_proxy import (
     result, validate_reproduction, validate_schemas,
 )
+
+
+KATS_V1_3 = DEST / f"known_answer_tests_{STEM}.json"
+
+
+def validate_own_kats(artifact: dict, kats_v1_2: dict, migrated: dict) -> dict:
+    """Check v1.3's own known-answer file: its answers come from v1.2 and the workbook, then run them."""
+    own = json.loads(KATS_V1_3.read_text())
+    assert own["semantic_damage_model_version"] == "model v1.3" and own["documentation_revision"] == "docs r1"
+    tol = own["absolute_tolerance"]
+    # Expected damage ratios are v1.2's own answers, not this evaluator's output.
+    assert own["v1_0_reproduction_tests"] == kats_v1_2["v1_0_reproduction_tests"]
+    assert len(own["proxy_known_answer_tests"]) == len(kats_v1_2["proxy_known_answer_tests"])
+    for mine, old, moved in zip(own["proxy_known_answer_tests"], kats_v1_2["proxy_known_answer_tests"],
+                                migrated["proxy_known_answer_tests"]):
+        assert mine["test_id"] == old["test_id"].replace("TCWW12_", "TCWW13_")
+        assert mine["input"] == moved["input"], mine["test_id"]
+        expected = dict(old["expected"], covered_value_share_of_project_tiv=SHARE)
+        assert mine["expected"] == expected, mine["test_id"]
+    assert [c["input"] for c in own["negative_contract_tests"][:-1]] == [c["input"] for c in migrated["negative_contract_tests"]]
+    assert own["negative_contract_tests"][-1]["input"] == kats_v1_2["proxy_known_answer_tests"][0]["input"]
+    for test in own["v1_0_reproduction_tests"]:
+        answer = result(evaluate_damage_call(artifact, test["input"]), test["input"]["failure_unit_id"])
+        assert answer["status"] == test["expected"]["status"], test["test_id"]
+        assert answer["curve_id"] == test["expected"]["curve_id"], test["test_id"]
+        assert math.isclose(answer["scalar_central_dr"], test["expected"]["failure_unit_damage_ratio"], rel_tol=0, abs_tol=tol), test["test_id"]
+    for test in own["proxy_known_answer_tests"]:
+        emit = evaluate_damage_call(artifact, test["input"])
+        answer = result(emit, SUPPORTED_FAILURE_UNIT)
+        expected = test["expected"]
+        assert answer["status"] == expected["status"], test["test_id"]
+        assert answer["curve_id"] == expected["curve_id"], test["test_id"]
+        assert math.isclose(answer["scalar_central_dr"], expected["failure_unit_damage_ratio"], rel_tol=0, abs_tol=tol), test["test_id"]
+        assert emit["exposure_used"]["covered_value_share_of_project_tiv"] == expected["covered_value_share_of_project_tiv"]
+        assert emit["exposure_used"]["covered_subsystems"] == ["tower"]
+        assert "NON_TOWER_PHYSICAL_VALUE_WITHHELD_NOT_ZERO" in answer["metadata_flags"]
+        if expected.get("boundary_flag"):
+            assert expected["boundary_flag"] in answer["metadata_flags"], test["test_id"]
+    for test in own["negative_contract_tests"]:
+        try:
+            evaluate_damage_call(artifact, test["input"])
+        except TropicalCycloneWindEvaluationError as exc:
+            assert exc.code == test["expected_error_code"], test["test_id"]
+        else:
+            raise AssertionError(test["test_id"])
+    # Dollar answers: from the workbook's USD/kW and the crosswalk, never from the evaluator.
+    crosswalk = {row["scope"]: row for row in csv.DictReader((DEST / f"{STEM}__value_crosswalk.csv").open(newline=""))}
+    tower_kw, full_kw = int(crosswalk["tower"]["usd_per_kw"]), int(crosswalk["full_physical"]["usd_per_kw"])
+    for test in own["value_crosswalk_tests"]:
+        assert test["covered_value_share"] == tower_kw / full_kw == SHARE
+        tiv = test["project_tiv_usd"]
+        assert math.isclose(test["expected_covered_value_usd"] + test["expected_uncovered_value_usd"], tiv, rel_tol=1e-15)
+        assert math.isclose(tiv * SHARE, test["expected_covered_value_usd"], rel_tol=1e-12)
+        if "tower_value_usd_per_kw" in test:
+            assert (test["tower_value_usd_per_kw"], test["physical_value_usd_per_kw"]) == (tower_kw, full_kw)
+            assert test["expected_covered_value_usd"] == int(crosswalk["tower"]["value_usd"])
+            assert test["expected_uncovered_value_usd"] == int(crosswalk["other_physical"]["value_usd"])
+            assert tiv == int(crosswalk["full_physical"]["value_usd"])
+    return {
+        "file": str(KATS_V1_3.relative_to(ROOT)),
+        "source_reproduction": len(own["v1_0_reproduction_tests"]),
+        "proxy": len(own["proxy_known_answer_tests"]),
+        "negative_contracts": len(own["negative_contract_tests"]),
+        "value_crosswalk": len(own["value_crosswalk_tests"]),
+    }
 
 
 def validate() -> dict:
@@ -39,20 +105,7 @@ def validate() -> dict:
         for case in migrated[group]:
             case["input"] = {k: replacements.get(v, v) if isinstance(v, str) else v
                              for k, v in case["input"].items()}
-    for case in migrated["proxy_known_answer_tests"]:
-        emit = evaluate_damage_call(artifact, case["input"])
-        answer = result(emit, SUPPORTED_FAILURE_UNIT)
-        assert math.isclose(answer["scalar_central_dr"], case["expected"]["failure_unit_damage_ratio"], abs_tol=1e-12)
-        assert emit["exposure_used"]["covered_value_share_of_project_tiv"] == SHARE
-        assert emit["exposure_used"]["covered_subsystems"] == ["tower"]
-        assert "NON_TOWER_PHYSICAL_VALUE_WITHHELD_NOT_ZERO" in answer["metadata_flags"]
-    for case in migrated["negative_contract_tests"]:
-        try:
-            evaluate_damage_call(artifact, case["input"])
-        except TropicalCycloneWindEvaluationError as exc:
-            assert exc.code == case["expected_error_code"]
-        else:
-            raise AssertionError(case["test_id"])
+    own = validate_own_kats(artifact, kats, migrated)
     old_request = kats["proxy_known_answer_tests"][0]["input"]
     try:
         evaluate_damage_call(artifact, old_request)
@@ -85,6 +138,7 @@ def validate() -> dict:
         "artifact_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "source_native_known_answers": reproduction,
         "proxy_known_answers": len(migrated["proxy_known_answer_tests"]),
+        "own_known_answer_tests": own,
         "negative_contracts": len(migrated["negative_contract_tests"]) + 1,
         "exact_response_sweep": 4001, "source_workbook_sha256": binding["source_workbook_sha256"],
         "tower_usd": 27_600_000, "full_tiv_usd": 162_300_000,
