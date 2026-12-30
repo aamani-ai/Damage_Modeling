@@ -875,6 +875,8 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 **Consumer binding inside this cell:** [warehouse](../contracts/hazard_handoff/real_estate_convective_wind_screening_v1/warehouse/binding.json) · [office](../contracts/hazard_handoff/real_estate_convective_wind_screening_v1/office/binding.json) · [house](../contracts/hazard_handoff/real_estate_convective_wind_screening_v1/house/binding.json)
 
+**Next version:** model v1.1 / docs r1 (proposal, 31 Dec 2026): office damage step 6 (walls) raised from 50% to 60%, step 5 (roof) kept at 50%; house and warehouse unchanged
+
 **Input:** 3-second gust at 10 m (mph), 0 to 255 mph; separate fields for storm wind and tornado (tornado: Hazard's EF band midpoint gust)
 
 **Method:** Built from references. EF tornado-scale damage steps for each building type, each priced on FEMA's Hazus damage-state cost ladder; tornado used directly, storm wind as a transfer starting at 96 mph.
