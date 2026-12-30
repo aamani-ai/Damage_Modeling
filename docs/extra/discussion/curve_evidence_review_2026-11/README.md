@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (JL) · agent-drafted
 created: 2026-12-16
-updated: 2026-12-17
+updated: 2026-12-31
 status: active
 scope: The evidence-completeness review of the damage curve cells run in November 2026 (the files behind the 30 Nov regrading in the Team view), added to the repository at Hazard's request so the evidence can be read. Records what was found; changes no curve.
 -->
@@ -28,6 +28,8 @@ decision log: those stay in each cell's own folder under [`docs/cells/`](../../.
 | `<hazard>_x_<asset>_review.md` | The review report for one cell (19 cells) |
 | `<hazard>_x_<asset>_review.csv` or `.xlsx` | That cell's data table: sources, values read, fits, label mismatches |
 | `CWRE-12_*` | Three files on the office curve's slow section from 150 to 175 mph (CWRE-12 in SJ's review): the check, its data table, and a reading of Hazus Table 8-35 |
+| [CWRE-10_design_gust_evidence_findings.md](CWRE-10_design_gust_evidence_findings.md) | Added 31 Dec 2026: what is known about house, warehouse and office loss near the design wind, 90 to 120 mph (CWRE-10 in SJ's review). Evidence only; no curve changes |
+| [CWRE-11_foundation_shift_evidence_findings.md](CWRE-11_foundation_shift_evidence_findings.md) | Added 31 Dec 2026: whether a house that shifts off its foundation is repaired or a total loss (CWRE-11 in SJ's review). Evidence only; no curve changes |
 | [ceferino_2023_check.md](ceferino_2023_check.md) | Added 17 Dec 2026: Ceferino, Lin & Xi (2023) read against the hurricane × solar curve. The field study behind reopen trigger 1 of the rule above x = 2. A check only; no curve parameter rests on it |
 | [red_flags/](red_flags/) | Three checks opened because something looked wrong: two readings of the hurricane × wind farm curve's wind axis, and a trace of where each value share comes from (`VALUE_SHARE_TRACE`) |
 | [parts_without_curves/](parts_without_curves/) | Parts that have no curve: which had never been researched (`no_research_trails_2026-12-01`), and the searches run for them on 1–2 Dec |
@@ -64,6 +66,10 @@ hazard intensity, so no curve rests on them.
   [data table](CWRE-12_office_plateau_data.csv), and
   [CWRE-12_table_8-35_check.md](CWRE-12_table_8-35_check.md). The first also shows that the office curve is
   slow from 150 to 175 mph but not flat: the tornado curve rises from 46.1% to 61.3%.
+- **CWRE-10 and CWRE-11 outcome.** Neither search found a number that settles the curve. For CWRE-10 no source gives a
+  measured loss for a code-built building at a measured gust of 90 to 120 mph. For CWRE-11 no source says what a
+  wind-shifted house costs to repair, so its 50% stays a judgment. FEMA P-908 chapter 4 is the main source still
+  unread: the archive copy would not open.
 - **Entergy and Williams (flood × substation and flood × wind farm).** These reports cite "Entergy Texas 2009";
   the same appendix is in Entergy's Dec 2007 hardening study, now registered with exact pages as `SUB-S101` in
   the [flood × substation source register](../../../cells/flood_substation/current/sources.csv), with Williams
@@ -91,8 +97,9 @@ Tidied before adding:
 - links to files that were left out became plain text.
 
 Nothing else was changed: grades, numbers and findings are as they stood on 30 Nov to 2 Dec 2026. Later
-decisions, such as hurricane × solar model v2.2 (16 Dec 2026), are not reflected in these reports. The one
-exception is `ceferino_2023_check.md`, written on 17 Dec 2026 after that decision; it needed no tidying.
+decisions, such as hurricane × solar model v2.2 (16 Dec 2026), are not reflected in these reports. The
+exceptions were written later: `ceferino_2023_check.md` (17 Dec 2026) and the CWRE-10 and CWRE-11 findings (searched
+on 17 Dec, completed on 31 Dec 2026).
 
 ## Exit condition
 
