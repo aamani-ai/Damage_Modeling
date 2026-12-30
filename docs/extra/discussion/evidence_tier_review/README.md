@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (DP) · agent-drafted
 created: 2026-12-04
-updated: 2026-12-17
+updated: 2026-12-31
 status: active
 scope: Reasoning node — what the evidence-tier system (T1–T4, in use since June 2026) gets right and wrong, and what to change so every curve and every hazard × asset box can say the nature of its support in one word. For JL to rule (J1–J5). Promotion target: docs/plans/damage_curve_dashboard/decisions.md (team view and words) and docs/extra/damage_curve_skill/02_design_guides/PARAMETER_TIER_AND_RATIONALE.md (the tier rules).
 -->
@@ -299,7 +299,7 @@ When PR #32's hurricane × solar v2.2 merges, the split becomes 7 / 8. The 15 ro
 - **Copied published curves.** Grade them by the evidence the publisher used, not by the fact that they are
   published (unknown basis: say so, and no higher than T3). The EF-scale damage speeds in convective wind × real
   estate ("expert elicitation") would go from T3 to T4, and the Hazus copies need a check. These sit mostly in the
-  real estate proposals, which the 51-part count doesn't include.
+  real estate proposals, which the 51-part count doesn't include (applied on 31 Dec, section 9).
 
 **How sure.** The T4 counts are a first pass from each row's written reasoning, spot-checked by opening the sources
 for the bounded rows, convective wind × solar and wind × tornado. The full mapping with SJ may shift them slightly.
@@ -350,6 +350,44 @@ Use rule 8 · grade shown 7 on `main` today; 7 / 8 once v2.2 merges (row 5). The
 10–14 Dec sort of the 79 rows, which was not saved as a file. That sort named "four hurricane × BESS policy choices"
 without listing them; they were identified as BW-P01, P05, P06 and P08, the only reading that matches all four kind
 counts (the cell's other rows are BW-P03 and P04, bounded, and BW-P02 and P07, placeholder).
+
+## 9. Real estate rows regraded (31 Dec 2026, for DP's review)
+
+The five real estate cells were outside the 51-part count in section 8. Both rules from section 8 are now applied to
+their 19 catalogue rows. No curve, cost or binding changes: only the grades and the lines that explain them. Before,
+the rows read T2 to T4 on shape and on cost. Now 16 rows read T4 / T4 and the three flood rows read T3 / T4.
+
+| Cell · row | Shape | Cost | What sets the grade |
+|---|---|---|---|
+| Convective wind · house, warehouse, office | T3 → **T4** | T4 | the EF damage-step speeds are a published expert elicitation (copy rule); reading their bounds as a 90% range and the 96 mph storm-wind onset are T4 too |
+| Hail · house roof, office roof | T3 → **T4** | T3 → **T4** | shape: threshold band read as 5% to 95%; cost: building value match |
+| Hail · warehouse roof | T3 → **T4** | T4 | the same reading, and full failure at 3.5 in |
+| Hail · walls and windows (3 rows) | T4 | T4 | no change |
+| Wildfire · house | T3 → **T4** | T4 | the Forest Service response numbers are the publisher's stated assumption (copy rule); shrub as the default vegetation |
+| Wildfire · warehouse, office | T3 → **T4** | T4 | they multiply the house response |
+| Flood · warehouse, office | T2 → **T3** | T2 → **T4** | shape: Hazus copies of US Army Corps class averages, evidence behind them not found (copy rule: no higher than T3); cost: building value match |
+| Flood · house | T2 → **T3** | T2 → **T4** | shape: the original Corps memorandum has not been opened (copy rule); cost: building value match |
+| Hurricane · house, warehouse, office | T2 → **T4** | T2 → **T4** | shape: roof or surroundings settings the building profiles do not state are set to the national most-common value; cost: building value match |
+| Hurricane · retail | T2 → **T4** | T2 → **T4** | same kind of settings; no Hazard building uses it |
+
+**Two readings to confirm (DP).**
+
+1. **Building value match.** The bindings grade the match between the fixed building value and the source's own value
+   basis as T4. It is counted here as part of the cost grade, as flood × substation already does. If it should sit
+   outside the grade, cost goes back to T3 for the hail house and office roofs and to T3 for flood (the grade of the
+   copied loss ratio). The hurricane rows stay T4, because there the loss ratio carries the shape's grade.
+2. **Hurricane settings.** The Hazus loss rows are still T2 (an engineering model by FEMA). What pulls the rows to T4
+   is our choice of roof connections, deck fastening and debris surroundings. For the house this moves the answer a
+   lot (31.3% against 19.0% at 120 mph in open terrain if code-built). For the warehouse and office its size has not
+   been measured here. The office row is not in the curve file's tier table, so it is graded the way that table
+   grades the same settings on the other buildings.
+
+**"Old roof deck" on the warehouse.** The catalogue row already says "new or average roof deck", and the live curves use
+it. The old wording is only in the released hurricane curve file's own tier table, which still is the v0.1 table and
+has no office row. The flood curve file has the same leftover. Both files are pinned by checksum, so the tables wait
+for each cell's next docs revision. The catalogue's open items now say so.
+
+J4 (recording gaps), J5 (when a grade counts as read) and SM's wording review stay open.
 
 ## Evidence
 

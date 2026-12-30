@@ -1,7 +1,7 @@
 ---
 author: owner-directed (JL) · agent-drafted
 created: 2026-10-19
-updated: 2026-12-21
+updated: 2026-12-31
 status: draft
 ---
 
@@ -43,7 +43,7 @@ Every damage curve in this repository, by asset and hazard: 18 live cells, 0 pro
 |---|---|---|---|---|---|
 | **Solar farm** | [Live · T2 / T2 · partial](#hail-solar) | [Live · T3–T4 / T3–T4 · partial](#flood-solar) | [Live · T3–T4 / T4 · partial](#tropical-cyclone-wind-solar) | [Live · T4 / T4 · partial](#strong-wind-solar) | [Live · T4 / T2 · partial](#wildfire-solar) |
 | **Wind farm** | [Gap](#hail-wind) | [Live · T3 / T3 · partial](#flood-wind) | [Live · T4 / T4 · partial](#tropical-cyclone-wind-wind) | [Live · T4 / T3–T4 · partial](#wind-tornado-wind) | [Live · T4 / T4 · partial](#wildfire-wind) |
-| **Real estate** | [Live · T3–T4 / T3–T4 · partial](#hail-real-estate) | [Live · T2 / T2](#flood-real-estate) | [Live · T2 / T2](#tropical-cyclone-wind-real-estate) | [Live · T3 / T4](#convective-wind-real-estate) | [Live · T3 / T4](#wildfire-real-estate) |
+| **Real estate** | [Live · T4 / T4 · partial](#hail-real-estate) | [Live · T3 / T4](#flood-real-estate) | [Live · T4 / T4](#tropical-cyclone-wind-real-estate) | [Live · T4 / T4](#convective-wind-real-estate) | [Live · T4 / T4](#wildfire-real-estate) |
 | **Substation** | [Gap](#hail-substation) | [Live · T3 / T4](#flood-substation) | [Reused · T4 / T4](#substation-hurricane-screening-v1) | [Reused · T4 / T4](#substation-convective-wind-screening-v1) | [Reused · T4 / T4 · partial](#substation-wildfire-screening-v1) |
 | **Battery storage** | [Gap](#hail-bess) | [Live · T4 / T4 · partial](#flood-bess) | [Live · T4 / T4 · partial](#tropical-cyclone-wind-bess) | [Gap](#convective-wind-bess) | [Live · T4 / T4 · partial](#wildfire-bess) |
 
@@ -75,11 +75,11 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 | Cell | Status | Version | Method | Curves | Shape | Cost | Outside checks |
 |---|---|---|---|---:|---|---|---|
-| [Hail](#hail-real-estate) | Live | model v1.0, docs r1 | Built from references | 6 | T3–T4 | T3–T4 | 1 |
-| [Flood](#flood-real-estate) | Live | model v1.1, docs r1 | Adopted as published | 3 | T2 | T2 | 1 |
-| [Hurricane wind](#tropical-cyclone-wind-real-estate) | Live | model v1.0, docs r1 | Adopted as published | 20 | T2 | T2 | none yet |
-| [Convective wind](#convective-wind-real-estate) | Live | model v1.0, docs r2 | Built from references | 6 | T3 | T4 | 1 |
-| [Wildfire](#wildfire-real-estate) | Live | model v1.0, docs r1 | Built from references | 3 | T3 | T4 | 2 |
+| [Hail](#hail-real-estate) | Live | model v1.0, docs r1 | Built from references | 6 | T4 | T4 | 1 |
+| [Flood](#flood-real-estate) | Live | model v1.1, docs r1 | Adopted as published | 3 | T3 | T4 | 1 |
+| [Hurricane wind](#tropical-cyclone-wind-real-estate) | Live | model v1.0, docs r1 | Adopted as published | 20 | T4 | T4 | none yet |
+| [Convective wind](#convective-wind-real-estate) | Live | model v1.0, docs r2 | Built from references | 6 | T4 | T4 | 1 |
+| [Wildfire](#wildfire-real-estate) | Live | model v1.0, docs r1 | Built from references | 3 | T4 | T4 | 2 |
 
 ### Substation
 
@@ -686,7 +686,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 ### Real estate × Hail
 
-**Live** · model v1.0, docs r1 · `hail_real_estate` · [curve file](hail_real_estate/current/hail_real_estate__model_v1_0__docs_r1__curve_artifact.json) · 2026-12-21: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose six curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule
+**Live** · model v1.0, docs r1 · `hail_real_estate` · [curve file](hail_real_estate/current/hail_real_estate__model_v1_0__docs_r1__curve_artifact.json) · 2026-12-31: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose six curve records are unchanged from the proposal. Rows are as read on 19 Oct 2026 from the cell's own tier table and decision log. Evidence grades re-read on 31 Dec 2026 under the weakest-number and copied-published-curve rules (agent-drafted for JL; for DP's review)
 
 **Consumer binding inside this cell:** [warehouse](../contracts/hazard_handoff/real_estate_hail_screening_v1/warehouse/binding.json) · [office](../contracts/hazard_handoff/real_estate_hail_screening_v1/office/binding.json) · [house](../contracts/hazard_handoff/real_estate_hail_screening_v1/house/binding.json)
 
@@ -696,9 +696,9 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 | Part | Curves | Variants | Shape | Cost | Notes |
 |---|---|---|---|---|---|
-| House roof (asphalt shingles) | `HRE_RES_ROOF_ASPHALT_SHINGLE_LAMINATED` | none | T3 · Haag field threshold 1.25-2.0 in | T3 · Hazus roofing 3% x 1.25 = 3.75% of building cost | *Key assumption:* Laminated shingles assumed (3-tab: +42% yearly loss in the NRI check) |
-| Warehouse roof (standing-seam steel) | `HRE_IND_ROOF_STANDING_SEAM_STEEL` | none | T3 · Haag onset 2.5 in (T3); full at 3.5 in is judgment (T4) | T4 · 12% roof share (judgment) | *Key assumption:* Cosmetic dents not counted |
-| Office roof (TPO membrane and insulation) | `HRE_OFF_ROOF_TPO_MEMBRANE_AND_INSULATION` | none | T3 · Haag and IIBEC threshold 1.0-2.0 in | T3 · Hazus roof cover and insulation (1.1% + 0.7%) x 1.25 x 1.20 = 2.7% | *Key assumption:* Mechanically attached membrane assumed (adhered on a cover board: -72% yearly loss) |
+| House roof (asphalt shingles) | `HRE_RES_ROOF_ASPHALT_SHINGLE_LAMINATED` | none | T4 · Weakest number: reading the threshold band as 5% to 95% is T4; the Haag field threshold 1.25-2.0 in is T3 | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the roof share (Hazus roofing 3% x 1.25 = 3.75% of building cost) is T3 | *Key assumption:* Laminated shingles assumed (3-tab: +42% yearly loss in the NRI check) |
+| Warehouse roof (standing-seam steel) | `HRE_IND_ROOF_STANDING_SEAM_STEEL` | none | T4 · Weakest number: full failure at 3.5 in and the 5% to 95% reading are T4; the Haag onset 2.5 in is T3 | T4 · 12% roof share (judgment) | *Key assumption:* Cosmetic dents not counted |
+| Office roof (TPO membrane and insulation) | `HRE_OFF_ROOF_TPO_MEMBRANE_AND_INSULATION` | none | T4 · Weakest number: reading the threshold band as 5% to 95% is T4; the Haag and IIBEC threshold 1.0-2.0 in is T3 | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the roof share (Hazus roof cover and insulation (1.1% + 0.7%) x 1.25 x 1.20 = 2.7%) is T3 | *Key assumption:* Mechanically attached membrane assumed (adhered on a cover board: -72% yearly loss) |
 | House walls and windows | `HRE_RES_WALLS_WINDOWS_T4` | none | T4 · judgment thresholds for siding and glass | T4 · judgment unit costs | *Opt-in only:* Needs the walls-and-windows acknowledgement code |
 | Warehouse windows | `HRE_IND_WINDOWS_T4` | none | T4 · judgment glass threshold | T4 · judgment unit cost | *Opt-in only:* Needs the walls-and-windows acknowledgement code |
 | Office windows | `HRE_OFF_WINDOWS_T4` | none | T4 · judgment glass threshold | T4 · judgment unit cost | *Opt-in only:* Needs the walls-and-windows acknowledgement code |
@@ -751,7 +751,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 ### Real estate × Flood
 
-**Live** · model v1.1, docs r1 · `flood_real_estate` · [curve file](flood_real_estate/current/flood_real_estate__model_v1_1__docs_r1__curve_artifact.json) · 2026-10-25: Divy accepted warehouse scope in DD-RE8 and office/house source, floor and value scope in DD-RE9/S1; source/consumer KAT review by Codex
+**Live** · model v1.1, docs r1 · `flood_real_estate` · [curve file](flood_real_estate/current/flood_real_estate__model_v1_1__docs_r1__curve_artifact.json) · 2026-12-31: DP accepted warehouse scope in DD-RE8 and office/house source, floor and value scope in DD-RE9/S1; source/consumer KAT review by Codex. Evidence grades re-read on 31 Dec 2026 under the weakest-number and copied-published-curve rules (agent-drafted for JL; for DP's review)
 
 **Consumer binding inside this cell:** [warehouse_flood_screening_v1](../contracts/hazard_handoff/warehouse_flood_screening_v1/binding.json) · [office_flood_screening_v1](../contracts/hazard_handoff/office_flood_screening_v1/binding.json) · [house_flood_screening_v1](../contracts/hazard_handoff/house_flood_screening_v1/binding.json)
 
@@ -761,9 +761,9 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 | Part | Curves | Variants | Shape | Cost | Notes |
 |---|---|---|---|---|---|
-| Warehouse | `FRE_IND_HAZUS_DF341` | water: river or coastal (same curve) | T2 · Hazus DF 341 points | T2 · Hazus loss ratio of replacement value | *Key assumption:* $11M same-building RCN is an accepted T4 RLB-to-Hazus scope transfer; coastal still-water response remains a qualified proxy |
-| Office | `FRE_OFF_HAZUS_DF431` | water: river or coastal (same curve) | T2 · Hazus DF431 points | T2 · Hazus loss ratio of structure replacement value | *Key assumption:* Literal source wet-side low-depth loss and first-floor assumption accepted under S1; building RCN scope transfer remains T4 |
-| House | `FRE_RES_HAZUS_DF129` | water: river or coastal (same curve) | T2 · Hazus DF129 points | T2 · Hazus loss ratio of structure replacement value | *Key assumption:* Literal source wet-side low-depth loss and first-floor assumption accepted under S1; building RCN scope transfer remains T4 |
+| Warehouse | `FRE_IND_HAZUS_DF341` | water: river or coastal (same curve) | T3 · Copied published curve: Hazus DF341 points, a US Army Corps (Galveston) class average whose own evidence we could not find, so no higher than T3; the 0.25 ft floor height is T3; use in coastal still water is a T4 transfer | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself carries the shape's tier (T3) | *Key assumption:* $11M same-building RCN is an accepted T4 RLB-to-Hazus scope transfer; coastal still-water response remains a qualified proxy |
+| Office | `FRE_OFF_HAZUS_DF431` | water: river or coastal (same curve) | T3 · Copied published curve: Hazus DF431 points, a US Army Corps (Galveston) class average whose own evidence we could not find, so no higher than T3; the 0.25 ft floor height is T3; use in coastal still water is a T4 transfer | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself carries the shape's tier (T3) | *Key assumption:* Literal source wet-side low-depth loss and first-floor assumption accepted under S1; building RCN scope transfer remains T4 |
+| House | `FRE_RES_HAZUS_DF129` | water: river or coastal (same curve) | T3 · Copied published curve: Hazus DF129 points, which match the US Army Corps residential curve; the original memorandum has not been opened, so no higher than T3; the 0.75 ft floor height is T2; use in coastal still water is a T4 transfer | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself carries the shape's tier (T3) | *Key assumption:* Literal source wet-side low-depth loss and first-floor assumption accepted under S1; building RCN scope transfer remains T4 |
 
 **How to use this curve**
 
@@ -804,6 +804,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 - Retail: four draft curves exist (one freshwater, three coastal). They aren't released, and Hazard doesn't use a retail building type.
 - Source class/height and coastal transfer limitations; no claims calibration
 - Wave, velocity, salinity, contents and BI excluded; annual source/coupling/cap gates remain consumer-owned
+- The curve file's own tier table is still the v0.1 one: it lists coastal curves that are not used and has no office row; correct the table at the cell's next docs revision
 
 **Files:** [write-up](flood_real_estate/current/derivation.md) · [decisions](flood_real_estate/proposed/DECISION_LOG_flood_real_estate__model_v0_1__docs_r1.md) · [validation](flood_real_estate/current/validation.json) · [notebooks](../../notebooks/flood/real_estate)
 
@@ -811,7 +812,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 ### Real estate × Hurricane wind
 
-**Live** · model v1.0, docs r1 · `tropical_cyclone_wind_real_estate` · [curve file](tropical_cyclone_wind_real_estate/current/tropical_cyclone_wind_real_estate__model_v1_0__docs_r1__curve_artifact.json) · 2026-12-21: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose twenty curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule
+**Live** · model v1.0, docs r1 · `tropical_cyclone_wind_real_estate` · [curve file](tropical_cyclone_wind_real_estate/current/tropical_cyclone_wind_real_estate__model_v1_0__docs_r1__curve_artifact.json) · 2026-12-31: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose twenty curve records are unchanged from the proposal. Rows are as read on 19 Oct 2026 from the cell's own tier table and decision log. Evidence grades re-read on 31 Dec 2026 under the weakest-number and copied-published-curve rules (agent-drafted for JL; for DP's review)
 
 **Consumer binding inside this cell:** [warehouse](../contracts/hazard_handoff/real_estate_hurricane_screening_v1/warehouse/binding.json) · [office](../contracts/hazard_handoff/real_estate_hurricane_screening_v1/office/binding.json) · [house](../contracts/hazard_handoff/real_estate_hurricane_screening_v1/house/binding.json)
 
@@ -821,10 +822,10 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 | Part | Curves | Variants | Shape | Cost | Notes |
 |---|---|---|---|---|---|
-| House | `TCRE_RES_HAZUS_WSF1_*` | terrain: open, light suburban, suburban, light trees, trees | T2 · Hazus WSF1 building-loss rows | T2 · Hazus loss ratio of replacement value | *Key assumption:* Older national-default roof connections (code-built reads lower) |
-| Warehouse | `TCRE_IND_HAZUS_SPMBL_NEWDECK_*` | terrain x 5 | T2 · Hazus SPMBL building-loss rows (new or average roof deck) | T2 · Hazus loss ratio of replacement value | *Key assumption:* Large overhead doors not represented in Hazus |
-| Office | `TCRE_OFF_HAZUS_SECBM_*` | terrain x 5 | T2 · Hazus SECBM building-loss rows (tier as for the other Hazus rows) | T2 · Hazus loss ratio of replacement value |  |
-| Retail | `TCRE_COM_HAZUS_SECBL_*` | terrain x 5 | T2 · Hazus SECBL building-loss rows | T2 · Hazus loss ratio of replacement value | *Not a Hazard profile:* Kept from v0.1; not a current Hazard profile |
+| House | `TCRE_RES_HAZUS_WSF1_*` | terrain: open, light suburban, suburban, light trees, trees | T4 · Weakest number: roof connections and deck nailing set to the national most-common value are T4 (31.3% against 19.0% at 120 mph in open terrain if code-built); the Hazus WSF1 building-loss rows, modelled by FEMA, are T2 | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself is of replacement value | *Key assumption:* Older national-default roof connections (code-built reads lower) |
+| Warehouse | `TCRE_IND_HAZUS_SPMBL_NEWDECK_*` | terrain x 5 | T4 · Weakest number: roof-deck fastening set to the national most-common value is T4; the size class is T3; the Hazus SPMBL building-loss rows (new or average roof deck), modelled by FEMA, are T2 | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself is of replacement value | *Key assumption:* Large overhead doors not represented in Hazus |
+| Office | `TCRE_OFF_HAZUS_SECBM_*` | terrain x 5 | T4 · Weakest number: debris surroundings and roof-deck fastening set to the national most-common value are T4; the Hazus SECBM building-loss rows, modelled by FEMA, are T2 | T4 · Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself is of replacement value |  |
+| Retail | `TCRE_COM_HAZUS_SECBL_*` | terrain x 5 | T4 · Weakest number: roof cover, window area, debris surroundings and roof-deck fastening set to the national most-common value are T4; the Hazus SECBL building-loss rows, modelled by FEMA, are T2 | T4 · The loss ratio comes from the same Hazus rows, so it carries the same grade as the shape; no building value is bound | *Not a Hazard profile:* Kept from v0.1; not a current Hazard profile |
 
 **How to use this curve**
 
@@ -864,6 +865,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 - A building-code or design-wind zone per cell would let the house use code-built connections (19.0% instead of 31.3% at 120 mph, open terrain)
 - Hazus commercial rows read higher in light-suburban than open terrain (office 17.4% vs 14.0% at 120 mph; kept as published)
 - No outside loss check yet (no claims or NRI comparison)
+- The curve file's own tier table is still the v0.1 one: it names an old roof deck for the warehouse and has no office row. The live curves use the new or average deck; correct the table at the cell's next docs revision
 
 **Files:** [write-up](tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md) · [decisions](tropical_cyclone_wind_real_estate/proposed/DECISION_LOG_tropical_cyclone_wind_real_estate__model_v0_1__docs_r1.md) · [validation](tropical_cyclone_wind_real_estate/proposed/VALIDATION_REPORT_tropical_cyclone_wind_real_estate__model_v0_2__docs_r1.md) · [notebooks](../../notebooks/tropical_cyclone_wind/real_estate)
 
@@ -871,7 +873,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 ### Real estate × Convective wind
 
-**Live** · model v1.0, docs r2 · `convective_wind_real_estate` · [curve file](convective_wind_real_estate/current/convective_wind_real_estate__model_v1_0__docs_r2__curve_artifact.json) · 2026-12-21: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r2, whose six curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule
+**Live** · model v1.0, docs r2 · `convective_wind_real_estate` · [curve file](convective_wind_real_estate/current/convective_wind_real_estate__model_v1_0__docs_r2__curve_artifact.json) · 2026-12-31: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r2, whose six curve records are unchanged from the proposal. Rows are as read on 19 Oct 2026 from the cell's own tier table and decision log. Evidence grades re-read on 31 Dec 2026 under the weakest-number and copied-published-curve rules (agent-drafted for JL; for DP's review)
 
 **Consumer binding inside this cell:** [warehouse](../contracts/hazard_handoff/real_estate_convective_wind_screening_v1/warehouse/binding.json) · [office](../contracts/hazard_handoff/real_estate_convective_wind_screening_v1/office/binding.json) · [house](../contracts/hazard_handoff/real_estate_convective_wind_screening_v1/house/binding.json)
 
@@ -881,9 +883,9 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 | Part | Curves | Variants | Shape | Cost | Notes |
 |---|---|---|---|---|---|
-| House | `CWRE_RES_EF_FR12_STRAIGHT_LINE_ONSET96`<br>`CWRE_RES_EF_FR12_TORNADO` | pathway: storm wind (from 96 mph) / tornado | T3 · EF FR12 damage-step speeds (expert elicitation) | T4 · our placement of each step on the Hazus cost ladder | *Key assumption:* House shifted off foundation priced at 50% (100% would raise 120 mph damage by 16 points) |
-| Warehouse | `CWRE_IND_EF_MBS_STRAIGHT_LINE_ONSET96`<br>`CWRE_IND_EF_MBS_TORNADO` | pathway: storm wind (from 96 mph) / tornado | T3 · EF MBS damage-step speeds | T4 · our placement of each step on the Hazus cost ladder |  |
-| Office | `CWRE_OFF_EF_LRB_STRAIGHT_LINE_ONSET96`<br>`CWRE_OFF_EF_LRB_TORNADO` | pathway: storm wind (from 96 mph) / tornado | T3 · EF LRB damage-step speeds | T4 · our placement of each step on the Hazus cost ladder |  |
+| House | `CWRE_RES_EF_FR12_STRAIGHT_LINE_ONSET96`<br>`CWRE_RES_EF_FR12_TORNADO` | pathway: storm wind (from 96 mph) / tornado | T4 · Weakest number: the EF FR12 damage-step speeds are a published expert elicitation (T4 under the copied-curve rule); reading their bounds as a 90% range and the 96 mph storm-wind onset are also T4 | T4 · our placement of each step on the Hazus cost ladder | *Key assumption:* House shifted off foundation priced at 50% (100% would raise 120 mph damage by 16 points) |
+| Warehouse | `CWRE_IND_EF_MBS_STRAIGHT_LINE_ONSET96`<br>`CWRE_IND_EF_MBS_TORNADO` | pathway: storm wind (from 96 mph) / tornado | T4 · Weakest number: the EF MBS damage-step speeds are a published expert elicitation (T4 under the copied-curve rule); reading their bounds as a 90% range and the 96 mph storm-wind onset are also T4 | T4 · our placement of each step on the Hazus cost ladder |  |
+| Office | `CWRE_OFF_EF_LRB_STRAIGHT_LINE_ONSET96`<br>`CWRE_OFF_EF_LRB_TORNADO` | pathway: storm wind (from 96 mph) / tornado | T4 · Weakest number: the EF LRB damage-step speeds are a published expert elicitation (T4 under the copied-curve rule); reading their bounds as a 90% range and the 96 mph storm-wind onset are also T4 | T4 · our placement of each step on the Hazus cost ladder |  |
 
 **How to use this curve**
 
@@ -932,7 +934,7 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 ### Real estate × Wildfire
 
-**Live** · model v1.0, docs r1 · `wildfire_real_estate` · [curve file](wildfire_real_estate/current/wildfire_real_estate__model_v1_0__docs_r1__curve_artifact.json) · 2026-12-21: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose three curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule
+**Live** · model v1.0, docs r1 · `wildfire_real_estate` · [curve file](wildfire_real_estate/current/wildfire_real_estate__model_v1_0__docs_r1__curve_artifact.json) · 2026-12-31: Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose three curve records are unchanged from the proposal. Rows are as read on 19 Oct 2026 from the cell's own tier table and decision log. Evidence grades re-read on 31 Dec 2026 under the weakest-number and copied-published-curve rules (agent-drafted for JL; for DP's review)
 
 **Consumer binding inside this cell:** [warehouse](../contracts/hazard_handoff/real_estate_wildfire_screening_v1/warehouse/binding.json) · [office](../contracts/hazard_handoff/real_estate_wildfire_screening_v1/office/binding.json) · [house](../contracts/hazard_handoff/real_estate_wildfire_screening_v1/house/binding.json)
 
@@ -942,9 +944,9 @@ Cell text: status · shape tier / cost tier. *Partial* means some parts of the a
 
 | Part | Curves | Variants | Shape | Cost | Notes |
 |---|---|---|---|---|---|
-| House | `WFRE_RES_WRC_SHRUB` | none (vegetation fixed at shrub) | T3 · Forest Service home response by class | T4 · our reading of the loss figure as rebuild-cost share |  |
-| Warehouse | `WFRE_IND_WRC_SHRUB_X0_8` | none | T3 · house response x 0.8 (CAL FIRE same-fire ratio) | T4 · our reading of the loss figure as rebuild-cost share | *Key assumption:* CAL FIRE commercial buildings are smaller and more mixed than the reference warehouse |
-| Office | `WFRE_OFF_WRC_SHRUB_X0_9` | none | T3 · house response x 0.9 (CAL FIRE same-fire ratio) | T4 · our reading of the loss figure as rebuild-cost share |  |
+| House | `WFRE_RES_WRC_SHRUB` | none (vegetation fixed at shrub) | T4 · Weakest number: the Forest Service home response by class is the publisher's stated assumption (T4 under the copied-curve rule); shrub vegetation as the default is also T4 | T4 · our reading of the loss figure as rebuild-cost share |  |
+| Warehouse | `WFRE_IND_WRC_SHRUB_X0_8` | none | T4 · Weakest number: the house response it multiplies is T4; the 0.8 factor (CAL FIRE same-fire ratio) is T3 | T4 · our reading of the loss figure as rebuild-cost share | *Key assumption:* CAL FIRE commercial buildings are smaller and more mixed than the reference warehouse |
+| Office | `WFRE_OFF_WRC_SHRUB_X0_9` | none | T4 · Weakest number: the house response it multiplies is T4; the 0.9 factor (CAL FIRE same-fire ratio) is T3 | T4 · our reading of the loss figure as rebuild-cost share |  |
 
 **How to use this curve**
 

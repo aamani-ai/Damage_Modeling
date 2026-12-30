@@ -5,8 +5,8 @@
   "hazard": "Hurricane wind",
   "artifact": "docs/cells/tropical_cyclone_wind_real_estate/current/tropical_cyclone_wind_real_estate__model_v1_0__docs_r1__curve_artifact.json",
   "artifact_sha256": "dfee46103b6239b962085be77c6dd0f4a82634d93774acc57c1de43583582998",
-  "reviewed_on": "2026-12-21",
-  "read_by": "Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose twenty curve records are unchanged from the proposal. Rows and tiers are as read on 19 Oct 2026 from the cell's own tier table and decision log; they are not regraded under the weakest-number rule",
+  "reviewed_on": "2026-12-31",
+  "read_by": "Agent-drafted on the merge of PR #12 (21 Dec 2026): the entry now points at DP's admitted model v1.0, docs r1, whose twenty curve records are unchanged from the proposal. Rows are as read on 19 Oct 2026 from the cell's own tier table and decision log. Evidence grades re-read on 31 Dec 2026 under the weakest-number and copied-published-curve rules (agent-drafted for JL; for DP's review)",
   "input": "Peak 3-second gust at 10 m in open terrain (mph), 50 to 250 mph; the building's terrain class picks the curve",
   "not_covered": [],
   "out_of_scope": [
@@ -52,7 +52,8 @@
     "Released for screening only (DP's admission, 26 Oct 2026): open, suburban and trees are three reference terrain conditions, not mapped local terrain; retail stays in the curve file with no value binding",
     "A building-code or design-wind zone per cell would let the house use code-built connections (19.0% instead of 31.3% at 120 mph, open terrain)",
     "Hazus commercial rows read higher in light-suburban than open terrain (office 17.4% vs 14.0% at 120 mph; kept as published)",
-    "No outside loss check yet (no claims or NRI comparison)"
+    "No outside loss check yet (no claims or NRI comparison)",
+    "The curve file's own tier table is still the v0.1 one: it names an old roof deck for the warehouse and has no office row. The live curves use the new or average deck; correct the table at the cell's next docs revision"
   ],
   "files": {
     "write_up": "docs/cells/tropical_cyclone_wind_real_estate/proposed/tropical_cyclone_wind_real_estate_curve_derivation_dossier__model_v0_2__docs_r1.md",
@@ -72,10 +73,10 @@
         "TCRE_RES_HAZUS_WSF1_*"
       ],
       "variants": "terrain: open, light suburban, suburban, light trees, trees",
-      "shape": "T2",
-      "shape_basis": "Hazus WSF1 building-loss rows",
-      "cost": "T2",
-      "cost_basis": "Hazus loss ratio of replacement value",
+      "shape": "T4",
+      "shape_basis": "Weakest number: roof connections and deck nailing set to the national most-common value are T4 (31.3% against 19.0% at 120 mph in open terrain if code-built); the Hazus WSF1 building-loss rows, modelled by FEMA, are T2",
+      "cost": "T4",
+      "cost_basis": "Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself is of replacement value",
       "notes": [
         {
           "type": "key_assumption",
@@ -89,10 +90,10 @@
         "TCRE_IND_HAZUS_SPMBL_NEWDECK_*"
       ],
       "variants": "terrain x 5",
-      "shape": "T2",
-      "shape_basis": "Hazus SPMBL building-loss rows (new or average roof deck)",
-      "cost": "T2",
-      "cost_basis": "Hazus loss ratio of replacement value",
+      "shape": "T4",
+      "shape_basis": "Weakest number: roof-deck fastening set to the national most-common value is T4; the size class is T3; the Hazus SPMBL building-loss rows (new or average roof deck), modelled by FEMA, are T2",
+      "cost": "T4",
+      "cost_basis": "Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself is of replacement value",
       "notes": [
         {
           "type": "key_assumption",
@@ -106,10 +107,10 @@
         "TCRE_OFF_HAZUS_SECBM_*"
       ],
       "variants": "terrain x 5",
-      "shape": "T2",
-      "shape_basis": "Hazus SECBM building-loss rows (tier as for the other Hazus rows)",
-      "cost": "T2",
-      "cost_basis": "Hazus loss ratio of replacement value",
+      "shape": "T4",
+      "shape_basis": "Weakest number: debris surroundings and roof-deck fastening set to the national most-common value are T4; the Hazus SECBM building-loss rows, modelled by FEMA, are T2",
+      "cost": "T4",
+      "cost_basis": "Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself is of replacement value",
       "notes": []
     },
     {
@@ -118,10 +119,10 @@
         "TCRE_COM_HAZUS_SECBL_*"
       ],
       "variants": "terrain x 5",
-      "shape": "T2",
-      "shape_basis": "Hazus SECBL building-loss rows",
-      "cost": "T2",
-      "cost_basis": "Hazus loss ratio of replacement value",
+      "shape": "T4",
+      "shape_basis": "Weakest number: roof cover, window area, debris surroundings and roof-deck fastening set to the national most-common value are T4; the Hazus SECBL building-loss rows, modelled by FEMA, are T2",
+      "cost": "T4",
+      "cost_basis": "The loss ratio comes from the same Hazus rows, so it carries the same grade as the shape; no building value is bound",
       "notes": [
         {
           "type": "not_a_hazard_profile",
