@@ -2,13 +2,16 @@
 
 Shallow entrypoints for the current hazard x asset damage-curve cells.
 
+Current versions below follow the [artifact index](../contracts/machine_readable_artifact_index.json) (18 cells, checked
+2026-12-31). [`CATALOGUE.md`](CATALOGUE.md) is generated from it and shows every curve.
+
 These pages are the current cell entrypoints. Current packages, archives, previews, and runtime JSON artifacts
 live under each cell folder.
 
 | Cell | Model / human docs / runtime docs | Damage code | Entry point |
 |---|---|---|---|
-| `flood_substation` | model v1.0 / docs r1; depth-only screening | `FLOOD_SUBSTATION_DEPTH_SCREENING_V1` | [`flood_substation/`](flood_substation/README.md) |
-| `hail_solar` | model v1.0 / human docs r8; runtime pin docs r7 | `HAIL_SOLAR_PV_MODULE_V1` | [`hail_solar/`](hail_solar/README.md) |
+| `flood_substation` | model v1.0 / human docs r2; runtime pin docs r1; depth-only screening | `FLOOD_SUBSTATION_DEPTH_SCREENING_V1` | [`flood_substation/`](flood_substation/README.md) |
+| `hail_solar` | model v1.1 / docs r10 | `HAIL_SOLAR_PV_MODULE_V1` | [`hail_solar/`](hail_solar/README.md) |
 | `flood_solar` | model v1.0 / human docs r5; runtime pin docs r4 | `FLOOD_SOLAR_ELECTRICAL_INUNDATION_V1` | [`flood_solar/`](flood_solar/README.md) |
 | `wind_tornado_wind` | model v1.0 / human docs r5; runtime pin docs r4 | `WIND_TORNADO_WIND_V1` | [`wind_tornado_wind/`](wind_tornado_wind/README.md) |
 | `strong_wind_solar` | model v1.0 / human docs r4; runtime pin docs r3 | `STRONG_WIND_SOLAR_V1` | [`strong_wind_solar/`](strong_wind_solar/README.md) |
@@ -16,6 +19,15 @@ live under each cell folder.
 | `flood_wind` | model v1.0 / docs r1; partial screening | `FLOOD_WIND_FEMA_HAZUS_SUBSTATION_SCREENING_V1` | [`flood_wind/`](flood_wind/README.md) |
 | `wildfire_wind` | model v1.0 / docs r1; Tier-4 partial screening | `WILDFIRE_WIND_PARTIAL_ELECTRICAL_SCREENING_V1` | [`wildfire_wind/`](wildfire_wind/README.md) |
 | `tropical_cyclone_wind_wind` | model v1.2 / docs r2; owner-approved tower-only screening | `TROPICAL_CYCLONE_WIND_WIND_JAIMES_TOWER_SCREENING_V1_2` | [`tropical_cyclone_wind_wind/`](tropical_cyclone_wind_wind/README.md) |
+| `tropical_cyclone_wind_solar` | model v2.2 / docs r1; coverage-complete screening | `TROPICAL_CYCLONE_WIND_SOLAR_SCREENING_COMPLETE_V2_2` | [`tropical_cyclone_wind_solar/`](tropical_cyclone_wind_solar/README.md) |
+| `flood_real_estate` | model v1.1 / docs r1; warehouse, office and house | `FLOOD_REAL_ESTATE_THREE_PROFILES_HAZUS_SCREENING_V1_1` | [`flood_real_estate/`](flood_real_estate/README.md) |
+| `tropical_cyclone_wind_real_estate` | model v1.0 / docs r1; warehouse, office and house | `TC_WIND_REAL_ESTATE_HAZUS_SCREENING_V1` | [`tropical_cyclone_wind_real_estate/`](tropical_cyclone_wind_real_estate/README.md) |
+| `convective_wind_real_estate` | model v1.0 / docs r2; warehouse, office and house | `CONVECTIVE_WIND_REAL_ESTATE_EF_SCREENING_V1` | [`convective_wind_real_estate/`](convective_wind_real_estate/README.md) |
+| `hail_real_estate` | model v1.0 / docs r1; warehouse, office and house | `HAIL_REAL_ESTATE_MATERIAL_SCREENING_V1` | [`hail_real_estate/`](hail_real_estate/README.md) |
+| `wildfire_real_estate` | model v1.0 / docs r1; warehouse, office and house | `WILDFIRE_REAL_ESTATE_WRC_FSIM_SCREENING_V1` | [`wildfire_real_estate/`](wildfire_real_estate/README.md) |
+| `flood_bess` | model v1.0 / docs r1; partial-property screening | `BESS_FLOOD_INUNDATION_SCREENING_V1` | [`flood_bess/`](flood_bess/README.md) |
+| `tropical_cyclone_wind_bess` | model v1.0 / docs r1; partial-property screening | `BESS_TC_WIND_SCREENING_V1` | [`tropical_cyclone_wind_bess/`](tropical_cyclone_wind_bess/README.md) |
+| `wildfire_bess` | model v1.0 / docs r1; partial-property screening | `BESS_WILDFIRE_SCREENING_V1` | [`wildfire_bess/`](wildfire_bess/README.md) |
 
 Active research proposal: `wind_tornado_wind` has a noncanonical
 [`model v2.0 / docs r1` pathway-aware package](wind_tornado_wind/proposed/README_wind_tornado_wind__model_v2_0__docs_r1.md).
@@ -27,11 +39,11 @@ hurricane/tropical-cyclone wind. Model v1.0/docs r4 remains the runtime pin; hum
 It separates fixed tilt from exact-system-qualified trackers, excludes hurricane/tornado/synoptic wind, and
 leaves model v1.0/docs r3 as the canonical runtime pin; human docs r4 only add basics.
 
-`tropical_cyclone_wind_wind` now has a canonical
-[`model v1.1 / docs r1` owner-approved partial-screening release](tropical_cyclone_wind_wind/current/README.md).
-It preserves the three source-native Jaimes selectors and adds one exact 3.3-MW-source → canonical-5-MW
-screening route with no capacity scaling. Rotor+nacelle+tower bind to 63% of project TIV; the other 37% stays
-withheld. Model v1.0 remains an exact offline reproduction archive, not a live GCS pin.
+`tropical_cyclone_wind_wind` is current at
+[`model v1.2 / docs r2`](tropical_cyclone_wind_wind/current/README.md), an owner-approved tower-only screening release.
+It preserves the three source-native Jaimes selectors and one exact 3.3-MW-source → canonical-5-MW screening route with
+no capacity scaling. The curve binds to tower value only, 16% of project TIV; the other 84% stays withheld. Models v1.1
+and v1.0 are kept as exact archives.
 
 `flood_wind` now has a canonical
 [`model v1.0 / docs r1` partial-screening release](flood_wind/current/README.md). It preserves the exact legacy FEMA
@@ -59,20 +71,20 @@ FSim-class tables for `WT_PAD_ELECTRICAL` and `WT_GSU_PROTECTION_CONTROL_DC` onl
 withheld, source/assumption acknowledgement is mandatory, and whole-farm or annual defaults are prohibited.
 The model-v0.1 zero-curve scaffold remains the strict evidence-earned alternative and audit history.
 
-Five Real Estate cells arrive from Jung A Lim's `cell/real-estate` branch (merged 2026-10-19) as
-noncanonical draft proposals bound to the Hazard reference profiles r1 (one-storey house, one-storey warehouse,
-three-storey office): [`flood_real_estate`](flood_real_estate/README.md) and
-[`tropical_cyclone_wind_real_estate`](tropical_cyclone_wind_real_estate/README.md) at `model v0.2 / docs r1`
-(v0.1 kept beside each), and [`convective_wind_real_estate`](convective_wind_real_estate/README.md),
-[`hail_real_estate`](hail_real_estate/README.md) and [`wildfire_real_estate`](wildfire_real_estate/README.md)
-at `model v0.1 / docs r1`. None is in the artifact index or has a current/runtime release. The earlier
-flood v0.1 intake and office source check are recorded in
+The five real estate cells were released for screening on 2026-10-25 and 26 and merged into `main` on 2026-12-21
+(PR #12). They price the Hazard reference profiles r1: a one-storey house, a one-storey warehouse and a three-storey
+office. Each cell's `current/` folder holds the release; its `proposed/` folder keeps the research packages it came from.
+[`flood_real_estate`](flood_real_estate/README.md) also keeps model v1.0 (warehouse only) in its archive, because the
+published warehouse grid still pins it. The history of the first intake is in
 [intake and next work](../extra/discussion/real_estate_conus/03_junga_research_intake_and_next_work.md).
+
+The three battery cells (`flood_bess`, `tropical_cyclone_wind_bess`, `wildfire_bess`) cover the battery enclosure and the
+separate power conversion equipment only. The rest of the plant has no curve.
 
 ## Portable-package boundary
 
-`wildfire_solar`, `flood_wind`, `wildfire_wind`, and `tropical_cyclone_wind_wind` are repository-current and canonical but are not included
-in preserved portable package v2.5. Their proposal/scaffold packages remain as research and rejection audits.
+Only `hail_solar`, `flood_solar`, `wind_tornado_wind` and `strong_wind_solar` were in the preserved portable package v2.5.
+Every other cell in the table above is repository-current and canonical but not in that package. Their proposal/scaffold packages remain as research and rejection audits.
 
 Authoritative package registry:
 [`VERSION_REGISTRY.md`](VERSION_REGISTRY.md).
@@ -101,11 +113,15 @@ references, ASCII diagrams, worked examples, exact tables, and caveats with the 
 | `wind_tornado_wind` | [Complete](wind_tornado_wind/basics/README.md) |
 | `strong_wind_solar` | [Complete](strong_wind_solar/basics/README.md) |
 | `wildfire_solar` | [Complete](wildfire_solar/basics/README.md) |
-| `tropical_cyclone_wind_wind` | [Complete for current model v1.1](tropical_cyclone_wind_wind/basics/README.md) — canonical-Wind-Farm partial-screening proxy; 63% covered value |
+| `tropical_cyclone_wind_wind` | [Complete for current model v1.2](tropical_cyclone_wind_wind/basics/README.md) — canonical-Wind-Farm tower-only screening; 16% covered value |
 | `flood_wind` | [Complete for current model v1.0](flood_wind/basics/README.md) — legacy source-native whole-substation partial-screening release |
-| `tropical_cyclone_wind_solar` | [Complete for proposed model v2.1/docs r1](tropical_cyclone_wind_solar/basics/README.md) — ten records plus complete named-value plant physical-damage assembly; noncanonical and no-cutover |
+| `tropical_cyclone_wind_solar` | [Complete, written for model v2.1](tropical_cyclone_wind_solar/basics/README.md) — ten records plus complete named-value plant physical-damage assembly; the page's opening note says what model v2.2 changes |
 | `hail_wind` | [Complete for model v0.1/docs r2](hail_wind/basics/README.md) — independently deep-curated, fail-closed turbine/blade and BOP research scaffold |
 | `wildfire_wind` | [Complete for current model v1.0/docs r1](wildfire_wind/basics/README.md) — two-unit Tier-4 electrical partial-screening release; v0.1 strict alternative preserved |
+| `flood_substation` | [Complete](flood_substation/basics/README.md) |
+| `flood_bess` | [Complete](flood_bess/basics/README.md) |
+| `tropical_cyclone_wind_bess` | [Complete, written for the local candidate that became model v1.0](tropical_cyclone_wind_bess/basics/README.md) |
+| `wildfire_bess`, the five real estate cells | No basics set. Start with `SOURCES_TO_CURVES.md` in the cell folder |
 
 Reusable authoring templates:
 

@@ -1,7 +1,7 @@
 <!--
 author: owner-directed (Divy) · agent-drafted
 created: 2026-10-20
-updated: 2026-12-21
+updated: 2026-12-31
 status: active
 scope: The branch register — every branch of aamani-ai/Damage_Modeling with who created it, when, when it was last touched, how it stands against main and what should happen to it — plus the branch policy proposed for the owner's confirmation. Refreshed with scripts/reference_helpers/branch_register.py in the same commit as any branch action.
 -->
@@ -97,6 +97,63 @@ prints the current number.* Tags: none. Pull requests on `origin`: #1 (`codex/pu
 merged 2026-06-25); #2, #3, #4, #5 and #6 merged 2026-10-20 (below); #7 closed when its branch was renamed to `dashboard`, its commits carried by #8; #8 and #9 merged 2026-10-22, and #10 on 2026-10-23 (below); #11 open (2026-10-23), from `dashboard`. Remotes: `origin` only
 (`aamani-ai/Damage_Modeling`); the personal fork `Divi-patel/Damage_Modeling` is a dormant mirror at
 `a71ac72`, not a remote. No extra worktrees remain from the October cleanup.
+
+### 2026-12-31: PR #12 merged, dashboard deployed, one open release
+
+What changed since the last entry, read from `origin` on 2026-12-31:
+
+- **PR #12** (`codex/warehouse-flood-admission`, the five real estate cells) was merged into `main` on 2026-12-21 as
+  merge commit `03a63eb`. The branch is fully contained in `main`.
+- **The dashboard was deployed on 2026-12-27.** Its data were rebuilt from `main` (`e20ffcc`), and
+  `deploy/damage-curves` points at that same commit.
+- **PR #39** (`claude/tcww-v1-3-known-answer-tests`) is the one open release: known-answer tests for hurricane × wind farm
+  model v1.3. DP reviews it.
+- **`dashboard` is not finished, although earlier entries say it can be deleted.** Its tip is now `1c9735c`, three
+  commits by DP (dated 2026-11-13) that are not in `main`: a quick guide to asset values and damage, with two figures,
+  under `docs/method/value_basis/`. Do not delete it before DP decides.
+- **`claude/method-current-telling`** holds DP's rewrite of the method (five commits, 70 files) and has no pull request.
+
+| Branch | What to do |
+|---|---|
+| `origin/deploy/damage-curves`, `origin/dashboard-team-view` | **Keep.** The deployment pointer, and the staging branch for Team view changes. |
+| `origin/claude/tcww-v1-3-known-answer-tests` | Keep until PR #39 is merged. |
+| `origin/dashboard`, `origin/claude/method-current-telling`, `origin/derivation-dashboard`, `origin/deploy/derivation-dashboard` | DP's, not merged; DP decides. |
+| `origin/cell/snow-freeze-real-estate`, `origin/cell/winter-storm-solar-wind` | **Keep.** JL's winter work, not merged. |
+| `origin/validation/damage-core`, `origin/review/cell-curation-audit` | Review notes that were never merged. Read them, then decide. |
+| `origin/codex/warehouse-flood-admission`, `origin/jl/sj-review-reply-dec`, `origin/evidence-tier-clarifications`, `origin/claude/hail-solar-docs-r10`, `origin/cell/real-estate`, `origin/cell/flood-real-estate` | Fully contained in `main`. Can be deleted when their creators (DP, JL) agree. |
+| `origin/dependabot/…` (four branches), `origin/renovate/configure` | Opened by bots for dependency updates; not reviewed here. |
+
+#### Every branch, 2026-12-31 (script output, facts only)
+
+Printed by `branch_register.py` at `main` = `e20ffcc`, after every branch on `origin` was fetched. The script's clock
+read 2026-12-30 (UTC). Git author names are shown as initials (JL, DP).
+
+| Branch | Last commit | Last by · on | Age (days) | Created by · on (first commit off main) | Ahead / behind | Merged into main | Files vs main |
+|---|---|---|---|---|---|---|---|
+| `origin/dependabot/npm_and_yarn/dashboard/semver-7.8.6` | `d2c38c5` Bump semver from 7.8.5 to 7.8.6 in /dashboard | dependabot[bot] · 2026-12-28 | 2 | dependabot[bot] · 2026-12-28 | 1 / 0 | no | 1 |
+| `origin/claude/tcww-v1-3-known-answer-tests` | `c53a410` Hurricane x wind farm v1.3: add its own known-answer test file | Claude · 2026-12-28 | 2 | Claude · 2026-12-28 | 1 / 0 | no | 3 |
+| `main` | `e20ffcc` Rebuild dashboard data from main at 24dfbfb for the deploy | Claude · 2026-12-27 | 3 | — | — / — | — | — |
+| `origin/deploy/damage-curves` | `e20ffcc` Rebuild dashboard data from main at 24dfbfb for the deploy | Claude · 2026-12-27 | 3 | — (fully contained in main) | 0 / 0 | yes | 0 |
+| `origin/main` | `e20ffcc` Rebuild dashboard data from main at 24dfbfb for the deploy | Claude · 2026-12-27 | 3 | — | — / — | — | — |
+| `origin/renovate/configure` | `73bc067` Add renovate.json | renovate[bot] · 2026-12-23 | 7 | renovate[bot] · 2026-12-23 | 1 / 2 | no | 1 |
+| `origin/claude/method-current-telling` | `d4e55c1` Record trial 1 of the damage curve method and add five lines it earned | DP · 2026-12-21 | 9 | DP · 2026-12-21 | 5 / 18 | no | 70 |
+| `origin/codex/warehouse-flood-admission` | `46bbcea` Merge main (PRs #32, #33, #37) into codex/warehouse-flood-admission | Claude · 2026-12-21 | 9 | — (fully contained in main) | 0 / 3 | yes | 0 |
+| `origin/dashboard-team-view` | `7f76968` Team view: wildfire x solar support row says priced on expert judgment | Claude · 2026-12-21 | 9 | — (fully contained in main) | 0 / 19 | yes | 0 |
+| `origin/dependabot/npm_and_yarn/dashboard/multi-d521f0f790` | `5ea65fb` Bump minimatch and typescript-eslint in /dashboard | dependabot[bot] · 2026-12-21 | 9 | dependabot[bot] · 2026-12-21 | 1 / 33 | no | 1 |
+| `origin/dependabot/npm_and_yarn/dashboard/next-16.4.5` | `5651ade` Bump next from 16.4.2 to 16.4.5 in /dashboard | dependabot[bot] · 2026-12-21 | 9 | dependabot[bot] · 2026-12-21 | 1 / 33 | no | 2 |
+| `origin/dependabot/npm_and_yarn/dashboard/cross-spawn-7.1.2` | `6330c25` Bump cross-spawn from 7.0.6 to 7.1.2 in /dashboard | dependabot[bot] · 2026-12-21 | 9 | dependabot[bot] · 2026-12-21 | 1 / 33 | no | 1 |
+| `origin/evidence-tier-clarifications` | `7ae9d63` Catalogue: apply the weakest-number rule | JL · 2026-12-17 | 13 | — (fully contained in main) | 0 / 31 | yes | 0 |
+| `origin/jl/sj-review-reply-dec` | `87f994f` Hurricane x solar: 17 Dec check of Ceferino et al. 2023; answer to que | Claude · 2026-12-17 | 13 | — (fully contained in main) | 0 / 24 | yes | 0 |
+| `origin/claude/hail-solar-docs-r10` | `0113471` hail_solar docs r10 (model v1.1): the default 3.2 mm curve refit as a  | DP · 2026-11-24 | 36 | — (fully contained in main) | 0 / 107 | yes | 0 |
+| `origin/cell/snow-freeze-real-estate` | `c573bfe` Re-derive snow office/warehouse loss shares; fix freeze Uri attributio | JL · 2026-11-17 | 43 | JL · 2026-11-17 | 2 / 260 | no | 53 |
+| `origin/cell/winter-storm-solar-wind` | `2904466` State the tight-spread sensitivity result in the winter_storm_solar RE | JL · 2026-11-17 | 43 | JL · 2026-10-12 | 4 / 315 | no | 82 |
+| `origin/derivation-dashboard` | `6963d09` Derivation dashboard: task history for the first build and hosting | DP · 2026-11-13 | 47 | DP · 2026-11-12 | 5 / 116 | no | 30 |
+| `origin/dashboard` | `1c9735c` docs: add verified replacement-support example and PDF edition | DP · 2026-11-13 | 47 | DP · 2026-11-13 | 3 / 175 | no | 8 |
+| `origin/deploy/derivation-dashboard` | `9235c7f` Derivation dashboard: open to anyone with the link, no sign-in | DP · 2026-11-13 | 47 | DP · 2026-11-12 | 4 / 116 | no | 25 |
+| `origin/cell/real-estate` | `d8f022a` catalogue: add damage-curve catalogue for all cells | JL · 2026-10-19 | 72 | — (fully contained in main) | 0 / 260 | yes | 0 |
+| `origin/cell/flood-real-estate` | `bc27524` flood_real_estate: normalise CSV line endings to LF | JL · 2026-10-12 | 79 | — (fully contained in main) | 0 / 308 | yes | 0 |
+| `origin/validation/damage-core` | `4bf4103` Add Damage Core validation report | JL · 2026-09-15 | 106 | JL · 2026-09-15 | 1 / 317 | no | 1 |
+| `origin/review/cell-curation-audit` | `c094682` review checkinglist for curation | JL · 2026-08-27 | 125 | JL · 2026-08-27 | 1 / 322 | no | 2 |
 
 ### 2026-12-21: DP's real estate branch brought up to date with `main` (`codex/warehouse-flood-admission`, PR #12)
 
@@ -269,6 +326,7 @@ setting only fetches `main`). Git author names are shown as initials (JL, DP). T
 
 | When | Branch | What happened |
 |---|---|---|
+| 2026-12-21 | `codex/warehouse-flood-admission` — **PR #12**, the five real estate cells released for screening | Merged into `main` as merge commit `03a63eb`; branch kept, can be deleted when DP agrees |
 | 2026-12-21 | `dashboard-team-view` — **PR #37**, the Team view wording for the wildfire × solar support row, the dated evidence-tier row in the discussion index, the register entries for PRs #32 and #33 | Merged into `main` as merge commit `26d8373` on JL's word; branch kept as the Team view staging branch |
 | 2026-12-21 | `evidence-tier-clarifications` — **PR #33**, DP's 16 Dec reply in the evidence-tier review and the weakest-number rule in the catalogue | Merged into `main` as merge commit `1dae3dd` on JL's word; branch kept at JL's request, can be deleted |
 | 2026-12-21 | `jl/sj-review-reply-dec` — **PR #32**, the reply to Hazard's 2 Dec review and 14 Dec note (hurricane × solar model v2.2, the Team view's 16 Dec entries) | Merged into `main` as merge commit `f4978a6` on JL's word; branch kept at JL's request, can be deleted |

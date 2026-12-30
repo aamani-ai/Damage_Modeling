@@ -3,9 +3,18 @@
 This registry separates **package release labels** from **semantic damage-model versions**.
 
 The latest portable package remains the v2.5 implementation-hardening release. Repository-current runtime
-state has advanced to `2026-08-30.hurricane-solar-screening-v2-1-docs-r2-v3`: the five existing bundle-v2 pins remain
-unchanged, while bundle v3/capability v3/emit v2 also serve canonical `flood_wind`, `wildfire_wind`,
-`tropical_cyclone_wind_wind`, and `tropical_cyclone_wind_solar` screening packages.
+state has advanced to `2026-10-26.real-estate-hail-screening-v1` in the
+[artifact index](../contracts/machine_readable_artifact_index.json), which holds 18 cells. The table below lists all 18;
+where the two ever disagree, the index is right.
+
+On 2026-12-31 this registry was brought back in line with the artifact index (documentation only, no curve or pin
+changed): `hail_solar` now shows model v1.1/docs r10, current since 2026-11-24; the four real estate rows that sat loose
+at the end of the file are in the table; and the three battery cells, which had no row, are added.
+
+On 2026-11-24 hail × solar advanced from model v1.0/docs r8 (runtime docs r7) to **model v1.1/docs r10**, a
+`MODEL_BEHAVIOR_CHANGE` minor step: the default 3.2 mm glass-on-backsheet curve is refit as a smooth logistic
+(D50 51.5653 mm, k 0.303422 per mm). The fragile and hardened curves are unchanged. Model v1.0/docs r7 stays published
+for the consumers that still pin it.
 
 On 2026-12-16 tropical-cyclone wind × solar advanced from model v2.1/docs r2 to **model v2.2/docs r1**, a
 `MODEL_BEHAVIOR_CHANGE` minor step decided by the damage-curve owner (JL). One rule changes: demand above the
@@ -56,8 +65,15 @@ artifact index, the cell changelog, package releases, and Hazard runtime remain 
 | Cell folder | Current semantic damage-model version | Human / runtime docs revision | Current status | Repository-current contract note |
 |---|---:|---:|---|---|
 | `flood_real_estate` | **model v1.1** | docs r1 | Current three-profile still-water screening | Exact DF341/DF431/DF129; floors 0.25/0.25/0.75 ft and building RCN $11M/$10.8M/$405k; DD-RE9 source wet/dry semantics. Published warehouse retains immutable 1.0 pin; retail unadmitted. |
+| `convective_wind_real_estate` | **model v1.0** | docs r2 | Current three-building screening (2026-10-26) | Unchanged source EF/Hazus-cost records; separate straight-line and tornado pathways; explicit value bindings; annual gates consumer-owned. |
+| `hail_real_estate` | **model v1.0** | docs r1 | Current three-building screening (2026-10-26) | Roof, and walls and windows, each on its own unit share; conditional annual consumer gates. |
+| `tropical_cyclone_wind_real_estate` | **model v1.0** | docs r1 | Current three-building screening (2026-10-26) | Unchanged Hazus building tables; three explicit terrain conditions; annual gates conditional. |
+| `wildfire_real_estate` | **model v1.0** | docs r1 | Current three-building screening (2026-10-26) | Unchanged class tables; explicit potential-structure proxy, not observed exposure. |
+| `flood_bess` | **model v1.0** | docs r1 | Current partial-property screening (2026-10-18) | Battery enclosure and separate PCS only; the rest of the plant has no curve. Annual use needs the declared frequency, coupling, cap and coverage checks. |
+| `tropical_cyclone_wind_bess` | **model v1.0** | docs r1 | Current partial-property screening (2026-10-19) | Battery enclosure and separate PCS only; Tier-4 states carried over from hurricane × solar. |
+| `wildfire_bess` | **model v1.0** | docs r1 | Current partial-property screening (2026-10-19) | Battery enclosure and separate PCS only; Tier-4 class tables carried over from wildfire × solar. |
 | `flood_substation` | **model v1.0** | human docs r2 (2026-12-16); runtime docs r1 | Current standalone depth-only screening | Exact inherited assembly response; explicit Coastal T4 transfer; conditional consumer annual metrics, full same-station value cap and unavailable-depth tags. Human docs r2 states that the artifact still withholds above 10 ft (unknown, not $0), records the decided floor (15% or more, flagged as a lower bound) that applies once Hazard's siting fix is in and a model v1.1 is released, and adds two comparison sources and the price year; the runtime artifact and its SHA are unchanged. |
-| `hail_solar` | **model v1.0** | human docs r8; runtime docs r7 | Current; source docs retain `v1_3` labels | Docs r8 adds the three-file basics set. Runtime docs r7 still own the denominator/value profiles, strict logistic payload validation, KATs, and consumer-scoped tail capability. |
+| `hail_solar` | **model v1.1** | docs r10 | Current; source docs retain `v1_3` labels | Default 3.2 mm curve refit on 2026-11-24 (D50 51.5653 mm, k 0.303422 per mm); fragile and hardened curves, selectors, stow conditioner and value linkage unchanged. Model v1.0/docs r7 stays active for consumers that still pin it, until their own versioned rerun. Docs r9 was never published. |
 | `flood_solar` | **model v1.0** | human docs r5; runtime docs r4 | Current | Docs r5 adds the three-file flood/elevation basics set; runtime docs r4 remain canonical. |
 | `wind_tornado_wind` | **model v1.0** | human docs r5; runtime docs r4 | Current | Docs r5 adds the three-file basics set and keeps the noncanonical v2 proposal separate; runtime docs r4 remain canonical. |
 | `strong_wind_solar` | **model v1.0** | human docs r4; runtime docs r3 | Current derived cell | Docs r4 adds the three-file basics set and documents validation gaps/proposal boundaries; runtime docs r3 remain canonical. |
@@ -155,6 +171,9 @@ Model v1.0 is deliberately a Tier 4 absolute engineering proxy constrained by Ti
 source-native categorical states and does not claim a physical FSim-to-heat-flux converter. A future
 site-calibrated model remains dependent on local-attack, inspected-disposition, cost, and coverage evidence.
 
+Package v2.5 also lacks `tropical_cyclone_wind_solar`, `flood_substation`, the five real estate cells and the three
+battery cells. They are in the "Current cells" table above and in the artifact index.
+
 ---
 
 ## Practical rule
@@ -166,11 +185,3 @@ Documentation revision changed = proof trail / contract / implementation wrapper
 v0.1 scaffold = structure accepted but runtime DR not yet parameterized.
 v1.0 = first derived runtime curve package for the cell.
 ```
-
-| convective_wind_real_estate | model v1.0 | docs r2 | 2026-10-26 | Three reference-building screening admission; unchanged source EF/Hazus-cost records, separate pathways, explicit value bindings; annual gates consumer-owned |
-
-| hail_real_estate | model v1.0 | docs r1 | 2026-10-26 | Three-reference roof/walls screening admission; exact own-unit shares; conditional annual consumer gates |
-
-| tropical_cyclone_wind_real_estate | model v1.0 | docs r1 | 2026-10-26 | Unchanged Hazus three-building screening bindings; three explicit terrain conditions; annual gates conditional |
-
-| wildfire_real_estate | model v1.0 | docs r1 | 2026-10-26 | Unchanged three-building class tables; explicit potential-structure proxy, not observed exposure |
