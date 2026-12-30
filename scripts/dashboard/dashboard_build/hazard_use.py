@@ -175,13 +175,15 @@ def _where_words(on_main: bool, branches: list[str]) -> tuple[str, str]:
     return f"Hazard branch{'es' if len(branches) > 1 else ''} {shown} (not on Hazard's main)", ("pins" if len(branches) == 1 else "pin")
 
 
-def _loss_diff(pinned: dict[str, Any], shown: dict[str, Any]) -> list[str]:
+def _loss_diff(pinned: dict[str, Any], shown: dict[str, Any], supplied_elsewhere: frozenset[str] = frozenset()) -> list[str]:
     """What differs between two artifacts in anything that can change a loss: curve parameters, curves dropped or
-    added, a unit's treatment, a unit's numeric value share."""
+    added, a unit's treatment, a unit's numeric value share. A curve this version lacks is not a difference when
+    another version Hazard's layers use supplies it (`supplied_elsewhere`): flood × real estate's warehouse layer keeps
+    model v1.0, which has only the warehouse curve, while the office and house layers use model v1.1."""
     pr, sr = pinned.get("records") or {}, shown.get("records") or {}
     out = []
     changed = [k for k in sr if k in pr and pr[k] != sr[k]]
-    dropped, added = [k for k in sr if k not in pr], [k for k in pr if k not in sr]
+    dropped, added = [k for k in sr if k not in pr and k not in supplied_elsewhere], [k for k in pr if k not in sr]
     if changed:
         out.append(f"{len(changed)} curve{'s have' if len(changed) != 1 else ' has'} different parameters ({', '.join(changed[:4])})")
     if dropped:
@@ -440,10 +442,14 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
                 used_records |= set(shown.get("records") or {})
             continue
         facts = _facts(cell_id, a["sha256"])
+        # the curves shown here that this version lacks and another version the layers use has
+        others = frozenset(k for b in entry["artifacts"] if b["sha256"] != a["sha256"]
+                           for k in (_facts(cell_id, b["sha256"]).get("records") or {}))
+        split = sorted(k for k in shown.get("records") or {} if facts and k not in (facts.get("records") or {}) and k in others)
         used_versions.append(f"{a.get('model')}, {a.get('docs')}")
         if used_records is not None:
             used_records = used_records | set(facts.get("records") or {}) if facts else None
-        diffs = _loss_diff(facts, shown) if facts else ["its curves could not be read to compare"]
+        diffs = _loss_diff(facts, shown, others) if facts else ["its curves could not be read to compare"]
         tail = (f"{_same_curves(facts, shown)}, and nothing else that can change a loss differs (the rest is wording)" if not diffs
                 else f"{_same_curves(facts, shown)}; " + "; ".join(diffs)) if facts else diffs[0]
         where = f" Hazard's version is {a['where']}." if a.get("where") and a.get("model") != shown.get("model") else ""
@@ -451,7 +457,9 @@ def for_cell(cell_id: str, artifact_path: str | None) -> dict[str, Any]:
         if not diffs and facts and _model(a.get("model")) > _model(shown.get("model")):
             where += (" The loss is the same; it is flagged because Hazard runs a newer release than this page shows,"
                       " so the release Hazard uses should be merged here (or Hazard re-pinned).")
-        words = (f"{subject} {verb} {a.get('model')}, {a.get('docs')}; this page shows {shown.get('model')}, {shown.get('docs')}. "
+        if split:
+            where = f" The other {len(split)} ({', '.join(split[:4])}) come{'s' if len(split) == 1 else ''} from another version the layers use.{where}"
+        words = (f"{subject} {verb} {a.get('model')}, {a.get('docs')}{' for part of their curves' if split else ''}; this page shows {shown.get('model')}, {shown.get('docs')}. "
                  f"{tail[0].upper() + tail[1:]}.{where}")
         sentences.append(words)
         if _model(a.get("model")) > _model(shown.get("model")):

@@ -139,6 +139,23 @@ def test_hazards_stand_in_curves_are_read_from_its_code():
     assert "PV_FIXED_TILT_MODULE_FIELD" not in found and hazard_use.stand_ins("flood_solar") == {}
 
 
+def test_each_building_is_compared_with_the_flood_version_its_layer_uses():
+    """The warehouse layer keeps flood model v1.0 (one curve) and the office and house layers use v1.1: that split is
+    intended and is not a difference. A curve that no version in use supplies, or one whose numbers differ, still is."""
+    from dashboard_build import hazard_use
+    cell = hazard_use.ROOT / "docs/cells/flood_real_estate"
+    artifact = next((cell / "current").glob("*curve_artifact.json"))
+    use = hazard_use.for_cell("flood_real_estate", str(artifact.relative_to(hazard_use.ROOT)))
+    assert use["state"] == "used" and use["differences"] == [], use["differences"]
+    assert any("from another version the layers use" in line for line in use["sentences"])
+    warehouse_only = {"records": {"warehouse": {"knots": [0, 1]}}}
+    shown = {"records": {"warehouse": {"knots": [0, 1]}, "office": {"knots": [0, 2]}}}
+    assert hazard_use._loss_diff(warehouse_only, shown, frozenset({"office"})) == []
+    assert "drops 1 curve" in hazard_use._loss_diff(warehouse_only, shown)[0]
+    changed = {"records": {"warehouse": {"knots": [0, 9]}}}
+    assert "different parameters" in hazard_use._loss_diff(changed, shown, frozenset({"office"}))[0]
+
+
 def test_battery_wildfire_repair_sensitivity_curves_are_read_as_not_run():
     import pytest
     from dashboard_build import hazard_use
