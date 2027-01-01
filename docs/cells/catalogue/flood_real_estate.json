@@ -5,8 +5,8 @@
   "hazard": "Flood",
   "artifact": "docs/cells/flood_real_estate/current/flood_real_estate__model_v1_1__docs_r1__curve_artifact.json",
   "artifact_sha256": "01091c67570c156ae94afc0e34bb8e9675dd10e86bd032810219de89146857d0",
-  "reviewed_on": "2026-10-25",
-  "read_by": "Divy accepted warehouse scope in DD-RE8 and office/house source, floor and value scope in DD-RE9/S1; source/consumer KAT review by Codex",
+  "reviewed_on": "2026-12-31",
+  "read_by": "DP accepted warehouse scope in DD-RE8 and office/house source, floor and value scope in DD-RE9/S1; source/consumer KAT review by Codex. Evidence grades re-read on 31 Dec 2026 under the weakest-number and copied-published-curve rules (agent-drafted for JL; for DP's review)",
   "input": "Explicit warehouse, three-story office or slab-house selector; water depth in feet above its first floor, -4 to 24 ft; grade dry zero and 0.25/0.25/0.75-ft floor bridge once",
   "not_covered": [],
   "out_of_scope": [
@@ -57,7 +57,8 @@
   "open_items": [
     "Retail: four draft curves exist (one freshwater, three coastal). They aren't released, and Hazard doesn't use a retail building type.",
     "Source class/height and coastal transfer limitations; no claims calibration",
-    "Wave, velocity, salinity, contents and BI excluded; annual source/coupling/cap gates remain consumer-owned"
+    "Wave, velocity, salinity, contents and BI excluded; annual source/coupling/cap gates remain consumer-owned",
+    "The curve file's own tier table is still the v0.1 one: it lists coastal curves that are not used and has no office row; correct the table at the cell's next docs revision"
   ],
   "files": {
     "write_up": "docs/cells/flood_real_estate/current/derivation.md",
@@ -77,10 +78,10 @@
         "FRE_IND_HAZUS_DF341"
       ],
       "variants": "water: river or coastal (same curve)",
-      "shape": "T2",
-      "shape_basis": "Hazus DF 341 points",
-      "cost": "T2",
-      "cost_basis": "Hazus loss ratio of replacement value",
+      "shape": "T3",
+      "shape_basis": "Copied published curve: Hazus DF341 points, a US Army Corps (Galveston) class average whose own evidence we could not find, so no higher than T3; the 0.25 ft floor height is T3; use in coastal still water is a T4 transfer",
+      "cost": "T4",
+      "cost_basis": "Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself carries the shape's tier (T3)",
       "notes": [
         {
           "type": "key_assumption",
@@ -94,10 +95,10 @@
         "FRE_OFF_HAZUS_DF431"
       ],
       "variants": "water: river or coastal (same curve)",
-      "shape": "T2",
-      "shape_basis": "Hazus DF431 points",
-      "cost": "T2",
-      "cost_basis": "Hazus loss ratio of structure replacement value",
+      "shape": "T3",
+      "shape_basis": "Copied published curve: Hazus DF431 points, a US Army Corps (Galveston) class average whose own evidence we could not find, so no higher than T3; the 0.25 ft floor height is T3; use in coastal still water is a T4 transfer",
+      "cost": "T4",
+      "cost_basis": "Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself carries the shape's tier (T3)",
       "notes": [
         {
           "type": "key_assumption",
@@ -111,10 +112,10 @@
         "FRE_RES_HAZUS_DF129"
       ],
       "variants": "water: river or coastal (same curve)",
-      "shape": "T2",
-      "shape_basis": "Hazus DF129 points",
-      "cost": "T2",
-      "cost_basis": "Hazus loss ratio of structure replacement value",
+      "shape": "T3",
+      "shape_basis": "Copied published curve: Hazus DF129 points, which match the US Army Corps residential curve; the original memorandum has not been opened, so no higher than T3; the 0.75 ft floor height is T2; use in coastal still water is a T4 transfer",
+      "cost": "T4",
+      "cost_basis": "Weakest number: the fixed building value applied to it is a T4 match to the source's value basis (stated in its binding); the Hazus loss ratio itself carries the shape's tier (T3)",
       "notes": [
         {
           "type": "key_assumption",
